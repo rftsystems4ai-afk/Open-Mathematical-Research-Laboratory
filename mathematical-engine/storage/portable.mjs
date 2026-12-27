@@ -1,6 +1,6 @@
 // Portable research envelope. Recognition is not mathematical validation.
 export const FORMAT='omrl-work';
-const modules=new Set(['explorer.html','universal.html','surface.html']);
+const modules=new Set(['explorer.html','universal.html','surface.html','calculus.html']);
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 export function recognise(x){
  if(!object(x))throw Error('Expected a research object');
