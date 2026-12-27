@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Open Mathematical Research Laboratory",
+  "short_name": "OMRL",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#182638",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
