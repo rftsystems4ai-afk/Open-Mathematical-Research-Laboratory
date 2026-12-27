@@ -6,3 +6,5 @@ return {rank,directions,status,solution,residual:solution?Math.hypot(a*solution[
 
 export function multiply(A,B){const [a,b,c,d]=A,[e,f,g,h]=B;return [a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h]}
 export function interpolate(M,t){return M.map((v,i)=>(1-t)*(i===0||i===3?1:0)+t*v)}
+
+export function stability(m){const scale=Math.max(...m.map(Math.abs));if(!scale)return {singular:[0,0],condition:Infinity,rank:0,nullBasis:[[1,0],[0,1]],columnBasis:[],residual:0};const [a,b,c,d]=m.map(v=>v/scale),u=Math.hypot(a+d,b-c),v=Math.hypot(a-d,b+c),hi=(u+v)/2,lo=Math.abs(a*d-b*c)/hi,rank=lo/hi>1e-10?2:1;const rows=[[a,b],[c,d]].sort((x,y)=>Math.hypot(...y)-Math.hypot(...x)),cols=[[a,c],[b,d]].sort((x,y)=>Math.hypot(...y)-Math.hypot(...x)),unit=x=>x.map(v=>v/Math.hypot(...x));const [r,s]=unit(rows[0]),n=[-s,r];return {singular:[hi*scale,lo*scale],condition:lo===0?Infinity:hi/lo,rank,nullBasis:rank===1?[n]:[],columnBasis:rank===1?[unit(cols[0])]:[[1,0],[0,1]],residual:rank===1?Math.hypot(m[0]*n[0]+m[1]*n[1],m[2]*n[0]+m[3]*n[1]):0}}
