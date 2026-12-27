@@ -1,0 +1,1 @@
+export function analyse(a,b,c,d){if(![a,b,c,d].every(Number.isFinite))throw Error('Finite entries required');const det=a*d-b*c,tr=a+d,disc=(a-d)**2+4*b*c;const eigen=disc>=0?[[ (tr+Math.sqrt(disc))/2,0],[(tr-Math.sqrt(disc))/2,0]]:[[tr/2,Math.sqrt(-disc)/2],[tr/2,-Math.sqrt(-disc)/2]];return {det,tr,eigen,inverse:det===0?null:[d/det,-b/det,-c/det,a/det]}}
