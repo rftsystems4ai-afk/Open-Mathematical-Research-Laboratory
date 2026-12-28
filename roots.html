@@ -49,7 +49,7 @@
 <summary>Foundation — understanding bisection</summary>
 <div class="edu-content">
 <p>Imagine a continuous curve crossing the horizontal axis. If its values have opposite signs at the ends of an interval, at least one zero lies between them. Bisection repeatedly halves that interval and keeps a half with opposite endpoint signs.</p>
-<p>A zero can also touch the axis without crossing it. A search without a sign change is not a proof that no root exists.</p>
+<p>A zero can also touch the axis without crossing it. A search without a sign change is not a proof that no root exists.</p><p>Try the Repeated root example and compare its result with the default parabola. Both use the same underlying method.</p>
 </div>
 </details>
 <details class="edu-card" data-level="intermediate">
@@ -57,7 +57,7 @@
 <div class="edu-content">
 <p class="edu-equation">f(x) = x² − 2, on [1, 2]</p>
 <p>Evaluate f(1) = −1 and f(2) = 2. The midpoint 1.5 gives f(1.5) = 0.25, so keep [1, 1.5]. The next midpoint 1.25 gives −0.4375, so keep [1.25, 1.5].</p>
-<p>After two bisections the new midpoint is 1.375, with error at most 0.125 from a root in that bracket.</p>
+<p>After two bisections the new midpoint is 1.375, with error at most 0.125 from a root in that bracket. Enter the default coefficients 1, 0, −2, bounds 1 and 2, and set Bisections to 2.</p><p>Here x is the independent variable, f(x) is its polynomial value, and the coefficient list is ordered from highest power to constant term.</p>
 </div>
 </details>
 
@@ -65,21 +65,21 @@
 <summary>Advanced — convergence and error bounds</summary>
 <div class="edu-content">
 <p>For continuous f on [a,b] with strictly opposite endpoint signs, the intermediate value theorem guarantees a root. After n bisections the retained bracket has width (b − a)/2<sup>n</sup>. Its midpoint is within (b − a)/2<sup>n+1</sup> of at least one root.</p>
-<p>The guarantee requires continuity and a bracket. It does not establish uniqueness.</p>
+<p>The guarantee requires continuity and a bracket. It does not establish uniqueness.</p><p>Derivation: each nonzero midpoint has the sign of exactly one endpoint, so replacing that endpoint preserves opposite signs and halves the width. Induction gives the stated width after n steps. An exact zero ends the procedure immediately.</p><p class="edu-equation">Choose n ≥ ceil(log₂((b − a)/(2δ))) when δ &gt; 0 and the initial midpoint bound exceeds δ.</p>
 </div>
 </details>
 <details class="edu-card" data-level="engineering">
 <summary>Engineering — precision and stopping criteria</summary>
 <div class="edu-content">
 <p>This module evaluates polynomial signs using integer arithmetic on rational coordinates, avoiding sign errors from rounding decimal inputs. The displayed graph is sampled and may miss crossings; it is not used to choose the bracket.</p>
-<p>Use a narrower interval or more steps to reduce the position bound. Interpret units from your own physical model; coefficients and x have no built-in units in this calculator.</p>
+<p>Use a narrower interval or more steps to reduce the position bound. Interpret units from your own physical model; coefficients and x have no built-in units in this calculator. The tool accepts degree at most eight and up to six digits on each side of the decimal point in each typed number, with 0–60 bisections.</p><p>Example application: locating a crossing of a polynomial calibration curve within a physically valid range. A bound on x is not a bound on a measured quantity unless its sensitivity to x is also controlled.</p>
 </div>
 </details>
 <details class="edu-card" data-level="research">
 <summary>Research — guarantees and counterexamples</summary>
 <div class="edu-content">
 <p>The sign-changing bracket is an invariant until an exact zero is found. Nested closed intervals have lengths tending to zero; their common point is a root by continuity.</p>
-<p>Counterexample to detection by endpoint signs alone: f(x)=(x−1)² on [0,3] has a double root but positive endpoints. Save Work preserves input settings and CSV exports the sequence of sign checks for independent reproduction.</p>
+<p>Counterexample to detection by endpoint signs alone: f(x)=(x−1)² on [0,3] has a double root but positive endpoints. Save Work preserves input settings and CSV exports the sequence of sign checks for independent reproduction.</p><p>Reproduce the example above and inspect rows 0–2. Use exact arithmetic to check each sign. The sampled line is explanatory; it is not a proof of a missing or unique root.</p><p><strong>Reference:</strong> <a href="https://dlmf.nist.gov/3.8" target="_blank" rel="noopener noreferrer">NIST Digital Library of Mathematical Functions, §3.8 Nonlinear Equations</a>. External reference requires internet access. Full independent release validation remains ongoing.</p>
 </div>
 </details>
 </section>
