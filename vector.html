@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vector calculus | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/applied.html">Applied mathematics</a><a href="./ode.html">ODEs</a><a href="./phase.html">Phase space</a><a href="./chaos.html">Chaos</a></nav>
+<header><h1>Vector calculus</h1><p>Change a planar linear field. Relate the arrows at individual points to total flow and circulation around a circle.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<div class="panel"><div class="field"><label for="a">Coefficient a</label>
+<input id="a" type="text" inputmode="text" autocomplete="off" aria-label="Coefficient a">
+<input id="aRange" type="range" step="1" min="-3" max="3" aria-label="Coefficient a slider"></div>
+<div class="field"><label for="b">Coefficient b</label>
+<input id="b" type="text" inputmode="text" autocomplete="off" aria-label="Coefficient b">
+<input id="bRange" type="range" step="1" min="-3" max="3" aria-label="Coefficient b slider"></div>
+<div class="field"><label for="c">Coefficient c</label>
+<input id="c" type="text" inputmode="text" autocomplete="off" aria-label="Coefficient c">
+<input id="cRange" type="range" step="1" min="-3" max="3" aria-label="Coefficient c slider"></div>
+<div class="field"><label for="d">Coefficient d</label>
+<input id="d" type="text" inputmode="text" autocomplete="off" aria-label="Coefficient d">
+<input id="dRange" type="range" step="1" min="-3" max="3" aria-label="Coefficient d slider"></div>
+<div class="field"><label for="x">Inspect x</label>
+<input id="x" type="text" inputmode="text" autocomplete="off" aria-label="Inspect x">
+<input id="xRange" type="range" step="0.1" min="-3" max="3" aria-label="Inspect x slider"></div>
+<div class="field"><label for="y">Inspect y</label>
+<input id="y" type="text" inputmode="text" autocomplete="off" aria-label="Inspect y">
+<input id="yRange" type="range" step="0.1" min="-3" max="3" aria-label="Inspect y slider"></div>
+<div class="field"><label for="radius">Circle radius</label>
+<input id="radius" type="text" inputmode="numeric" autocomplete="off" aria-label="Circle radius">
+<input id="radiusRange" type="range" step="1" min="1" max="3" aria-label="Circle radius slider"></div>
+</div><div class="actions"><button id="source">Source</button><button id="sink">Sink</button><button id="saddle">Saddle</button><button id="still">Zero field</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="detail"></p><p id="equation" class="equation"></p></section>
+<section class="box"><h2>Field in the xy-plane</h2><div class="key"><span class="blue">Field</span><span class="green">Boundary</span><span class="orange">Selected vector</span></div><svg id="plot" class="chart square tap" role="img" aria-label="Linear field with a circular boundary" viewBox="0 0 720 344"></svg><p id="scale"></p><p>Tap inside [−3, 3] × [−3, 3] to move the probe. Blue dots denote zero vectors.</p></section><section class="box"><h2>Across and around the circle</h2><p id="flux" class="big"></p><p id="area"></p><p>For F = (ax + by, cx + dy), divergence is a + d and scalar curl is c − b. Both are constant. By Green’s theorem, multiply each by the disk area πr² to obtain the outward flux and counterclockwise circulation respectively.</p></section><section class="box"><h2>Grid samples</h2><div class="scroll"><table><thead><tr><th>x</th><th>y</th><th>F₁</th><th>F₂</th><th>Length ≈</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV includes the field grid, probe vector and exact coefficients of π for both integrals. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {fieldGrid,field} from './mathematical-engine/models/planes.mjs';
+import {arrow,circle,pair,selectPoint} from './shared-components/plane-view.mjs';
+const defaults={a:0,b:-1,c:1,d:0,x:2,y:1,radius:2};
+const pi=n=>n===0?'0':(n===1?'':n===-1?'−':n)+'π';
+const {load,draw}=setup({module:'vector.html',defaults,limits:fieldGrid,calculate:field,
+  render(s,r){
+    const term=(a,b)=>a+'x'+(b<0?' − '+(-b):' + '+b)+'y';
+    text('equation','F(x, y) = ('+term(s.a,s.b)+', '+term(s.c,s.d)+')');
+    text('answer','Divergence = '+r.div+' · scalar curl = '+r.curl);
+    text('detail','F'+pair([s.x,s.y])+' = '+pair(r.selected)+' · length ≈ '+fmt(Math.hypot(...r.selected)));
+    text('flux','Outward flux = '+pi(r.flux)+' · counterclockwise circulation = '+pi(r.circulation));
+    text('area','Disk area = '+pi(s.radius**2));
+    const g=frame(-4,4,-4,4,true);
+    const peak=Math.max(...r.vectors.map(([x,y,u,v])=>Math.hypot(u,v)));
+    const scale=peak ? .82/peak : 1;
+    const vector=(x,y,u,v,col,w)=>arrow(g,x,y,u*scale,v*scale,col,w);
+    g.plot('plot',circle(g,0,0,s.radius)+r.vectors.map(t=>vector(...t,blue,2)).join('')+
+      vector(s.x,s.y,...r.selected,amber,4)+g.dot(s.x,s.y,amber,5));
+    text('scale',peak?'All arrows use the same length scale, approximately '+fmt(scale)+' plot units per vector unit.':'The field is zero everywhere.');
+    table('rows',r.vectors.map(([x,y,u,v])=>[x,y,u,v,fmt(Math.hypot(u,v))]));
+  },
+  csv:(s,r)=>csv(s,['grid_x','grid_y','Fx','Fy','probe_Fx','probe_Fy','divergence','curl','flux_over_pi','circulation_over_pi'],
+    r.vectors.map(row=>[...row,...r.selected,r.div,r.curl,r.flux,r.circulation]))
+});
+selectPoint(frame(-4,4,-4,4,true),draw);
+presets(load,defaults,{source:{a:1,b:0,c:0,d:1},sink:{a:-1,b:0,c:0,d:-1},saddle:{a:1,b:0,c:0,d:-1},still:{a:0,b:0,c:0,d:0}});
+
+</script></body></html>

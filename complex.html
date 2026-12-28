@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Complex analysis | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/pure.html">Pure mathematics</a><a href="./geometry.html">Geometry</a><a href="./fourier.html">Fourier</a><a href="./calculus.html">Calculus</a></nav>
+<header><h1>Complex analysis</h1><p>Map a point and its circle centred at zero. Compare direction, modulus and complex differentiability.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<label for="map">Mapping</label><select id="map"><option value="square">Square · z²</option><option value="inverse">Reciprocal · 1/z</option><option value="conjugate">Conjugation</option><option value="rotate">Quarter turn · iz</option></select><div class="panel"><div class="field"><label for="x">Real part</label>
+<input id="x" type="text" inputmode="text" autocomplete="off" aria-label="Real part">
+<input id="xRange" type="range" step="0.1" min="-3" max="3" aria-label="Real part slider"></div>
+<div class="field"><label for="y">Imaginary part</label>
+<input id="y" type="text" inputmode="text" autocomplete="off" aria-label="Imaginary part">
+<input id="yRange" type="range" step="0.1" min="-3" max="3" aria-label="Imaginary part slider"></div>
+</div><div class="actions"><button id="reciprocal">Reciprocal</button><button id="reflect">Conjugate</button><button id="quarter">Quarter turn</button><button id="origin">Square at zero</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="detail"></p><p id="derivative"></p></section>
+<section class="box"><h2>From z to f(z)</h2><div class="twins"><div><h3>Input plane</h3><svg id="plot" class="chart square tap" role="img" aria-label="Input circle and point" viewBox="0 0 720 344"></svg></div><div><h3>Image plane</h3><svg id="image" class="chart square" role="img" aria-label="Mapped circle and point" viewBox="0 0 720 344"></svg></div></div><p id="turns" class="equation"></p><p>Coordinates are (real, imaginary). Orange marks the selected points. Tap the input plane within ±3 on each axis. The image plane rescales independently. Arrows show the direction of increasing angle.</p></section><section class="box"><h2>Domain and argument</h2><p>The principal argument is in (−π, π]. At zero it is undefined. The reciprocal excludes zero. Conjugation reverses the imaginary coordinate, so it is nowhere complex differentiable.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV samples both circles at one-degree increments and records the probe image. Undefined derivative entries are blank. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {complexGrid,complex} from './mathematical-engine/models/planes.mjs';
+import {arrow,pair,selectPoint} from './shared-components/plane-view.mjs';
+const defaults={x:1,y:1,map:'square'};
+const {load,draw}=setup({module:'complex.html',defaults,limits:complexGrid,calculate:complex,
+  render(s,r){
+    text('answer','f(z) = '+r.formula+' · image ≈ '+pair(r.image));
+    text('detail','|z| ≈ '+fmt(r.modulus)+' · '+(r.theta===null?'arg(0) is undefined':'principal arg(z) ≈ '+fmt(r.theta)+' rad')+' · |f(z)| ≈ '+fmt(r.outputRadius));
+    text('derivative',r.derivative?'Complex derivative ≈ '+pair(r.derivative):'No complex derivative. Real and imaginary increments give different difference quotients.');
+    text('turns',!r.modulus?'The circle collapses to the origin. Winding about zero is undefined.':
+      'One counterclockwise turn in the input gives '+(r.degree===2?'two counterclockwise turns':r.degree===1?'one counterclockwise turn':'one clockwise turn')+' in the image.');
+    const paint=(id,range,point,j,colour)=>{
+      const g=frame(-range,range,-range,range,true);
+      const data=r.rows.map(row=>row.slice(j,j+2));
+      const [x,y]=data[32],[a,b]=data[42];
+      g.plot(id,g.path(data,colour)+arrow(g,x,y,a-x,b-y,colour,3)+g.line(0,0,...point,amber,3)+g.dot(...point,amber,7));
+    };
+    paint('plot',4.5,[s.x,s.y],1,blue);
+    paint('image',Math.max(.01,r.outputRadius*1.25),r.image,3,green);
+  },
+  csv:(s,r)=>csv(s,['degrees','input_real','input_imag','image_real','image_imag','probe_real_out','probe_imag_out','derivative_real','derivative_imag'],
+    r.rows.map(row=>[...row,...r.image,...(r.derivative??[null,null])]))
+});
+selectPoint(frame(-4.5,4.5,-4.5,4.5,true),draw);
+presets(load,defaults,{reciprocal:{map:'inverse'},reflect:{map:'conjugate'},quarter:{map:'rotate'},origin:{x:0,y:0}});
+
+</script></body></html>

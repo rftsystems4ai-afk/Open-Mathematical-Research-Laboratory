@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Numerical integration | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/applied.html">Applied mathematics</a><a href="./ode.html">ODEs</a><a href="./phase.html">Phase space</a><a href="./chaos.html">Chaos</a></nav>
+<header><h1>Numerical integration</h1><p>Compare three composite integration rules with a known integral. Explore exact agreement, approximation error and reversed bounds.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<label for="curve">Integrand</label><select id="curve"><option value="quartic">x⁴</option><option value="linear">2x − 1</option><option value="cubic">x³ − x</option><option value="absolute">|x|</option></select><label for="method">Show approximation</label><select id="method"><option value="simpson">Simpson</option><option value="mid">Midpoint</option><option value="trap">Trapezoidal</option></select><div class="panel"><div class="field"><label for="left">Start</label>
+<input id="left" type="text" inputmode="text" autocomplete="off" aria-label="Start">
+<input id="leftRange" type="range" step="1" min="-3" max="3" aria-label="Start slider"></div>
+<div class="field"><label for="right">End</label>
+<input id="right" type="text" inputmode="text" autocomplete="off" aria-label="End">
+<input id="rightRange" type="range" step="1" min="-3" max="3" aria-label="End slider"></div>
+<div class="field"><label for="pairs">Pairs of intervals</label>
+<input id="pairs" type="text" inputmode="numeric" autocomplete="off" aria-label="Pairs of intervals">
+<input id="pairsRange" type="range" step="1" min="1" max="20" aria-label="Pairs of intervals slider"></div>
+</div><div class="actions"><button id="reverse">Reversed bounds</button><button id="corner">Corner with error</button><button id="cancelError">Errors cancel</button><button id="cubic">Cubic</button><button id="zero">Equal bounds</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="detail"></p><p id="orientation"></p></section>
+<section class="box"><h2>Approximating the integrand</h2><div class="key"><span class="blue">Integrand</span><span class="green">Approximation</span><span class="orange">Samples</span></div><svg id="plot" class="chart " role="img" aria-label="Integrand and selected quadrature rule" viewBox="0 0 720 344"></svg><p id="count"></p><p class="warning" id="caution"></p><div class="actions"><button id="less">One fewer pair</button><button id="more">One more pair</button></div><p>The shading follows the approximation. Areas below the axis contribute with the opposite sign to areas above it. A graph can hide small differences.</p></section><section class="box"><h2>Compare all three rules</h2><div class="scroll"><table><thead><tr><th>Rule</th><th>Exact sum</th><th>Decimal ≈</th><th>Absolute error</th></tr></thead><tbody id="rows"></tbody></table></div><p>The midpoint rule uses rectangles, the trapezoidal rule uses line segments and Simpson’s rule uses a quadratic through each group of three consecutive nodes spanning two intervals. Simpson integrates cubics exactly. A corner inside a pair can break that agreement.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV lists nodes and midpoints as decimals with the exact integral and rule sums as fractions. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {quadratureGrid,quadrature} from './mathematical-engine/models/analysis.mjs';
+const defaults={left:0,right:2,pairs:2,curve:'quartic',method:'simpson'};
+const names={mid:'Midpoint',trap:'Trapezoidal',simpson:'Simpson'};
+const {load,draw}=setup({module:'quadrature.html',defaults,limits:quadratureGrid,calculate:quadrature,
+  render(s,r){
+    const {left:l,right:h,method}=s,t=r.results.find(v=>v.method===method);
+    text('answer','Integral of '+r.formula+' from '+l+' to '+h+' = '+r.exact.exact);
+    text('detail',names[method]+' sum = '+t.value.exact+' ≈ '+fmt(t.value.value,10)+' · absolute error = '+t.error);
+    text('orientation',l===h?'Equal bounds give zero width and zero integral.':l>h?'Integrate from right to left. Reversing the bounds reverses the sign.':'Integrate from left to right.');
+    text('count',r.n+' equal subintervals · signed step ≈ '+fmt((h-l)/r.n));
+    const spansCorner=s.curve==='absolute'&&l*h<0&&(l*s.pairs)%(h-l)!==0;
+    text('caution',method==='simpson'&&spansCorner?(t.error==='0'?
+      'The quadratic misses the corner at zero. Its signed errors cancel over the interval, so the integral is exact.':
+      'One quadratic spans the corner at zero. It misses part of the area. Try changing the number of interval pairs.'):'');
+    const lines=[],samples=r.samples;
+    if(l!==h)for(let i=0;i<2*r.n;i+=method==='simpson'?4:2){
+      const {x:a,y:u}=samples[i],{x:b,y:v}=samples[i+2];
+      if(method==='simpson'){
+        const {x:c,y:w}=samples[i+4];
+        lines.push(Array.from({length:41},(_,j)=>{
+          const z=j/20;
+          return [a+(c-a)*z/2,u*(z-1)*(z-2)/2-v*z*(z-2)+w*z*(z-1)/2];
+        }));
+      }else if(method==='trap')lines.push([[a,u],[b,v]]);
+      else lines.push([[a,samples[i+1].y],[b,samples[i+1].y]]);
+    }
+    const ys=[0,...r.trace.map(p=>p[1]),...lines.flat().map(p=>p[1])];
+    const lo=Math.min(...ys),hi=Math.max(...ys),pad=Math.max(.2,(hi-lo)*.12);
+    const g=frame(Math.min(l,h)-.2,Math.max(l,h)+.2,lo-pad,hi+pad);
+    let svg='';
+    for(const pts of lines){
+      const path=[[pts[0][0],0],...pts,[pts.at(-1)[0],0]];
+      svg+='<polygon points="'+path.map(([x,y])=>g.X(x)+','+g.Y(y)).join(' ')+'" fill="#d8f0e7"/>'+g.path(path,green,2);
+    }
+    svg+=g.path(r.trace,blue,3)+g.line(Math.min(l,h)-.2,0,Math.max(l,h)+.2,0,'#617990',1);
+    for(const [i,p] of samples.entries())if((i%2===1)===(method==='mid'))svg+=g.dot(p.x,p.y,amber,4);
+    g.plot('plot',svg);
+    table('rows',r.results.map(v=>[names[v.method],v.value.exact,fmt(v.value.value,10),v.error]));
+    get('rows').children[r.results.indexOf(t)].className='highlight';
+    get('less').disabled=s.pairs===1;get('more').disabled=s.pairs===20;
+  },
+  csv:(s,r)=>csv(s,['sample_x','sample_y','node_or_midpoint','integral','midpoint_sum','trapezoidal_sum','simpson_sum'],
+    r.samples.map((p,i)=>[p.x,p.y,i%2?'midpoint':'node',r.exact.exact,...r.results.map(v=>v.value.exact)]))
+});
+presets(load,defaults,{reverse:{left:2,right:0},corner:{curve:'absolute',left:-1,right:1,pairs:1},cancelError:{curve:'absolute',left:-1,right:2,pairs:1},cubic:{curve:'cubic',left:-1,right:3},zero:{left:1,right:1}});
+stepper('pairs',draw,1);
+
+</script></body></html>

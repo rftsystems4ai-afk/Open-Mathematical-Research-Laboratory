@@ -16,3 +16,13 @@
 .work .warning:empty{display:none}
 .work .highlighted{outline:2px solid var(--blue);outline-offset:-2px}
 @media(max-width:540px){.work .chart:not(.square) text{font-size:21px}.work .box{padding:12px}.work .chart{overflow:visible}}
+.work .board{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.work .board button{padding:0;position:relative;font-variant-numeric:tabular-nums}
+.work .board .prime{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.work .board .factor{background:#d6efe5;color:#04483b;border-color:#00735f}
+.work .board .multiple:before{content:"";position:absolute;top:2px;right:2px;border-radius:50%;width:6px;height:6px;background:#b94f0d}
+.work .board button[aria-pressed=true]{outline:3px solid #17578a;outline-offset:-3px;background:#d6efe5;color:#04483b}
+.work .twins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
+.work .twins>div{min-width:0}
+.work .actions button[aria-pressed=true]{background:#076857;color:#fff}
+@media(max-width:610px){.work .board{grid-template-columns:repeat(6,1fr);gap:4px}}

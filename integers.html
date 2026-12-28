@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Number theory | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/pure.html">Pure mathematics</a><a href="./geometry.html">Geometry</a><a href="./fourier.html">Fourier</a><a href="./calculus.html">Calculus</a></nav>
+<header><h1>Number theory</h1><p>Select a whole number and explore the relationship between its divisors, prime numbers and remainders.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<div class="panel"><div class="field"><label for="n">Selected integer</label>
+<input id="n" type="text" inputmode="numeric" autocomplete="off" aria-label="Selected integer">
+<input id="nRange" type="range" step="1" min="1" max="120" aria-label="Selected integer slider"></div>
+<div class="field"><label for="divisor">Divide by</label>
+<input id="divisor" type="text" inputmode="numeric" autocomplete="off" aria-label="Divide by">
+<input id="divisorRange" type="range" step="1" min="1" max="12" aria-label="Divide by slider"></div>
+</div><div class="actions"><button id="unit">One</button><button id="prime">A large prime on the board</button><button id="abundant">Many divisors</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="detail"></p><p id="identity" class="equation"></p><p id="count"></p></section>
+<section class="box"><h2>The integers from 1 to 120</h2><p>Tap a number to select it. The blue outline marks your choice. Green marks its divisors, underlines mark primes and orange dots mark multiples of the divisor in the second control.</p><div id="board" class="board" role="group" aria-label="Integer board"></div></section><section class="box"><h2>Factor pairs</h2><div class="scroll"><table><thead><tr><th>Factor</th><th>Partner</th><th>Product</th></tr></thead><tbody id="rows"></tbody></table></div><p>Each pair occurs once. A prime has exactly two distinct positive divisors. In n = dq + r, the remainder r satisfies 0 ≤ r &lt; d.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV lists each integer, its classification, divisor count, quotient and remainder. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {integersGrid,integers} from './mathematical-engine/models/structures.mjs';
+const defaults={n:36,divisor:5};
+const {draw,load}=setup({module:'integers.html',defaults,limits:integersGrid,calculate:integers,
+  render(s,r){
+    const {n,divisor:d}=s,v=r.selected;
+    text('answer',n+(n===1?' is neither prime nor composite':v.prime?' is prime':' is composite'));
+    text('identity',n+' = '+d+' × '+v.q+' + '+v.r);
+    text('detail','Positive divisors ('+v.count+') · '+r.divisors.join(', '));
+    text('count',r.primes+' primes from 1 to '+n+'.');
+    const board=get('board');
+    for(const row of r.rows){
+      if(!board.children[row.v-1]){
+        const button=element('button',row.v);
+        button.onclick=()=>{get('n').value=row.v;draw('n')};board.append(button);
+      }
+      const b=board.children[row.v-1];
+      b.className=[row.divides?'factor':'',row.prime?'prime':'',!row.r?'multiple':''].join(' ');
+      b.setAttribute('aria-pressed',String(row.v===n));
+      b.setAttribute('aria-label',row.v+(row.prime?' prime':'')+(row.divides?' divides '+n:'')+(!row.r?' multiple of '+d:''));
+    }
+    table('rows',r.divisors.filter(t=>t*t<=n).map(t=>[t,n/t,t+' × '+n/t+' = '+n]));
+  },
+  csv:(s,r)=>csv(s,['integer','prime','divides_n','positive_divisor_count','quotient','remainder'],
+    r.rows.map(v=>[v.v,+v.prime,+v.divides,v.count,v.q,v.r]))
+});
+presets(load,defaults,{unit:{n:1},prime:{n:113},abundant:{n:120,divisor:6}});
+
+</script></body></html>

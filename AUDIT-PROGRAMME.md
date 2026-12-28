@@ -39,6 +39,13 @@ Status: OPEN. The interactive tools are development previews. All existing accep
 - [ ] A31 Logistic orbits and bifurcation sampling.
 - [ ] A32 Distribution tails, densities and masses.
 - [ ] A33 Exact binomial testing and confidence intervals.
+- [ ] A34 Number theory, primes, divisors and Euclidean division.
+- [ ] A35 Three-point spaces, generated topologies and subset operations.
+- [ ] A36 Global optimisation of a quadratic on a closed interval.
+- [ ] A37 Planar linear fields, flux and circulation.
+- [ ] A38 Complex mappings, domains and derivatives.
+- [ ] A39 Composite quadrature and signed integration error checks.
+- [ ] A40 Ellipse frames, curvature and osculating circles.
 
 ## Per-item protocol
 Inspect source; reproduce failures; preserve failing fixtures; correct; run independent reference and adversarial tests; verify UI and exports; record revision, commands, actual results, limitations and remaining gates. Statuses: open, defect found, corrected pending verification, accepted within documented scope. Any material unresolved correctness defect blocks acceptance. Unsupported operations must fail explicitly. Do not expand scope to avoid closing existing defects.
@@ -212,3 +219,21 @@ All 26 changed files in [revision ca3c48a5](https://github.com/rftsystems4ai-afk
 - **Binomial test** · Equality at 10% gave no rejection. Ten successes in ten fair trials gave a p-value of 1/512 and rejection at 5%. Selecting the bar at five successes updated both controls and gave a p-value of one.
 
 No page exceeded the tested desktop viewport width. These checks leave physical mobile, pixel-level, native file and offline verification open.
+
+### A34–A40 · Interactive previews, 28 December 2026
+
+Starting revision [fa1954d9](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/commit/fa1954d9fd4df82ae7d4708356363da397553dd6). These are bounded teaching experiments. Each acceptance item stays open.
+
+| Tool | Scope | Reference checks |
+|---|---|---|
+| A34 Number theory | Integers 1–120 and divisors 1–12. Positive factor pairs, primes and Euclidean division. | All 1,440 settings compared to a sieve, rational divisibility and Python divmod. One is neither prime nor composite. |
+| A35 Point-set topology | Start with the empty set, the whole three-point set and any selection of the other six subsets. The generated topology may be larger. | All 512 settings compared against intersections of containing topologies from the full list of 29 labelled spaces. Checked connectedness, missing-set witnesses, interiors, closures and boundaries. |
+| A36 Optimisation | Linear, quadratic and constant objectives on [−4, 4]. Integer coefficients and rational candidate comparisons. The probe is separate. | For all 3,366 coefficient and objective combinations, exact substitution on a grid containing every candidate checked both the optimum and ties. The comparison includes flat objectives. |
+| A37 Vector calculus | Linear planar fields through the origin. Circle centred at zero. Common arrow scale within each diagram. | All 7,203 matrix and radius combinations at one probe checked against matrix multiplication and numerical boundary integrals. The 32 evenly spaced angles integrate these trigonometric polynomials of degree at most two up to rounding. |
+| A38 Complex analysis | Square, reciprocal, conjugation and a quarter turn. Domain excludes zero for the reciprocal. Conjugation has no complex derivative. | All 14,883 defined settings checked for image, derivative where defined, modulus and argument where defined. A separate comparison checked 22,743 circle sample pairs. The excluded setting hides results and disables exports. |
+| A39 Numerical integration | Three composite rules, four integrands, integer bounds in [−3, 3] and 1–20 pairs. Exact rational sums and absolute errors. Graphs use sampled coordinates. | 11,760 results compared to Python rational sums and independent quadrature with rational recovery. Checked 588 plot grids including reversed and equal limits. |
+| A40 Differential geometry | Counterclockwise ellipses with integer radii 1–4. One-degree steps including both endpoints. | All 5,776 samples compared to independently projected normal acceleration, speed, moving frame, curvature, radius and centre. |
+
+**Correction during testing.** A first test incorrectly expected nonzero Simpson error for the absolute value function on [−1, 2] with two subintervals. Its quadratic misses the corner but the errors cancel and both integrals equal 5/2. The retained regression compares this with [−1, 1], where the sum is 2/3 and the integral is 1. Doubling the number of subintervals then makes zero a pair boundary, restoring exact agreement. The two presets show the distinction.
+
+Run `python tests/fields_reference.py` with NumPy, SciPy and Node. Floating comparisons use relative tolerance 2e-12 and absolute tolerance 1e-12. Run `OMRL_FULL=1 node --test tests/*.test.mjs` for regression including 1,068 single-control positions in the new simulated pages. The checks include selected plot clicks, linked buttons, invalid controls, corrupted files, mismatched imports and CSV equality after restore. Simulated controls and offline routing do not exercise a physical touch screen, native file dialogs or an installed offline upgrade. The separate browser script covers the new routes but the local Chromium executable remains unavailable.

@@ -35,7 +35,7 @@ def run(browser,mobile):
     for name in ('index','universal','explorer','surface','calculus','linear','laboratory'):
         navigate(name)
     print('Pages loaded',mobile,flush=True)
-    for name in ('counting','binomial','conditional','graph','sets','logic','markov','roots','geometry','ode','phase','chaos','fourier','distributions','testing'):
+    for name in ('counting','binomial','conditional','graph','sets','logic','markov','roots','geometry','ode','phase','chaos','fourier','distributions','testing','integers','topology','optimisation','vector','complex','quadrature','curvature'):
         navigate(name)
         assert p.is_visible('#results') and not txt('error')
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -92,6 +92,30 @@ def run(browser,mobile):
         elif name=='distributions':
             p.click('#tail')
             assert '1 −' in txt('answer')
+        elif name=='integers':
+            p.click('#unit')
+            assert 'neither' in txt('answer')
+        elif name=='topology':
+            p.click('#missing')
+            assert '∩' in txt('proof')
+        elif name=='optimisation':
+            p.click('#tie')
+            assert '-4 and 4' in txt('answer')
+        elif name=='vector':
+            p.click('#source')
+            assert '8π' in txt('flux')
+        elif name=='complex':
+            p.click('#reciprocal')
+            fill('x',0)
+            fill('y',0)
+            assert not p.is_visible('#results') and p.is_disabled('#csv')
+            p.click('#reflect')
+        elif name=='quadrature':
+            p.click('#reverse')
+            assert '-32/5' in txt('answer')
+        elif name=='curvature':
+            p.click('#broad')
+            assert '0.0625' in txt('answer')
         elif name=='testing':
             p.click('#tie')
             assert 'Do not reject' in txt('answer')
@@ -197,7 +221,7 @@ def run(browser,mobile):
     backup=download('backup')
     assert json.loads(json.loads(backup)['body'])['payload']['draft']['title']=='Audit'
     ctx.set_offline(True)
-    for page in ('index','universal','explorer','surface','calculus','linear','counting','binomial','conditional','graph','sets','logic','markov','roots','geometry','ode','phase','chaos','fourier','distributions','testing','laboratory',
+    for page in ('index','universal','explorer','surface','calculus','linear','counting','binomial','conditional','graph','sets','logic','markov','roots','geometry','ode','phase','chaos','fourier','distributions','testing','integers','topology','optimisation','vector','complex','quadrature','curvature','laboratory',
                  'disciplines/pure','disciplines/applied','disciplines/discrete',
                  'disciplines/probability-statistics','disciplines/advanced','disciplines/computational'):
         navigate(page)

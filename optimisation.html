@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quadratic optimisation | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/applied.html">Applied mathematics</a><a href="./ode.html">ODEs</a><a href="./phase.html">Phase space</a><a href="./chaos.html">Chaos</a></nav>
+<header><h1>Quadratic optimisation</h1><p>Find the global minimum or maximum on [−4, 4]. Compare exact candidates with a point you choose.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<label for="goal">Objective</label><select id="goal"><option value="min">Minimise</option><option value="max">Maximise</option></select><div class="panel"><div class="field"><label for="a">Quadratic a</label>
+<input id="a" type="text" inputmode="text" autocomplete="off" aria-label="Quadratic a">
+<input id="aRange" type="range" step="1" min="-4" max="4" aria-label="Quadratic a slider"></div>
+<div class="field"><label for="b">Linear b</label>
+<input id="b" type="text" inputmode="text" autocomplete="off" aria-label="Linear b">
+<input id="bRange" type="range" step="1" min="-8" max="8" aria-label="Linear b slider"></div>
+<div class="field"><label for="c">Constant c</label>
+<input id="c" type="text" inputmode="text" autocomplete="off" aria-label="Constant c">
+<input id="cRange" type="range" step="1" min="-5" max="5" aria-label="Constant c slider"></div>
+<div class="field"><label for="probe">Inspect x</label>
+<input id="probe" type="text" inputmode="text" autocomplete="off" aria-label="Inspect x">
+<input id="probeRange" type="range" step="0.1" min="-4" max="4" aria-label="Inspect x slider"></div>
+</div><div class="actions"><button id="vertex">Interior maximum</button><button id="tie">Tied endpoints</button><button id="flat">Constant</button><button id="linear">Linear</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="detail"></p><p class="equation" id="equation"></p></section>
+<section class="box"><h2>Function against x</h2><div class="key"><span class="blue">Function</span><span class="green">Optimal</span><span class="orange">Inspection point</span></div><svg id="plot" class="chart tap" role="img" aria-label="Quadratic and optimal points" viewBox="0 0 720 344"></svg><p>Tap the plot to inspect x in steps of 0.1. The exact optimum can lie between slider positions.</p></section><section class="box"><h2>Candidate comparison</h2><div class="scroll"><table><thead><tr><th>Candidate</th><th>x</th><th>f(x)</th><th>Optimal</th></tr></thead><tbody id="rows"></tbody></table></div><p id="reason"></p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV gives exact candidates and the inspected value and slope. Import fractions as text. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {optimisationGrid,optimum} from './mathematical-engine/models/analysis.mjs';
+const defaults={a:1,b:-3,c:1,probe:0,goal:'min'};
+const {draw,load}=setup({module:'optimisation.html',defaults,limits:optimisationGrid,calculate:optimum,
+  render(s,r){
+    const {a,b,c,probe:x}=s;
+    const signed=n=>n<0?' − '+(-n):' + '+n;
+    text('equation','f(x) = '+a+'x²'+signed(b)+'x'+signed(c));
+    text('answer',(s.goal==='min'?'Minimum':'Maximum')+' = '+r.winners[0].y.exact+
+      (r.constant?' for every x in [−4, 4]':' at x = '+r.winners.map(q=>q.x.exact).join(' and ')));
+    text('detail','At x = '+x+', f(x) = '+r.probe.y.exact+' and f′(x) = '+r.slope.exact+'.');
+    const heights=r.candidates.map(p=>p.y.value);
+    const lo=Math.min(...heights),hi=Math.max(...heights),pad=Math.max(1,(hi-lo)*.12);
+    const g=frame(-4,4,lo-pad,hi+pad);
+    const y=r.probe.y.value;
+    g.plot('plot',g.path(r.rows,r.constant?green:blue)+g.line(x,lo-pad,x,y,amber)+
+      g.dot(x,y,amber,10)+r.winners.map(p=>g.dot(p.x.value,p.y.value,green,6)).join(''));
+    get('plot').onclick=e=>{
+      const [u,v]=g.pointer('plot',e);
+      if(u>=-4&&u<=4&&v>=lo-pad&&v<=hi+pad){get('probe').value=Math.round(10*u)/10;draw('probe')}
+    };
+    table('rows',r.candidates.map(p=>[Math.abs(p.x.value)===4?'Endpoint':'Stationary',p.x.exact,p.y.exact,r.winners.includes(p)?'Yes':'No']));
+    text('reason',r.constant?'The function is constant. Both endpoints and every point between them are optimal.':
+      'A continuous quadratic or linear function on this closed interval attains both extrema. Compare endpoints and any interior point where 2ax + b = 0.');
+  },
+  csv:(s,r)=>csv(s,['candidate_x','candidate_y','optimal','all_points_optimal','probe_y','probe_slope'],
+    r.candidates.map(v=>[v.x.exact,v.y.exact,+r.winners.includes(v),+r.constant,r.probe.y.exact,r.slope.exact]))
+});
+presets(load,defaults,{tie:{a:-1,b:0},flat:{a:0,b:0,c:3},linear:{a:0,b:2},vertex:{a:-3,b:5,goal:'max'}});
+
+</script></body></html>

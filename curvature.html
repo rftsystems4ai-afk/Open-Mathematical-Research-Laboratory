@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Differential geometry | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/advanced.html">Advanced mathematics</a><a href="./geometry.html">Geometry</a><a href="./vector.html">Vector calculus</a></nav>
+<header><h1>Differential geometry</h1><p>Follow an ellipse through a complete turn. Explore its unit tangent, inward unit normal and circle of curvature.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<div class="panel"><div class="field"><label for="a">Horizontal radius</label>
+<input id="a" type="text" inputmode="numeric" autocomplete="off" aria-label="Horizontal radius">
+<input id="aRange" type="range" step="1" min="1" max="4" aria-label="Horizontal radius slider"></div>
+<div class="field"><label for="b">Vertical radius</label>
+<input id="b" type="text" inputmode="numeric" autocomplete="off" aria-label="Vertical radius">
+<input id="bRange" type="range" step="1" min="1" max="4" aria-label="Vertical radius slider"></div>
+<div class="field"><label for="angle">Parameter t (degrees)</label>
+<input id="angle" type="text" inputmode="numeric" autocomplete="off" aria-label="Parameter t (degrees)">
+<input id="angleRange" type="range" step="1" min="0" max="360" aria-label="Parameter t (degrees) slider"></div>
+</div><div class="actions"><button id="round">Circle</button><button id="tip">Sharp end</button><button id="broad">Broad side</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="detail"></p><p id="frame"></p><p id="centre"></p></section>
+<section class="box"><h2>Local geometry</h2><div class="key"><span class="blue">Ellipse</span><span class="orange">Point and tangent</span><span class="green">Normal and osculating circle</span></div><svg id="plot" class="chart square" role="img" aria-label="Ellipse with osculating circle" viewBox="0 0 720 344"></svg><p id="note"></p></section><section class="box"><h2>Curvature against parameter in degrees</h2><svg id="profile" class="chart tap" role="img" aria-label="Curvature versus angle" viewBox="0 0 720 344"></svg><div class="actions"><button id="less">Previous degree</button><button id="more">Next degree</button></div><p>Tap the profile to select an angle. For (a cos t, b sin t) with t in radians, speed v = √(a² sin² t + b² cos² t), κ = ab/v³ and radius = 1/κ. The centre lies one radius along the inward unit normal.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV gives all 361 sampled frames including the repeated endpoint. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {curvatureGrid,curvature} from './mathematical-engine/models/planes.mjs';
+import {arrow,circle,pair} from './shared-components/plane-view.mjs';
+const defaults={a:3,b:2,angle:30};
+const {load,draw}=setup({module:'curvature.html',defaults,limits:curvatureGrid,calculate:curvature,
+  render(s,r){
+    const p=r.p,[cx,cy]=p.centre;
+    text('answer','Curvature κ ≈ '+fmt(p.kappa)+' · radius ≈ '+fmt(p.radius));
+    text('detail','Position ≈ '+pair([p.x,p.y])+' · speed per radian ≈ '+fmt(p.speed));
+    text('frame','T ≈ '+pair(p.T)+' · N ≈ '+pair(p.N));
+    text('centre','Centre of curvature ≈ '+pair(p.centre));
+    const m=1.14*Math.max(s.a+1,s.b+1,Math.abs(cx)+p.radius,Math.abs(cy)+p.radius);
+    const g=frame(-m,m,-m,m,true);
+    g.plot('plot',circle(g,cx,cy,p.radius)+g.line(cx,cy,p.x,p.y,light,2)+g.dot(cx,cy,green,5)+
+      g.path(r.rows.map(v=>[v.x,v.y]),blue,3)+arrow(g,p.x,p.y,...p.T,amber,3)+arrow(g,p.x,p.y,...p.N,green,3)+g.dot(p.x,p.y,amber,5));
+    text('note',s.a===s.b?'The ellipse is a circle. The two curves coincide, and the curvature is constant.':
+      'The axes adjust to fit the entire osculating circle. The tangent and inward normal both have length one.');
+    const h=frame(0,360,0,1.12*Math.max(...r.rows.map(v=>v.kappa)));
+    h.plot('profile',h.path(r.rows.map(v=>[v.i,v.kappa]),blue)+h.dot(p.i,p.kappa,amber,7));
+    get('profile').onclick=e=>{
+      const [a,k]=h.pointer('profile',e);
+      if(a>=0&&a<=360&&k>=0&&h.Y(k)>=25){get('angle').value=Math.round(a);draw('angle')}
+    };
+    get('less').disabled=!s.angle;get('more').disabled=s.angle===360;
+  },
+  csv:(s,r)=>csv(s,['degrees','x','y','speed_per_radian','Tx','Ty','Nx','Ny','curvature','radius','centre_x','centre_y'],
+    r.rows.map(v=>[v.i,v.x,v.y,v.speed,...v.T,...v.N,v.kappa,v.radius,...v.centre]))
+});
+presets(load,defaults,{round:{a:2,b:2},tip:{a:4,b:1,angle:0},broad:{a:4,b:1,angle:90}});
+stepper('angle',draw,1);
+
+</script></body></html>

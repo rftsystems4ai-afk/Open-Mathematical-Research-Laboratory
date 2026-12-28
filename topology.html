@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Point-set topology | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/pure.html">Pure mathematics</a><a href="./geometry.html">Geometry</a><a href="./fourier.html">Fourier</a><a href="./calculus.html">Calculus</a></nav>
+<header><h1>Point-set topology</h1><p>Build a topology on three points. Choose a starting family, test its axioms and inspect the smallest topology containing it.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<div class="panel"><div class="field"><label for="family">Family code</label>
+<input id="family" type="text" inputmode="numeric" autocomplete="off" aria-label="Family code">
+<input id="familyRange" type="range" step="1" min="0" max="63" aria-label="Family code slider"></div>
+<div class="field"><label for="subset">Subset code</label>
+<input id="subset" type="text" inputmode="numeric" autocomplete="off" aria-label="Subset code">
+<input id="subsetRange" type="range" step="1" min="0" max="7" aria-label="Subset code slider"></div>
+</div><div class="actions"><button id="trivial">Indiscrete</button><button id="discrete">Discrete</button><button id="missing">Missing intersection</button><button id="separate">Separate A</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="proof"></p></section>
+<section class="box"><h2>Starting family</h2><p>Toggle any of the six sets below. The empty set and X = {A, B, C} are always included. Selected buttons are green.</p><div id="generators" class="actions" role="group" aria-label="Starting sets"></div><p class="hint">The buttons, in order, add 1, 2, 4, 8, 16 and 32 to the family code. On a finite space, closure under pairwise unions and intersections suffices here.</p></section><section class="box"><h2>Generated topology</h2><p id="count" class="big"></p><p id="opens"></p><p>We add all missing unions and intersections until no set changes. A space is disconnected if a nonempty proper subset is both open and closed.</p><h3>Inspect a subset S</h3><div id="inspect" class="actions" role="group" aria-label="Inspected set"></div><p id="detail" class="equation"></p><div class="scroll"><table><thead><tr><th>Set</th><th>Starting</th><th>Open</th><th>Closed</th><th>Interior</th><th>Closure</th><th>Boundary</th></tr></thead><tbody id="rows"></tbody></table></div><p>Interior is the largest open subset of S. Closure is the smallest closed superset. Removing the interior from the closure gives the boundary.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV uses subset codes with weights A = 1, B = 2 and C = 4. Boolean columns use 1 for true. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {topologyGrid,topology,label} from './mathematical-engine/models/structures.mjs';
+const defaults={family:3,subset:1};
+const {load,draw}=setup({module:'topology.html',defaults,limits:topologyGrid,calculate:topology,
+  render(s,r){
+    const p=r.selected;
+    text('answer',r.witness?'The starting family fails a topology axiom':'The starting family is a topology');
+    if(r.witness){
+      const [i,j,op,k]=r.witness;
+      text('proof',label(i)+' '+op+' '+label(j)+' = '+label(k)+' is missing from the starting family.');
+    }else text('proof','The empty set and X are included. Every pairwise union and intersection stays in the family.');
+    text('count',r.size+' open sets · '+(r.connected?'Connected':'Disconnected'));
+    text('opens',r.rows.filter(t=>t.open).map(t=>label(t.i)).join('   ·   '));
+    text('detail','S = '+label(p.i)+' · interior '+label(p.inside)+' · closure '+label(p.closure)+' · boundary '+label(p.boundary));
+    for(const [id,key,list] of [['generators','family',r.rows.slice(1,7)],['inspect','subset',r.rows]]){
+      const board=get(id);
+      list.forEach(({i,chosen},j)=>{
+        if(!board.children[j]){
+          const b=element('button',label(i));
+          b.onclick=()=>{get(key).value=key==='family'?Number(get(key).value)^(1<<(i-1)):i;draw(key)};
+          board.append(b);
+        }
+        board.children[j].setAttribute('aria-pressed',String(key==='family'?chosen:s.subset===i));
+      });
+    }
+    table('rows',r.rows.map(t=>[label(t.i),t.chosen?'Yes':'No',t.open?'Yes':'No',t.closed?'Yes':'No',label(t.inside),label(t.closure),label(t.boundary)]));
+    get('rows').children[p.i].className='highlight';
+  },
+  csv:(s,r)=>csv(s,['set_code','chosen','open','closed','interior_code','closure_code','boundary_code','connected'],
+    r.rows.map(v=>[v.i,+v.chosen,+v.open,+v.closed,v.inside,v.closure,v.boundary,+r.connected]))
+});
+presets(load,defaults,{trivial:{family:0},discrete:{family:63},missing:{family:20},separate:{family:33}});
+
+</script></body></html>
