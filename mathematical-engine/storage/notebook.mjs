@@ -102,3 +102,13 @@ export function draftText(d){
   if(d.experiments.length)out.push('','## Attached experiments','',...d.experiments.map(a=>'- '+a.name),'','Use Save Work for the full experiment files.');
   return out.join('\n')+'\n';
 }
+
+// Notebook downloads use an optional inline name rather than blocking the browser
+// with a native filename prompt. Every resulting filename still has a unique id.
+export function notebookFilename(suggested,requested,extension,stamp,id){
+ if(!['json','md'].includes(extension)||typeof id!=='string'||!/^[a-f0-9-]+$/i.test(id))throw Error('Invalid download reference');
+ const base=String(requested||'').trim()||String(suggested).replace(/\.[^.]+$/,'')+'-'+stamp;
+ const clean=base.replace(/[^\p{L}\p{N}_ -]/gu,'-').slice(0,100);
+ if(!clean)throw Error('Enter a valid download name');
+ return clean+'-'+id+'.'+extension;
+}
