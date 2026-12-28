@@ -63,3 +63,16 @@ Run from the repository root. The recorded environment used Node 24.24.0, Python
 ### Route inventory
 
 The home page and six discipline pages link to `explorer.html` (polynomial), `universal.html`, `calculus.html`, `surface.html`, `linear.html` (including composition, systems and decompositions) and `laboratory.html` (notebook). The parser, rational arithmetic, linear algebra, polynomial and storage dependencies are listed in `sw.js`. The offline path check also follows local module imports and page links. Re-run it whenever a new dependency is introduced.
+
+### Public deployment and scale regression
+
+[Revision 04de02c8](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/commit/04de02c814b5e4cd288793c16e707bb7b5aefc68) matched all 27 staged file hashes. [Pages run 185](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/actions/runs/52195109937) succeeded. Before propagation, public Chrome displayed no real roots for 0.1x² + 0.6x + 0.9 and about 1.80144e16 for 1/(0.1+0.2−0.3). After reload it displayed one repeated root at −3 and rejected the division. Additional public checks confirmed the following.
+
+- The universal explorer displayed 3/10 for 0.1 + 0.2 and withheld (1e16 + pi) − 1e16.
+- Calculus withheld the derivative of abs(x−1) at 1 and the integral across a pole at 0.1234567.
+- The surface tool withheld quadrature for 1/(x²+y²) and reported signed integral 72 and area 36 for z = 2 on [−3,3]².
+- A zero row with target 1e−12 was inconsistent. A constant 3 × 3 matrix of 0.1 had SVD rank 1 and zero PCA variance.
+
+The subsequent scale audit exposed an absolute tolerance error. At zero the original slope guard rejected abs(x) but accepted 1e−8 abs(x). The updated guard compares differences with local variation and a rounding allowance. The quadrature comparison now scales with the trapezoidal estimate of the integral of |f|. An alias rejection fixture also checks 1e−12 cos(4000 pi x) over [0,1].
+
+All nine Node files passed, including 344 scaled derivative and integral comparisons from 1e−200 to 1e200. These are finite fixtures. The browser checks above cover selected interactions only. The separate automated browser suite, offline restarts, interrupted upgrades and physical mobile checks remain outstanding. No acceptance gate is closed by this entry.

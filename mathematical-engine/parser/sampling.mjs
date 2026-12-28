@@ -11,7 +11,12 @@ export function slope(f,x,h,constant=false) {
   const right=2*((n-y)/(c-x))-(r-y)/(d-x);
   const raw=(r-l)/(d-a),fine=(n-m)/(c-b);
   if(![left,right,raw,fine].every(Number.isFinite))return null;
-  const tolerance=1e-5*Math.max(1,Math.abs(left),Math.abs(right),Math.abs(fine));
+  // A fixed absolute tolerance would turn small corners into horizontal tangents.
+  const change=Math.max(Math.abs(l-y),Math.abs(m-y),Math.abs(n-y),Math.abs(r-y));
+  const noise=Number.EPSILON*Math.max(Math.abs(l),Math.abs(m),Math.abs(y),Math.abs(n),Math.abs(r));
+  if(!Number.isFinite(change)||change<=16*noise)return null;
+  const tolerance=(1e-5*change+8*noise)/h;
+  if(!Number.isFinite(tolerance))return null;
   if(Math.abs(left-right)>tolerance||Math.abs(raw-fine)>tolerance)return null;
   return raw;
 }
