@@ -2,6 +2,7 @@
 import {compile} from '../parser/expression.mjs';
 import {sum} from '../parser/sampling.mjs';
 import {grid} from '../parser/coordinates.mjs';
+import {boundedSettings,boundedSearch} from './bounded-fit.mjs';
 import {representable} from '../parser/arithmetic.mjs';
 export const MAX_ROWS=1000, MAX_BYTES=100000;
 const num=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
@@ -21,7 +22,8 @@ export function parseData(text){
 }
 export function validateFit(s){
  if(!s||!Array.isArray(s.data)||s.data.length<2||s.data.length>MAX_ROWS||s.data.some(r=>!Array.isArray(r)||r.length!==2||!r.every(validNumber)))throw Error('Invalid x,y data.');
- if(!['linear','quadratic','cubic','custom'].includes(s.model)||![0,5].includes(s.holdout))throw Error('Invalid model or holdout selection.');
+ if(!['linear','quadratic','cubic','custom','bounded'].includes(s.model)||![0,5].includes(s.holdout))throw Error('Invalid model or holdout selection.');
+ if(s.model==='bounded')return {data:s.data.map(r=>[...r]),model:s.model,holdout:s.holdout,...boundedSettings(s)};
  const bases=s.model==='custom'?s.bases:Array.from({length:{linear:2,quadratic:3,cubic:4}[s.model]},(_,i)=>i===0?'1':i===1?'u':'u^'+i);
  if(!Array.isArray(bases)||bases.length<1||bases.length>4||bases.some(b=>typeof b!=='string'||!b.trim()||b.length>256))throw Error('Use 1–4 basis expressions of at most 256 characters each.');
  if(s.model==='custom')for(const b of bases){if(compile(b).variables.some(v=>v!=='x'))throw Error('Custom bases may contain x only; coefficients are fitted separately.');}
@@ -62,6 +64,16 @@ function metrics(rows){
 }
 export function calculateFit(input){
  const state=validateFit(input),xs=state.data.map(r=>r[0]),lo=Math.min(...xs),hi=Math.max(...xs),span=hi-lo;
+ if(state.model==='bounded'){
+  const all=state.data.map(([x,y],i)=>({x,y,index:i+1,group:state.holdout&&(i+1)%state.holdout===0?'holdout':'training'}));
+  if(state.holdout&&!all.some(r=>r.group==='holdout'))throw Error('Holdout requires at least five rows.');
+  const q=boundedSearch(state,all.filter(r=>r.group==='training'));
+  const rows=all.map(r=>{try{const y=q.predict(r.x);return {...r,predicted:y,residual:r.y-y}}catch{if(r.group==='training')throw Error('Training prediction unresolved.');return {...r,predicted:null,residual:null}}});
+  const at=hi===lo?null:grid(lo,hi,200),points=at?Array.from({length:201},(_,i)=>at(i)):[lo];
+  const curve=points.map((x,i)=>{try{return {x,y:q.predict(x),safe:i>0&&x>points[i-1]&&q.screen(points[i-1],x)}}catch{return {x,y:null,safe:false}}});
+  const hold=rows.filter(r=>r.group==='holdout');
+  return {state,lo,hi,span,coefficients:[q.info.parameter],condition:null,search:q.info,training:metrics(rows.filter(r=>r.group==='training')),holdout:hold.some(r=>r.predicted===null)?null:metrics(hold),holdoutUnresolved:hold.filter(r=>r.predicted===null).length,rows,curve};
+ }
  const custom=state.model==='custom',engines=custom?state.bases.map(compile):null;
  function basis(x){
   const u=span?2*((x-lo)/span)-1:0;
@@ -90,5 +102,5 @@ export function calculateFit(input){
  return {state,lo,hi,span,coefficients,condition:q.condition,training:metrics(rows.filter(r=>r.group==='training')),holdout:metrics(rows.filter(r=>r.group==='holdout')),rows,curve};
 }
 export function fitCSV(result){
- return ['row,x,y,partition,predicted,residual',...result.rows.map(r=>[r.index,r.x,r.y,r.group,r.predicted,r.residual].join(','))].join('\n')+'\n';
+ return ['row,x,y,partition,predicted,residual',...result.rows.map(r=>[r.index,r.x,r.y,r.group,r.predicted??'',r.residual??''].join(','))].join('\n')+'\n';
 }

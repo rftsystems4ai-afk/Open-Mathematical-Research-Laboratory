@@ -1,0 +1,24 @@
+{
+  "configurations": 48,
+  "method": "SciPy independent bounded scalar minimisation of analytically defined NumPy functions; comparison of every sampled training objective and predicted data value.",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "passing": {
+    "parameters": 48,
+    "objectives": 48,
+    "grid": 2288,
+    "predictions": 2088,
+    "holdout": 24
+  },
+  "maximum_absolute_errors": {
+    "parameters": 1.1962308033020008e-08,
+    "objectives": 3.1786628846405075e-09,
+    "grid": 1.6653345369377348e-16,
+    "predictions": 2.220446049250313e-16,
+    "holdout": 6.795480033300873e-17
+  },
+  "failures": []
+}
