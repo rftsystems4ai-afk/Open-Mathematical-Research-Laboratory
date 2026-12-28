@@ -198,3 +198,17 @@ Starting revision [562517b7](https://github.com/rftsystems4ai-afk/Open-Mathemati
 Run `python tests/models_reference.py` with NumPy, SciPy and Node available. Run `OMRL_FULL=1 node --test tests/*.test.mjs` for the full Node checks. The new simulated page tests cover 2,714 slider positions, selected chart gestures, invalid entries, damaged or mismatched uploads, and CSV equality after saving and reopening. These sweeps vary one control at a time. They do not establish full joint coverage. The offline manifest includes 64 paths.
 
 The separate browser script now includes all seven pages. The local Chromium launcher lacks its browser executable. Physical iPhone use, native file round trips, installation, updates and offline restart remain open.
+
+#### Published verification for A27–A33
+
+All 26 changed files in [revision ca3c48a5](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/commit/ca3c48a5e5ce19d837db883e6f57f4393bf105f1) matched the tested copies. The full Node run passed all 15 test files without skips. [Pages deployment 52241017399](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/actions/runs/52241017399) succeeded. Selected checks on the deployed pages used desktop Chrome.
+
+- **Geometry** · Collinear vertices showed area zero and withheld angles. Raising C by one unit changed the area to three. Reset restored area 24 and perimeter 24. The SVG coordinates agreed with the default vertices and centroid. Screenshot capture timed out. Dragging was tested in the simulated document only.
+- **ODEs** · Coarse decay warned when Euler reached zero. Increasing the step count from 6 to 120 reduced the displayed absolute Euler discrepancy from 0.01983002 to 0.002850606 and the RK4 discrepancy from 0.002417297 to 6.460699e-9.
+- **Phase space** · Critical damping gave position approximately 0.3982965 at time three. The rest preset showed zero energy and zero motion.
+- **Fourier** · Twenty square-wave terms reached harmonic 39. Zero amplitude gave zero sampled RMS difference. Six triangle-wave terms reached harmonic 11.
+- **Logistic map** · The exceptional start reached zero by step 12 while the neighbour remained positive. Selecting the bifurcation diagram changed the rate to 1.87. A keyboard step moved it to 1.88 in both controls and the readout.
+- **Distributions** · The standard normal upper tail at nine displayed approximately 1.128588e-19. Clicking the chart moved both controls to 2.1. Entering 0.0001 hid the result and disabled exports. The Poisson preset restored the result and exports.
+- **Binomial test** · Equality at 10% gave no rejection. Ten successes in ten fair trials gave a p-value of 1/512 and rejection at 5%. Selecting the bar at five successes updated both controls and gave a p-value of one.
+
+No page exceeded the tested desktop viewport width. These checks leave physical mobile, pixel-level, native file and offline verification open.
