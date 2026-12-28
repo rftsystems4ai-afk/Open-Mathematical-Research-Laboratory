@@ -1,0 +1,18 @@
+{
+  "scenarioCount": 41,
+  "curveSamples": 201,
+  "selected": 31.62277660168379,
+  "sweep": {
+    "differing": 2,
+    "maximumDifferences": {
+      "parameter_value": 3.469446951953614e-18,
+      "sensitivity_step": 1.6543612251060553e-24
+    }
+  },
+  "curve": {
+    "differing": 0,
+    "maximumDifferences": {}
+  },
+  "browserSensitivityMaxError": 1.5388756313683416e-7,
+  "allThreeSnapshotsReconstructed": true
+}
