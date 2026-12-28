@@ -110,6 +110,7 @@ assert.equal((await download('csv')).split('\n').length,62);
 await roundTrip('p',100.5);
 move('nRange',0);assert.equal(status('answer'),'1');
 assert.equal(get('bars').children.length,1);
+assert.match(status('check'),/zero trials/);
 const pending=await seal({format:'omrl-experiment',version:1,module:'conditional.html',
   state:{a:0,b:2,c:7,d:0,given:'B'}});
 let consumed=false;
@@ -124,7 +125,9 @@ get('reset').click();location.search='';
 assert.match(status('answer'),/^3\/5 /);get('reverse').click();assert.match(status('answer'),/^3\/4 /);
 get('empty').click();assert.match(status('answer'),/^Undefined/);assert.ok(get('track').hidden);
 assert.ok((await download('csv')).includes(',,,undefined,'));
-move('c',10);assert.equal(status('answer'),'0');assert.ok(!get('track').hidden);
+move('c',1);assert.match(status('calculation'),/0 successes among 1 observation in/);
+move('a',1);assert.match(status('calculation'),/1 success among 2 observations in/);
+move('a',0);move('c',10);assert.equal(status('answer'),'0');assert.ok(!get('track').hidden);
 get('independent').click();assert.match(status('test'),/^Yes/);
 for(const key of 'abcd'){
   sweep(key,1000,v=>{

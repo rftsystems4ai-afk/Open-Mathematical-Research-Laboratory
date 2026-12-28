@@ -68,7 +68,9 @@ const {load,draw}=setup({
     const {a,b,c,d,given}=s;
     text('headline',names[given]);
     text('answer',display(r.probability));
-    text('calculation',r.probability?r.yes+' successes among '+(r.yes+r.no)+' observations in the selected group.':
+    const size=r.yes+r.no;
+    text('calculation',r.probability?r.yes+(r.yes===1?' success':' successes')+' among '+size+
+      (size===1?' observation':' observations')+' in the selected group.':
       'No observations meet this condition. Division by zero is undefined.');
     get('track').hidden=!r.probability;
     get('fill').style.width=(100*(r.probability?.value??0))+'%';

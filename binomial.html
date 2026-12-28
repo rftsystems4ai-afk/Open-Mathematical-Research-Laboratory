@@ -63,14 +63,14 @@ const {load,draw}=setup({
     text('other','Complement = '+display(r.other));
     text('mean','Mean np = '+display(r.mean));
     text('variance','Variance np(1 − p) = '+display(r.variance));
-    text('check','Exact sum of all '+r.rows.length+' masses = 1');
+    text('check',s.n?'Exact sum of all '+r.rows.length+' masses = 1':'With zero trials, X = 0 has probability 1.');
     text('mass','P(X = '+s.k+') = '+display(r.rows[s.k].mass));
     const peak=Math.max(...r.rows.map(row=>row.mass.value));
     text('scale','Vertical scale from 0 to the peak probability (≈ '+Number(peak.toPrecision(7))+'). Horizontal axis gives successes.');
     const bars=get('bars'),axis=get('axis'),body=get('rows');
     if(bars.children.length!==r.rows.length){
       bars.replaceChildren();axis.replaceChildren();body.replaceChildren();
-      const step=Math.max(1,Math.ceil(s.n/6));
+      const step=s.n<=10?1:Math.ceil(s.n/6);
       for(const {i} of r.rows){
         const button=element('button','');button.append(element('span',''));
         button.onclick=()=>{get('k').value=String(i);draw('k')};
@@ -82,9 +82,10 @@ const {load,draw}=setup({
     }
     for(const {i,included,mass,cdf} of r.rows){
       const btn=bars.children[i],tr=body.children[i];
-      btn.setAttribute('aria-label',i+' successes, probability '+display(mass));
+      const label=i+(i===1?' success':' successes');
+      btn.setAttribute('aria-label',label+', probability '+display(mass));
       btn.setAttribute('aria-pressed',String(i===s.k));
-      btn.title=i+' successes · '+display(mass);
+      btn.title=label+' · '+display(mass);
       btn.children[0].className=included?'included':'';
       btn.children[0].style.height=(100*mass.value/peak)+'%';
       tr.className=included?'highlight':'';
