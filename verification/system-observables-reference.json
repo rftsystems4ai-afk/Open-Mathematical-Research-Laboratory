@@ -1,0 +1,16 @@
+{
+  "seed": 202612281918,
+  "cases": 60,
+  "observableSeries": 240,
+  "valueComparisons": 2848,
+  "rateComparisons": 1424,
+  "balanceComparisons": 2848,
+  "metricComparisons": 1560,
+  "maxValueError": 8.881784197001252e-16,
+  "maxRateError": 1.7763568394002505e-15,
+  "maxBalanceError": 1.7763568394002505e-15,
+  "maxMetricError": 1.7763568394002505e-15,
+  "maxConservedMassDrift": 4.440892098500626e-16,
+  "failures": [],
+  "scope": "Synthetic externally generated SciPy trajectories; independent NumPy sum and SciPy composite trapezoid references. Numerical balance is not a proof and sparse observation affects quadrature."
+}

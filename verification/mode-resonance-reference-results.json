@@ -1,0 +1,36 @@
+{
+  "seed": 912891,
+  "configurations": 148,
+  "passing": {
+    "matrix_constant": 48,
+    "column amplification": 148,
+    "refinement step ratio": 148,
+    "spectral radius": 148,
+    "periodicity sampled status": 140,
+    "signed growth": 140,
+    "resolved unit-circle sign": 140,
+    "matrix_Mathieu": 36,
+    "matrix_periodic scalar": 24,
+    "matrix_sampled background": 32,
+    "matrix_nonperiodic": 8,
+    "nonperiodic growth withheld": 8
+  },
+  "withheld": {},
+  "failures": [],
+  "maximum_absolute_errors": {
+    "matrix_constant": 6.080653758289145e-10,
+    "spectral_radius": 1.951364181351778e-09,
+    "growth": 1.7660897466686976e-09,
+    "matrix_Mathieu": 1.611004796231441e-08,
+    "matrix_periodic scalar": 1.6716406037176057e-11,
+    "matrix_sampled background": 4.381173202006039e-10,
+    "matrix_nonperiodic": 1.0373701897492538e-11
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "node": "v24.24.0"
+  },
+  "method": "SciPy matrix exponential, adaptive DOP853 independent matrix flow, eigvals, analytic scalar integrals; coordinate amplifications via NumPy; finite sampled numerical diagnostics only."
+}

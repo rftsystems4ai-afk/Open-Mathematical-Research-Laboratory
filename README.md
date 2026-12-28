@@ -12,3 +12,6 @@ Free open-source mathematical research laboratory for discovery, experimentation
 - [Methods, limitations and independent reference evidence](ADVANCED-RESEARCH.md).
 - [Exact Rational Enclosure](rational-enclosure.html): proof-backed containment and sign over supported rational expressions and closed parameter boxes.
 - Coupled Systems also offers periodic-return diagnostics and an explicitly opt-in larger local headless integration profile.
+
+- [Mode & Resonance Explorer](mode-resonance.html): time-dependent linear matrix systems, background interpolation, resolved multiplier and mode scans.
+- Coupled Systems Laboratory: independent endpoint contributions, optional global mean-zero projection, analytic variational and explicit relative returns. See [mode and variational methods](MODE-AND-VARIATIONAL-RESEARCH.md).

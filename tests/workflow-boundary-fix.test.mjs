@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {load,get,download} from './page-fixture.mjs';
-import {seal} from '../mathematical-engine/storage/integrity.mjs?v=89';
-import {exampleSystem} from '../mathematical-engine/models/coupled-system.mjs?v=90';
-import {runResearchAction} from '../mathematical-engine/models/coupled-system-workflow.mjs?v=90';
-import {emptyDraft,entryFromDraft} from '../mathematical-engine/storage/notebook.mjs?v=89';
+import {seal} from '../mathematical-engine/storage/integrity.mjs?v=91';
+import {exampleSystem} from '../mathematical-engine/models/coupled-system.mjs?v=91';
+import {runResearchAction} from '../mathematical-engine/models/coupled-system-workflow.mjs?v=91';
+import {emptyDraft,entryFromDraft} from '../mathematical-engine/storage/notebook.mjs?v=91';
 let worker;
 globalThis.Worker=class{postMessage(data){this.data=data;worker=this}terminate(){}complete(){this.onmessage({data:{ok:true,output:runResearchAction(this.data.spec,this.data.action,this.data.options)}})}};
 const storage=new Map();globalThis.sessionStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
@@ -23,10 +23,11 @@ test('coupled portable exact schema, previous release migration, invalid ranges 
  }
  const partial=structuredClone(payload);delete partial.state.settings.steps;await select('workFile',file(await seal(partial)));
  assert.match(get('fileStatus').textContent,/not restored/i);
- const old=structuredClone(payload);for(const key of ['period','periodSteps','closureTolerance','derivativeTolerance'])delete old.state.settings[key];
+ const old=structuredClone(payload);for(const key of ['period','periodSteps','closureTolerance','derivativeTolerance','variationalSteps','mapTolerance','unitMargin','rotations','neutralVectors','observableDefinitions'])delete old.state.settings[key];
  old.state.spec=exampleSystem('oscillator');get('period').value='123';await select('workFile',file(await seal(old)));
  assert.match(get('fileStatus').textContent,/Older control schema/);assert.equal(get('period').value,'6.283185307179586');assert.equal(get('network').children.length,0);
  assert.match(get('graph-caption').textContent,/Run a numeric investigation/);
+ const previous=structuredClone(payload);for(const key of ['variationalSteps','mapTolerance','unitMargin','rotations','neutralVectors','observableDefinitions'])delete previous.state.settings[key];get('rotations').value='0,1,3';await select('workFile',file(await seal(previous)));assert.match(get('fileStatus').textContent,/Older control schema/);assert.equal(get('rotations').value,'');assert.equal(get('variationalSteps').value,'100');
 });
 test('homepage overlapping file selections are last-selected-wins in both orders and stale rejection is ignored',async()=>{
  await load('index');

@@ -1,0 +1,9 @@
+{
+  "pages": 50,
+  "local_links_checked": 629,
+  "local_fragments_checked": 37,
+  "static_controls_checked": 409,
+  "external_links_inventory": 181,
+  "failures": [],
+  "limits": "Static source only: not a WCAG compliance test, runtime network capture, licence clearance or live link/interaction test."
+}

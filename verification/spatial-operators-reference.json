@@ -1,0 +1,20 @@
+{
+  "seed": 202612281900,
+  "cases": 64,
+  "rhsValues": 1462,
+  "jacobianEntries": 101958,
+  "exactEnclosureEntries": 9691,
+  "trajectoryValues": 870,
+  "maxRhsError": 4.440892098500626e-16,
+  "maxJacobianError": 4.440892098500626e-16,
+  "maxTrajectoryError": 1.149391692933932e-11,
+  "maxProjectedRhsResidual": 9.52363188311267e-16,
+  "maxProjectedJacobianColumnResidual": 1.4883927423881005e-15,
+  "methods": {
+    "exact-rational": 30,
+    "analytic-chain-rule": 32,
+    "analytic-rounded-exact-partials": 2
+  },
+  "failures": [],
+  "scope": "Synthetic generic equations. Numerical point derivatives are not certified interval derivatives unless exact-rational bounds are supplied at the decimal-spelled point."
+}

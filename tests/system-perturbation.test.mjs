@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {prepareSystem} from '../mathematical-engine/models/coupled-system.mjs?v=90';
+import {prepareSystem} from '../mathematical-engine/models/coupled-system.mjs?v=91';
 import {runPerturbationCampaign,campaignUniform,CAMPAIGN_LIMITS} from '../mathematical-engine/models/system-perturbation.mjs';
 
 // Independent unsigned modular BigInt implementation of the published PRNG.

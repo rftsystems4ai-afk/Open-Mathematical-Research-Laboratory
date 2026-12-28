@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {exampleSystem} from '../mathematical-engine/models/coupled-system.mjs?v=90';
+import {exampleSystem} from '../mathematical-engine/models/coupled-system.mjs?v=91';
 function run(args=[],request){const p=spawnSync(process.execPath,['tools/run-research.mjs',...args],{input:request===undefined?undefined:JSON.stringify(request),encoding:'utf8'});return {status:p.status,data:JSON.parse(p.stdout)}}
 const example=run(['--example','diffusion']);
 assert.equal(example.status,0);assert.ok(example.data.result.result.maxAbs<1e-7);

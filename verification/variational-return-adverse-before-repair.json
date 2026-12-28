@@ -1,0 +1,8 @@
+{
+  "scope": "Observed adverse pre-repair generic synthetic diagnostics; corrected fixtures replay in variational-return-reference.py.",
+  "cases": [
+    {"case": "non-equivariant equilibrium", "generator": [[1,0],[0,-2]], "initial": [0,0], "period": 1, "steps": 100, "rotation": [0,1,1.5707963267948966], "preRepair": {"status":"computed", "symmetryMismatch":0,"classification":"inside","radius":0.6065306597620275}, "unrotated": {"classification":"outside","radius":2.718281828444946}, "expectedPostRepair":"withheld"},
+    {"case": "slow non-equivariant equilibrium", "generator": [[0.000001,0],[0,-0.000002]], "initial": [0,0], "period": 1000000, "steps": 100, "rotation": [0,1,1.5707963267948966], "preDimensionlessRepair": {"status":"computed", "symmetryMismatch":3e-10,"jacobianMismatch":0.000003,"classification":"inside","radius":0.6065306597620275}, "expectedPostRepair":"withheld"},
+    {"case":"nonperiodic stationary state", "rate":"t*x", "initial":[0], "period":1, "steps":100, "expectedPostRepair":"withheld", "note":"Value-only periodicity check is vacuous at zero; derivative mismatch must be checked."}
+  ]
+}

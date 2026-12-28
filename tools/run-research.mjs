@@ -2,9 +2,10 @@
 // Input from local stdin; no network, telemetry, eval, or automatic persistence.
 import {readFileSync} from 'node:fs';
 import {representable} from '../mathematical-engine/parser/arithmetic.mjs';
-import {runResearchAction} from '../mathematical-engine/models/coupled-system-workflow.mjs?v=90';
-import {exampleSystem} from '../mathematical-engine/models/coupled-system.mjs?v=90';
-import {encloseRationalBox} from '../mathematical-engine/models/rational-enclosure.mjs?v=90';
+import {runResearchAction} from '../mathematical-engine/models/coupled-system-workflow.mjs?v=91';
+import {exampleSystem} from '../mathematical-engine/models/coupled-system.mjs?v=91';
+import {encloseRationalBox} from '../mathematical-engine/models/rational-enclosure.mjs?v=91';
+import {analyseMode,scanModes} from '../mathematical-engine/models/mode-resonance.mjs?v=91';
 import {reconstructEquations} from '../mathematical-engine/models/equation-reconstruction.mjs?v=90';
 const VERSION=1;
 function output(v){process.stdout.write(JSON.stringify(v,null,2)+'\n')}
@@ -36,7 +37,7 @@ function parseRequest(raw){
 try{
  const args=process.argv.slice(2);
  if(args.length===1&&args[0]==='--help'){
-  process.stdout.write('node tools/run-research.mjs < request.json > result.json\nRequest: {type:"coupled",spec,action,options} or {type:"reconstruction",spec} or {type:"enclosure",spec}\nActions: simulate, refine, equilibrium, continuation, perturb, periodic.\nSynthetic sample: node tools/run-research.mjs --example diffusion\nNo network; set profile:"headless" explicitly for larger graph integration.\n');
+  process.stdout.write('node tools/run-research.mjs < request.json > result.json\nRequest: {type:"coupled",spec,action,options} or {type:"reconstruction",spec} or {type:"enclosure",spec} or {type:"mode",spec,options}\nActions: simulate, refine, equilibrium, continuation, perturb, periodic, variational.\nSynthetic sample: node tools/run-research.mjs --example diffusion\nNo network; set profile:"headless" explicitly for larger graph integration.\n');
  }else{
   let request;
   if(args.length===2&&args[0]==='--example')request={type:'coupled',spec:exampleSystem(args[1]),action:'refine',options:{duration:4,steps:100,method:'rk4'}};
@@ -47,6 +48,7 @@ try{
   if(request.type==='coupled'){if(Object.keys(request).some(k=>!['type','spec','action','options','profile'].includes(k)))throw Error('Unknown request field');result=runResearchAction(request.spec,request.action,request.options??{},request.profile??'browser')}
   else if(request.type==='reconstruction'){if(Object.keys(request).some(k=>!['type','spec'].includes(k)))throw Error('Unknown request field');result=reconstructEquations(request.spec)}
   else if(request.type==='enclosure'){if(Object.keys(request).some(k=>!['type','spec'].includes(k)))throw Error('Unknown request field');result=encloseRationalBox(request.spec)}
+  else if(request.type==='mode'){if(Object.keys(request).some(k=>!['type','spec','options'].includes(k)))throw Error('Unknown request field');const o=request.options??{};result=Array.isArray(o.modes)?scanModes(request.spec,o):analyseMode(request.spec,o)}
   else throw Error('Unknown research request type');
   output({format:'omrl-headless-result',version:VERSION,ok:true,type:request.type,result});
  }

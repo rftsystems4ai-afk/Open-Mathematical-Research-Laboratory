@@ -1,5 +1,5 @@
-import {encloseRationalBox} from '../mathematical-engine/models/rational-enclosure.mjs?v=90';
-import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=89';
+import {encloseRationalBox} from '../mathematical-engine/models/rational-enclosure.mjs?v=91';
+import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=91';
 
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const set=(id,text)=>{$(id).textContent=String(text)};

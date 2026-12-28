@@ -1,5 +1,5 @@
 import {numeric,parseTraining,parseChallenge,parseOutcome,freezePlan,restoreSnapshot,evaluateOutcome,planCSV} from '../mathematical-engine/models/model-studio.mjs?v=87';
-import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=89';
+import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=91';
 import {labels} from '../mathematical-engine/parser/coordinates.mjs';
 const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
 const sample=[[0,1.2],[1,3.4],[2,7.1],[3,11.7],[4,17.3],[5,23.2],[6,31.2],[7,39.4]], xs=[8,9,10], outcomes=[[8,49],[9,59.5],[10,71]];

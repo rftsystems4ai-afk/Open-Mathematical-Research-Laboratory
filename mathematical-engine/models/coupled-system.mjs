@@ -1,11 +1,11 @@
 // Generic graph-coupled initial-value problems. Uses the existing expression
 // parser; no code execution and no claim of validated/stiff integration.
-import {compile} from '../parser/expression.mjs?v=90';
-import {graphExactJacobian} from './rational-jacobian.mjs?v=90';
+import {compile} from '../parser/expression.mjs?v=91';
+import {graphExactJacobian,graphLinearisation} from './rational-jacobian.mjs?v=91';
 import {number as rationalNumber} from '../parser/arithmetic.mjs';
 
 export const SYSTEM_LIMITS=Object.freeze({
-  nodes:40,edges:80,nodeFields:4,edgeFields:3,parameters:12,steps:2000,
+  nodes:40,edges:80,nodeFields:6,edgeFields:3,parameters:12,steps:2000,
   maxValue:1e100,maxDuration:1e6,minDuration:1e-12,
   outputValues:120000,formulaEvaluations:1000000,expressionWork:12000000
 });
@@ -131,7 +131,7 @@ function scaledIncrement(x,h,d=1){
   return out;
 }
 function derivative(ctx,t,y,override){
-  const {nodes,edges,nodeFields:nf,edgeFields:ef,nodeRates:nr,edgeRates:er,fluxes:fl}=ctx;
+  const {nodes,edges,nodeFields:nf,edgeFields:ef,nodeRates:nr,edgeRates:er,fluxes:fl,sourceRates,targetRates,projected}=ctx;
   const n=nf.length,m=ef.length,offset=nodes.length*n;
   const out=Array(y.length).fill(0),partials=Array(y.length);
   // Each oriented flux contributes -F at its tail and +F at its head.
@@ -153,10 +153,21 @@ function derivative(ctx,t,y,override){
     for(let k=0;k<n;k++){
       const f=evaluate(fl[nf[k]],bindings,'Edge '+i+' flux '+nf[k]);
       if(f!==0){accumulate(from*n+k,-f);accumulate(to*n+k,f)}
+      const a=evaluate(sourceRates[nf[k]],bindings,'Edge '+i+' source '+nf[k]);
+      const b=evaluate(targetRates[nf[k]],bindings,'Edge '+i+' target '+nf[k]);
+      if(a!==0)accumulate(from*n+k,a);
+      if(b!==0)accumulate(to*n+k,b);
     }
     for(let k=0;k<m;k++)out[offset+i*m+k]=evaluate(er[ef[k]],bindings,'Edge '+i+' '+ef[k]);
   }
   for(let i=0;i<offset;i++)if(partials[i])out[i]=finite(finishPartials(partials[i]),'Accumulated derivative');
+  // Orthogonal mean-zero projection is a declared system operator, applied to
+  // the entire assembled derivative, including local and endpoint terms.
+  for(const k of projected){
+    const total=accurateSum(nodes.map((_,i)=>out[i*n+k])),mean=total/nodes.length;
+    if(mean===0&&total!==0)fail('Projection mean outside representable numerical range.');
+    for(let i=0;i<nodes.length;i++)out[i*n+k]=finite(out[i*n+k]-mean,'Projected derivative');
+  }
   return out;
 }
 
@@ -165,7 +176,7 @@ export function prepareSystem(input,options={}){
   const profile=own(options,'profile')?options.profile:'browser';
   if(typeof profile!=='string'||!own(SYSTEM_PROFILES,profile))fail('Choose the browser or headless profile.');
   const limits=SYSTEM_PROFILES[profile];
-  keysOnly(input,['nodeFields','edgeFields','nodes','edges','parameters','nodeRates','edgeRates','fluxes'],'system');
+  keysOnly(input,['nodeFields','edgeFields','nodes','edges','parameters','nodeRates','edgeRates','fluxes','endpointRates','projectedFields'],'system');
   const nodeFields=names(input.nodeFields,1,limits.nodeFields,'node field');
   const edgeFields=names(input.edgeFields,0,limits.edgeFields,'edge field');
   if(!record(input.parameters)||Object.keys(input.parameters).length>limits.parameters)fail('Invalid parameters.');
@@ -189,34 +200,71 @@ export function prepareSystem(input,options={}){
   const nodeRates=formulas(input.nodeRates,nodeFields,localScope,'Node rate');
   const edgeRates=formulas(input.edgeRates,edgeFields,edgeScope,'Edge rate');
   const fluxes=formulas(input.fluxes,nodeFields,edgeScope,'Flux');
+  const hasEndpoints=own(input,'endpointRates'),hasProjection=own(input,'projectedFields');
+  if(hasEndpoints)keysOnly(input.endpointRates,['source','target'],'endpoint rates');
+  const sourceRates=formulas(hasEndpoints&&own(input.endpointRates,'source')?input.endpointRates.source:{},nodeFields,edgeScope,'Source endpoint rate');
+  const targetRates=formulas(hasEndpoints&&own(input.endpointRates,'target')?input.endpointRates.target:{},nodeFields,edgeScope,'Target endpoint rate');
+  const projectedFields=hasProjection?names(input.projectedFields,0,nodeFields.length,'projected field'):[];
+  if(projectedFields.some(f=>!nodeFields.includes(f)))fail('Projected fields must be declared node fields.');
+  const projected=projectedFields.map(f=>nodeFields.indexOf(f));
   const initial=[...nodes.flat(),...edges.flatMap(e=>e.state)];
   const labels=[...nodes.flatMap((_,i)=>nodeFields.map(f=>'node['+i+'].'+f)),...edges.flatMap((_,i)=>edgeFields.map(f=>'edge['+i+'].'+f))];
   const weights=edges.map(e=>e.weight);
-  const all=[...Object.values(nodeRates),...Object.values(edgeRates),...Object.values(fluxes)];
+  const all=[...Object.values(nodeRates),...Object.values(edgeRates),...Object.values(fluxes),...Object.values(sourceRates),...Object.values(targetRates)];
   const sources=x=>Object.fromEntries(Object.entries(x).map(([k,v])=>[k,v.source]));
-  const spec=freeze({nodeFields,edgeFields,nodes,edges,parameters,nodeRates:sources(nodeRates),edgeRates:sources(edgeRates),fluxes:sources(fluxes)});
+  // Do not insert absent optional operators into existing canonical exports.
+  const spec=freeze({nodeFields,edgeFields,nodes,edges,parameters,nodeRates:sources(nodeRates),edgeRates:sources(edgeRates),fluxes:sources(fluxes),
+    ...(hasEndpoints?{endpointRates:{source:sources(sourceRates),target:sources(targetRates)}}:{}),
+    ...(hasProjection?{projectedFields}:{} )});
   const weighted=(list,count)=>list.reduce((a,e)=>a+(!e.zero?Math.max(1,e.source.length):0),0)*count;
   const active=(list,count)=>list.filter(e=>!e.zero).length*count;
-  const local=Object.values(nodeRates),edge=[...Object.values(edgeRates),...Object.values(fluxes)];
-  const ctx={profile,limits,nodeFields,edgeFields,nodes,edges,parameters,weights,nodeRates,edgeRates,fluxes,
+  const local=Object.values(nodeRates),edge=[...Object.values(edgeRates),...Object.values(fluxes),...Object.values(sourceRates),...Object.values(targetRates)];
+  const ctx={profile,limits,nodeFields,edgeFields,nodes,edges,parameters,weights,nodeRates,edgeRates,fluxes,sourceRates,targetRates,projected,
     localActive:local.some(f=>!f.zero),edgeActive:edge.some(f=>!f.zero),
     // Even a zero-rate model must allocate each derivative and stage vector.
-    structuralWork:initial.length+nodes.length+edges.length,
+    structuralWork:initial.length+nodes.length+edges.length+projected.length*nodes.length,
     evaluations:active(local,nodes.length)+active(edge,edges.length),
     expressionWork:weighted(local,nodes.length)+weighted(edge,edges.length)};
+  checkCentred(ctx,initial);
   const system=Object.freeze({spec,profile,initial:Object.freeze(initial),labels:Object.freeze(labels),weights:Object.freeze(weights),parameters,
+    projectedIndices:Object.freeze(projected.map(k=>Object.freeze(nodes.map((_,i)=>i*nodeFields.length+k)))),
+    linearisationWork:Object.freeze({formulaEvaluations:ctx.evaluations,expressionWork:ctx.expressionWork}),
     autonomous:!all.some(f=>f.engine.variables.includes('t')),
     rhs(t,y,overrides={}){
       finite(t,'Time'); const state=values(y,initial.length,'state');
       return derivative(ctx,t,state,normaliseOverrides(ctx,overrides));
     },
     exactJacobian(t,y,overrides={}){
-      finite(t,'Time');const state=values(y,initial.length,'state');
-      return graphExactJacobian(ctx,t,state,normaliseOverrides(ctx,overrides));
+      finite(t,'Time');const state=values(y,initial.length,'state'),ov=normaliseOverrides(ctx,overrides);
+      try{derivative(ctx,t,state,ov)}catch(e){return {ok:false,reason:'Graph RHS withheld: '+e.message}}
+      return graphExactJacobian(ctx,t,state,ov);
+    },
+    linearisation(t,y,overrides={}){
+      finite(t,'Time');const state=values(y,initial.length,'state'),ov=normaliseOverrides(ctx,overrides);
+      try{derivative(ctx,t,state,ov)}catch(e){return {ok:false,reason:'Graph RHS withheld: '+e.message}}
+      return graphLinearisation(ctx,t,state,ov);
     }});
   brand.set(system,ctx);return system;
 }
+// Check the declared invariant subspace on user-supplied initial states only.
+// RHS/Jacobian are ambient-space operators so tangent/finite-difference probes
+// remain possible. No silent state corrections are made.
+function checkCentred(ctx,y){
+  const n=ctx.nodeFields.length;
+  for(const k of ctx.projected){
+    const a=ctx.nodes.map((_,i)=>y[i*n+k]),total=accurateSum(a),scale=accurateSum(a.map(Math.abs));
+    if(Math.abs(total)>1e-12*scale)fail('Initial state for projected field '+ctx.nodeFields[k]+' must have zero sum within relative tolerance 10^-12.');
+  }
+}
 export const prepareHeadlessSystem=input=>prepareSystem(input,{profile:'headless'});
+// Oriented periodic ring with explicit scalar or per-edge weights. For a
+// uniform finite-difference diffusion stencil, callers may choose weight=1/h².
+export function periodicRingEdges(count,weight=1,edgeState=[]){
+  if(!integer(count,3,HEADLESS_SYSTEM_LIMITS.nodes))fail('Periodic ring needs 3–'+HEADLESS_SYSTEM_LIMITS.nodes+' nodes.');
+  const weights=Array.isArray(weight)?values(weight,count,'ring weights'):Array(count).fill(finite(weight,'Ring weight'));
+  if(!Array.isArray(edgeState)||edgeState.length>HEADLESS_SYSTEM_LIMITS.edgeFields||!dense(edgeState)||!edgeState.every(numeric))fail('Invalid ring edge state.');
+  return Array.from({length:count},(_,i)=>({from:i,to:(i+1)%count,weight:weights[i],state:[...edgeState]}));
+}
 function settings(system,options={}){
   const ctx=brand.get(system);
   if(!ctx)fail('Use a system returned by prepareSystem.');
@@ -228,6 +276,7 @@ function settings(system,options={}){
   if(!['rk4','heun'].includes(method))fail('Choose rk4 or heun.');
   if(!integer(sampleEvery,1,steps))fail('Sample interval must be a whole number within the step count.');
   const y=own(options,'initial')?values(options.initial,system.initial.length,'initial override'):[...system.initial];
+  checkCentred(ctx,y);
   const ov={};for(const k of ['weights','parameters'])if(own(options,k))ov[k]=options[k];
   const overrides=normaliseOverrides(ctx,ov);
   const stages=method==='rk4'?4:2;

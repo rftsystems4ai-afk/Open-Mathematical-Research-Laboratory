@@ -1,0 +1,33 @@
+{
+  "dimension": 136,
+  "steps": 80,
+  "work": 244212480,
+  "closure": {
+    "rawRelative": 0,
+    "coarseRelative": 0,
+    "fineRelative": 0,
+    "relativeRefinementDifference": 0,
+    "relativeTrajectoryDifference": 0,
+    "matchingSamples": 9,
+    "passed": true
+  },
+  "max_matrix_error": 2.5395626573887498e-09,
+  "map_difference": 3.938507392442503e-08,
+  "offline_full": {
+    "dimension": 136,
+    "status": "resolved",
+    "classification": "near-unit",
+    "spectralRadius": 1.000000000000001
+  },
+  "offline_tangent": {
+    "status": "checked",
+    "dimension": 134
+  },
+  "tangent_spectrum": {
+    "dimension": 134,
+    "status": "diagnostic-only",
+    "classification": "inconclusive",
+    "spectralRadius": 0.6065306597165102
+  },
+  "scope": "Synthetic projected linear ring, ordinary return only; numerical reference, not external certification."
+}

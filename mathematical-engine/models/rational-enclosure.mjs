@@ -1,7 +1,7 @@
 // Verified exact rational interval arithmetic over a closed real-variable box.
 // This narrow workspace provides a containment proof, not an exact optimiser,
 // symbolic simplifier, sampled range, or a guarantee of machine evaluation.
-import {compile} from '../parser/expression.mjs?v=90';
+import {compile} from '../parser/expression.mjs?v=91';
 export function encloseRationalBox(input){
  if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!['expression','bindings'].includes(k))||typeof input.expression!=='string'||!Object.hasOwn(input,'bindings'))
   return {ok:false,reason:'Enter an expression and one closed box interval for every named variable.'};

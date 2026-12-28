@@ -1,0 +1,92 @@
+{
+  "seed": 913277,
+  "scipy": "1.17.0",
+  "counts": {
+    "cases": 45,
+    "computed": 39,
+    "matrix_entries": 467,
+    "eigenvalue_checks": 124,
+    "neutral_probes": 4,
+    "correct_withholds": 6
+  },
+  "groups": {
+    "reciprocal-nonnormal": {
+      "cases": 22,
+      "computed": 22
+    },
+    "ordinary-nonnormal": {
+      "cases": 10,
+      "computed": 10
+    },
+    "scalar": {
+      "cases": 3,
+      "computed": 3
+    },
+    "narrow": {
+      "cases": 1,
+      "computed": 1
+    },
+    "relative-two-plane": {
+      "cases": 1,
+      "computed": 1
+    },
+    "incorrect-rotation": {
+      "cases": 1,
+      "correct_withholds": 1
+    },
+    "non-equivariant-unrotated": {
+      "cases": 1,
+      "computed": 1
+    },
+    "non-equivariant-origin": {
+      "cases": 1,
+      "correct_withholds": 1
+    },
+    "non-equivariant-slow-origin": {
+      "cases": 1,
+      "correct_withholds": 1
+    },
+    "nonperiodic-origin": {
+      "cases": 1,
+      "correct_withholds": 1
+    },
+    "guarded-trig-sample": {
+      "cases": 1,
+      "correct_withholds": 1
+    },
+    "time-periodic-origin": {
+      "cases": 1,
+      "computed": 1
+    },
+    "nonsmooth": {
+      "cases": 1,
+      "correct_withholds": 1
+    }
+  },
+  "worst_relative_entry_error": 6.573208644056194e-11,
+  "worst_relative_eigenvalue_error": 1.1655434065111654e-11,
+  "neutral_diagnostics": [
+    {
+      "status": "diagnostic",
+      "relativeUnitResidual": 4.201028414026674e-12,
+      "note": "Supplied direction checked against multiplier +1; no automatic removal or quotient."
+    },
+    {
+      "status": "diagnostic",
+      "relativeUnitResidual": 6.573208643973648e-11,
+      "note": "Supplied direction checked against multiplier +1; no automatic removal or quotient."
+    },
+    {
+      "status": "diagnostic",
+      "relativeUnitResidual": 0.31886857281572,
+      "note": "Supplied direction checked against multiplier +1; no automatic removal or quotient."
+    },
+    {
+      "status": "withheld",
+      "reason": "Zero supplied vector."
+    }
+  ],
+  "adverse_symmetry_cases": [],
+  "failures": [],
+  "notes": "Independent expm and closed-form rotating Hopf radial map. Estimated sensitivities not certified. Known non-equivariant or non-periodic transformations must be withheld; neutral supplied vectors must not remove dimensions."
+}

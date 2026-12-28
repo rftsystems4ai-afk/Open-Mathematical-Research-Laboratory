@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {runResearchAction} from '../mathematical-engine/models/coupled-system-workflow.mjs?v=90';
+import {runResearchAction} from '../mathematical-engine/models/coupled-system-workflow.mjs?v=91';
 const prior=JSON.parse(readFileSync(new URL('../verification/coupled-system-live-example-2026-12-28.json',import.meta.url),'utf8'));
 const result=runResearchAction(prior.spec,prior.action,prior.settings).result;
 assert.deepEqual(result.summary,prior.result.summary);

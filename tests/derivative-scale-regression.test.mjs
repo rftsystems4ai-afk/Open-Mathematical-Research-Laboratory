@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {prepareSystem} from '../mathematical-engine/models/coupled-system.mjs?v=90';
+import {prepareSystem} from '../mathematical-engine/models/coupled-system.mjs?v=91';
 import {localStability,continueEquilibria} from '../mathematical-engine/models/system-stability.mjs';
 import {analysePeriodicOrbit} from '../mathematical-engine/models/system-periodic.mjs';
 const scalar=(expr,x=0,parameters={})=>prepareSystem({nodeFields:['x'],edgeFields:[],nodes:[[x]],edges:[],parameters,nodeRates:{x:expr},edgeRates:{},fluxes:{}});

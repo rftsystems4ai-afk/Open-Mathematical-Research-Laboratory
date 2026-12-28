@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import {prepareSystem,prepareHeadlessSystem,integrate,compareRefinement,HEADLESS_SYSTEM_LIMITS} from '../mathematical-engine/models/coupled-system.mjs?v=90';
-import {runResearchAction} from '../mathematical-engine/models/coupled-system-workflow.mjs?v=90';
-import {runPerturbationCampaign} from '../mathematical-engine/models/system-perturbation.mjs?v=90';
+import {prepareSystem,prepareHeadlessSystem,integrate,compareRefinement,HEADLESS_SYSTEM_LIMITS} from '../mathematical-engine/models/coupled-system.mjs?v=91';
+import {runResearchAction} from '../mathematical-engine/models/coupled-system-workflow.mjs?v=91';
+import {runPerturbationCampaign} from '../mathematical-engine/models/system-perturbation.mjs?v=91';
 let count=0;
 const check=fn=>{fn();count++};
 const scalar=(rate='0',n=1)=>({nodeFields:['u'],edgeFields:[],nodes:Array.from({length:n},()=>[0]),edges:[],parameters:{},nodeRates:{u:rate},edgeRates:{},fluxes:{}});

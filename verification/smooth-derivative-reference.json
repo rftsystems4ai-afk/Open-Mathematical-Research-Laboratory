@@ -1,0 +1,76 @@
+{
+  "seed": 912661,
+  "mpmath": "1.3.0",
+  "threshold": 2e-10,
+  "worst_relative_derivative_error": 6.325991889640937e-13,
+  "counts": {
+    "cases": 600,
+    "computed": 600,
+    "derivative_checks": 1340,
+    "value_checks": 600
+  },
+  "groups": {
+    "exp": {
+      "cases": 35,
+      "computed": 35
+    },
+    "sin": {
+      "cases": 35,
+      "computed": 35
+    },
+    "cos": {
+      "cases": 35,
+      "computed": 35
+    },
+    "tan": {
+      "cases": 35,
+      "computed": 35
+    },
+    "sinh": {
+      "cases": 35,
+      "computed": 35
+    },
+    "cosh": {
+      "cases": 35,
+      "computed": 35
+    },
+    "tanh": {
+      "cases": 35,
+      "computed": 35
+    },
+    "log": {
+      "cases": 35,
+      "computed": 35
+    },
+    "sqrt": {
+      "cases": 35,
+      "computed": 35
+    },
+    "asin": {
+      "cases": 35,
+      "computed": 35
+    },
+    "acos": {
+      "cases": 35,
+      "computed": 35
+    },
+    "atan": {
+      "cases": 35,
+      "computed": 35
+    },
+    "cbrt": {
+      "cases": 35,
+      "computed": 35
+    },
+    "composition": {
+      "cases": 140,
+      "computed": 140
+    },
+    "tail": {
+      "cases": 5,
+      "computed": 5
+    }
+  },
+  "failures": [],
+  "notes": "Independent high precision numerical reference checks; no interval certificate for transcendental operations. Stable analytic tail derivatives avoid subtraction of saturated values. Relative criterion uses max observed/reference magnitude and floor 1e-300."
+}

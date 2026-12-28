@@ -87,3 +87,7 @@ Added explicit local headless graph profile, guarded numerical periodic-return d
 ## 28 December 2026 — independent advanced-workspace adversarial retest (v90)
 
 [Full failure and repair report](ADVANCED-ADVERSARIAL-RETEST.md). Five cross-review streams tested the published v89 advanced engines and workflows; actual failure records retained, general-purpose corrections integrated and new exact rational Jacobian cross-check. This is not formal public release clearance; HOLD remains.
+
+## 28 December 2026 — mode, variational and spatial tools (v91)
+
+[Methods and verification](MODE-AND-VARIATIONAL-RESEARCH.md). Development preview: adversarial time-coefficient alias and arbitrary counterfeit rotation checks retained, numerical sensitivity and withholding documented. Larger local map and explicit tangent constraints are mathematical diagnostics, not formal stability proofs. Formal release HOLD.
