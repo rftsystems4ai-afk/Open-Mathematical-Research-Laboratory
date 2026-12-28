@@ -32,3 +32,9 @@ The model graph samples 201 positions over the observed x range, and uses conser
 - [NIST root mean square](https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/rms.htm).
 
 Engine: mathematical-engine/models/model-fit.mjs. Interface: shared-components/model-fit-view.mjs and model-fit.css. Run node --test tests/model-fit.test.mjs and python tests/model-fit-reference.py from the repository root. The latter uses NumPy and the exact browser engine via Node, with independent basis construction and SVD reference. See verification/model-fit-results-2026-12-28.json for counts, tolerances in the runner, and measured differences.
+
+## Certified NIST reference datasets
+
+Run `node tests/model-fit-nist.mjs`. Public NIST Statistical Reference Datasets Norris (36 observations; observed), Pontius (40; observed) and NoInt1 (11; generated) check certified coefficients and residual sums of squares. Centered R² is compared only for intercept models; NIST's no-intercept R² uses an uncentered denominator, whereas OMRL consistently uses a centered denominator. See `verification/model-fit-nist-2026-12-28.json` for the results. All three pass. These are selected benchmarks, not certification of the laboratory.
+
+Further sources: [NIST least squares](https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd431.htm), [NIST residual analysis](https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd44.htm).
