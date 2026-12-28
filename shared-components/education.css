@@ -1,0 +1,59 @@
+/* OMRL EDU-14: native, accessible educational disclosures. Scoped to education panels. */
+.omrl-education {
+  --edu-ink: #162c43;
+  --edu-blue: #17578a;
+  --edu-line: #ccd8e1;
+  --edu-tint: #f1f6fa;
+  color: var(--edu-ink);
+  min-width: 0;
+}
+.omrl-education .edu-intro { max-width: 70ch; color: #455e74; }
+.omrl-education .edu-card {
+  margin: .65rem 0;
+  border: 1px solid var(--edu-line);
+  border-radius: 10px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.omrl-education .edu-card > summary {
+  display: list-item;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: .8rem 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  color: var(--edu-blue);
+  border-radius: 9px;
+}
+.omrl-education .edu-card > summary::marker { color: var(--edu-blue); }
+.omrl-education .edu-card > summary:hover { background: var(--edu-tint); }
+.omrl-education .edu-card > summary:focus-visible {
+  outline: 3px solid #994c05;
+  outline-offset: 2px;
+}
+.omrl-education .edu-card[open] > summary {
+  background: var(--edu-tint);
+  border-radius: 9px 9px 0 0;
+  border-bottom: 1px solid var(--edu-line);
+}
+.omrl-education .edu-content { padding: .9rem 1rem 1rem; line-height: 1.6; }
+.omrl-education .edu-content > :last-child { margin-bottom: 0; }
+.omrl-education .edu-content ul, .omrl-education .edu-content ol { padding-inline-start: 1.4rem; }
+.omrl-education .edu-equation {
+  font: 1.1rem/1.6 Georgia, serif;
+  background: var(--edu-tint);
+  padding: .55rem .75rem;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.omrl-education .edu-links { display: flex; flex-wrap: wrap; gap: .35rem .85rem; }
+.omrl-education .edu-links a { display: inline-block; padding: .65rem 0; }
+.omrl-education [hidden] { display: none !important; }
+@media (max-width: 420px) {
+  .omrl-education .edu-card > summary,
+  .omrl-education .edu-content { padding-inline: .75rem; }
+}
+@media (forced-colors: active) {
+  .omrl-education .edu-card, .omrl-education .edu-card[open] > summary { border-color: CanvasText; }
+}
