@@ -1,6 +1,6 @@
 # Laboratory acceptance programme
 
-Status: OPEN. Expansion paused until existing modules satisfy applicable gates in MATHEMATICAL-INTEGRITY.md. No module is certified by this checklist alone.
+Status: OPEN. The requested counting and probability tools are development previews. All existing acceptance requirements in MATHEMATICAL-INTEGRITY.md still apply. No module is certified by this checklist alone.
 
 ## Ordered work queue
 - [ ] A00 Inventory exact source revisions, public routes, shared dependencies and known defects; label public previews.
@@ -22,6 +22,10 @@ Status: OPEN. Expansion paused until existing modules satisfy applicable gates i
 - [ ] A16 UI parity: graphs, labels, controls, animation, exports, stale-result prevention.
 - [ ] A17 PWA: precache, offline, update, interrupted operations, mobile and desktop.
 - [ ] A18 Final independent regression, evidence review and release decision.
+
+- [ ] A19 Counting and permutations, exact counts and ordered outcome browsing.
+- [ ] A20 Binomial distribution, event boundaries and probability display.
+- [ ] A21 Conditional probability, population table and empty groups.
 
 ## Per-item protocol
 Inspect source; reproduce failures; preserve failing fixtures; correct; run independent reference and adversarial tests; verify UI and exports; record revision, commands, actual results, limitations and remaining gates. Statuses: open, defect found, corrected pending verification, accepted within documented scope. Any material unresolved correctness defect blocks acceptance. Unsupported operations must fail explicitly. Do not expand scope to avoid closing existing defects.
@@ -113,3 +117,19 @@ Each position sweep varies one control at a time on specific fixtures. This leav
 [Revision 17a938f4](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/commit/17a938f42e5d4f9d3723c1902d0bd6e95fd7a3aa) passed [Pages deployment](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/actions/runs/52198224980). All 15 changed files matched the tested copies. Public Chrome checks moved all 20 types of control. Examples included elimination steps 1 and 10, the signed integral of x² from 5 to −5 (approximately −83.333375), p x on [0,10] at p = 0.01 (range 0 to 0.1) and p x + y on [−3,3]² at p = 1.05 (range −6.15 to 6.15). A slice at fraction 0.01 showed y = 0.03. The two supplied earlier experiments also passed a local load and save comparison.
 
 Entering 0.123 now matched the matrix slider and determinant. A subsequent right-arrow press exposed a browser-specific jump to 0.32. This follow-up handles the first arrow after a fine entry by moving to the next hundredth in that direction, adds regression cases in both test environments and gives the three calculus sliders explicit accessible names. The separate browser automation script requires an installed Chromium executable.
+
+### Counting and probability previews, 28 December 2026
+
+Base revision `cbe3ca08637fa62e4b8f1ce58603d9f82b8da8f0`. These three previews extend the audit queue at the owner's request. They leave A00–A18 open.
+
+| Tool | Supported problem | Evidence |
+| --- | --- | --- |
+| A19 Counting | Up to 60 distinct labelled objects without replacement. Browse one-based numeric lexicographic positions. The empty selection counts once. | Python compared all 1,891 pairs of n and k with math.comb and math.perm. All 16,327 positions through n = 7 matched itertools. Inverse ranking checked 520 additional cases including 52 and 60 objects. |
+| A20 Binomial | 0–60 independent trials with fixed probability in whole per cent. Exact, lower and upper events include the selected boundary. | Independent integer convolution verified every mass and cumulative value at 190,991 grid points and both moments for all 6,161 distributions. One event per distribution was checked against convolution. Node checks all three events through n = 18 at six probabilities. |
+| A21 Conditional | Uniform draw from a finite two-by-two table. Each cell ranges from 0 to 1,000. Empty conditioning groups give undefined results and an empty population blocks calculation. | Python checked all four conditional questions and independence for all nonempty tables with cells 0–8. This covers 26,240 conditional answers including undefined cases. |
+
+Exact results use integer counts and reduced fractions. Decimals and bar lengths are approximate. Read the fractions for probabilities too small to see. The binomial readout uses the complement if decimal rounding would otherwise turn a probability below one into one. The model cannot establish independence of real trials or infer population independence from a sample.
+
+Reproduce with `python tests/finite_reference.py` and `node --test tests/finite.test.mjs`. The latter drives the actual modules with simulated page controls, checks 4,349 individual slider positions, chart data, CSV, invalid entries, checksummed round trips and damaged files. The worker simulation includes the three routes. Use `OMRL_FULL=1 node --test tests/*.test.mjs` to include the earlier full slider sweep.
+
+Full mobile and offline testing remains open. The separate Chromium script includes narrow and wide viewports, home-page restoration and file downloads. It needs a real Chromium installation. A matching checksum establishes internal consistency only. A spreadsheet may round long numbers on import, so import CSV columns as text. Use the JSON experiment for replay.

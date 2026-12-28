@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Counting and permutations | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+</head>
+<body><main>
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/discrete.html">Discrete mathematics</a><a href="./binomial.html">Binomial</a><a href="./conditional.html">Conditional probability</a></nav>
+<header><h1>Counting and permutations</h1><p>Choose distinct objects without replacement. Compare a team, where order is irrelevant, with a finishing order, where every position matters.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+<div class="fields"><div class="field">
+<label for="n">Available objects n</label>
+<input id="n" type="text" inputmode="numeric" autocomplete="off" aria-label="Available objects n">
+<input type="range" id="nRange" min="0" max="60" step="1" aria-label="Available objects n slider">
+</div>
+<div class="field">
+<label for="k">Objects chosen k</label>
+<input id="k" type="text" inputmode="numeric" autocomplete="off" aria-label="Objects chosen k">
+<input type="range" id="kRange" min="0" max="60" step="1" aria-label="Objects chosen k slider">
+</div>
+</div><label class="label" for="mode">Browse outcomes</label>
+<select id="mode"><option value="unordered">Combinations · order ignored</option><option value="ordered">Permutations · order matters</option></select>
+<p class="hint">Use 0 to 60 objects and choose up to n. Changing the problem returns to the first outcome.</p>
+<div class="actions"><button id="team">Team of 3 from 8</button><button id="podium">Podium of 3 from 8</button><button id="deck">52-card order</button></div></section>
+<section class="box"><label class="label" for="position">Outcome number, starting at 1</label>
+<input type="text" id="position" inputmode="numeric" autocomplete="off">
+<div class="actions"><button id="first">First</button><button id="back">Previous</button><button id="next">Next</button><button id="last">Last</button></div></section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden><section class="answer" aria-live="polite"><h2 id="headline"></h2><p id="total" class="big"></p>
+<p class="value" id="which"></p><div id="items" class="tags"></div></section>
+<section class="box"><h2>Available objects</h2><p class="hint">Green circles mark selected objects. The row above shows their order.</p><div id="pool" class="tags"></div></section>
+<section class="box"><h2>Why the counts differ</h2><div class="pair"><div><h3>Combinations C(n, k)</h3><p id="unordered" class="big"></p></div>
+<div><h3>Permutations P(n, k)</h3><p id="ordered" class="big"></p></div></div>
+<p id="reason" class="value"></p><p class="hint">The browser lists outcomes in numerical lexicographic order. Combinations use increasing labels. Choosing zero objects has one outcome, the empty selection.</p></section></div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV includes both exact counts and your selected outcome. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {counts,selection,binomial,conditional,display} from './mathematical-engine/discrete/finite.mjs';
+const defaults={n:8,k:3,mode:'unordered',position:'1'};
+const {load,draw}=setup({
+  module:'counting.html',defaults,limits:{n:60,k:'n'},calculate:selection,
+  prepare(s,changed){
+    if(['n','k','mode'].includes(changed))s.position=get('position').value='1';
+  },
+  render(s,r){
+    const pos=BigInt(s.position);
+    text('headline',s.mode==='ordered'?'Ordered selections':'Unordered selections');
+    text('total',r.total);
+    text('which','Outcome '+pos+' of '+r.total);
+    text('unordered',r.unordered);text('ordered',r.ordered);
+    text('reason','P('+s.n+', '+s.k+') = '+s.n+'! / '+(s.n-s.k)+'!. Each group has '+s.k+
+      '! = '+r.factorial+' possible orderings. Divide the ordered count by this number to obtain C('+s.n+', '+s.k+').');
+    const chip=(v,selected)=>{const el=element('span',v);if(selected)el.className='picked';return el};
+    get('items').replaceChildren(...r.items.map(v=>chip(v,true)));
+    if(!s.k)text('items','∅  Empty selection');
+    get('pool').replaceChildren(...Array.from({length:s.n},(_,i)=>chip(i+1,r.items.includes(i+1))));
+    if(!s.n)text('pool','No available objects');
+    get('first').disabled=get('back').disabled=pos===1n;
+    get('last').disabled=get('next').disabled=pos===r.total;
+  },
+  csv(s,r){
+    return 'n,k,mode,position,combinations,permutations,outcome\n'+
+      [s.n,s.k,s.mode,s.position,r.unordered,r.ordered,r.items.join(' ')].join(',');
+  }
+});
+for(const [id,step] of [['first',0],['back',-1],['next',1],['last',0]]){
+  get(id).onclick=()=>{
+    const field=get('position');
+    if(id==='first')field.value='1';
+    else if(!get('results').hidden){
+      const total=counts(+get('n').value,+get('k').value)[get('mode').value];
+      field.value=String(id==='last'?total:BigInt(field.value)+BigInt(step));
+    }
+    draw('position');
+  };
+}
+get('team').onclick=()=>load(defaults);
+get('podium').onclick=()=>load({...defaults,mode:'ordered'});
+get('deck').onclick=()=>load({...defaults,n:52,k:52,mode:'ordered'});
+
+</script>
+</body></html>

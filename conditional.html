@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Conditional probability | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+</head>
+<body><main>
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/probability-statistics.html">Probability and statistics</a><a href="./counting.html">Counting</a><a href="./binomial.html">Binomial</a></nav>
+<header><h1>Conditional probability</h1><p>Start with a finite population. Choose one observation uniformly and see how the probability changes when you restrict the group.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+<div class="fields"><div class="field">
+<label for="a">A and B</label>
+<input id="a" type="text" inputmode="numeric" autocomplete="off" aria-label="A and B">
+<input type="range" id="aRange" min="0" max="1000" step="1" aria-label="A and B slider">
+</div>
+<div class="field">
+<label for="b">A and not B</label>
+<input id="b" type="text" inputmode="numeric" autocomplete="off" aria-label="A and not B">
+<input type="range" id="bRange" min="0" max="1000" step="1" aria-label="A and not B slider">
+</div>
+<div class="field">
+<label for="c">Not A and B</label>
+<input id="c" type="text" inputmode="numeric" autocomplete="off" aria-label="Not A and B">
+<input type="range" id="cRange" min="0" max="1000" step="1" aria-label="Not A and B slider">
+</div>
+<div class="field">
+<label for="d">Neither A nor B</label>
+<input id="d" type="text" inputmode="numeric" autocomplete="off" aria-label="Neither A nor B">
+<input type="range" id="dRange" min="0" max="1000" step="1" aria-label="Neither A nor B slider">
+</div>
+</div><label class="label" for="given">Condition on a group</label>
+<select id="given"><option value="B">A given B</option><option value="notB">A given not B</option><option value="A">B given A</option><option value="notA">B given not A</option></select>
+<p class="hint">Enter 0 to 1,000 observations per cell. Each observation belongs to exactly one cell.</p>
+<div class="actions"><button id="reverse">Reverse A and B in the question</button><button id="independent">Independent events</button><button id="empty">Empty group</button></div></section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden><section class="answer" aria-live="polite"><h2 id="headline"></h2><p id="answer" class="big"></p><p id="calculation"></p>
+<div class="track" id="track" aria-hidden="true"><span id="fill"></span></div></section>
+<section class="box"><h2>Population table</h2><p class="hint">The tinted cells form the conditioning group. The dark cell counts its successes.</p>
+<table><thead><tr><th>Group</th><th>B</th><th>Not B</th><th>Total</th></tr></thead>
+<tbody><tr><th>A</th><td id="ca"></td><td id="cb"></td><td id="sumA"></td></tr>
+<tr><th>Not A</th><td id="cc"></td><td id="cd"></td><td id="sumNotA"></td></tr>
+<tr><th>Total</th><td id="sumB"></td><td id="sumNotB"></td><td id="sumAll"></td></tr></tbody></table></section>
+<section class="box"><h2>Compare both directions</h2><p id="margins"></p><div id="comparisons"></div><h3>Are the events independent?</h3><p id="test"></p>
+<p class="hint">Independence here describes this finite table only. It requires P(A ∩ B) = P(A) P(B). A zero conditioning count leaves a conditional probability undefined.</p></section></div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV includes the four counts and all conditional probabilities. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {counts,selection,binomial,conditional,display} from './mathematical-engine/discrete/finite.mjs';
+const names={B:'P(A | B)',notB:'P(A | not B)',A:'P(B | A)',notA:'P(B | not A)'};
+const groups={B:'ac',notB:'bd',A:'ab',notA:'cd'};
+const defaults={a:30,b:10,c:20,d:40,given:'B'};
+const {load,draw}=setup({
+  module:'conditional.html',defaults,limits:{a:1000,b:1000,c:1000,d:1000},calculate:conditional,
+  render(s,r){
+    const {a,b,c,d,given}=s;
+    text('headline',names[given]);
+    text('answer',display(r.probability));
+    text('calculation',r.probability?r.yes+' successes among '+(r.yes+r.no)+' observations in the selected group.':
+      'No observations meet this condition. Division by zero is undefined.');
+    get('track').hidden=!r.probability;
+    get('fill').style.width=(100*(r.probability?.value??0))+'%';
+    for(const key of 'abcd'){
+      text('c'+key,s[key]);
+      const ix=groups[given].indexOf(key);
+      get('c'+key).className=ix===0?'hit':ix===1?'highlight':'';
+    }
+    text('sumA',a+b);text('sumNotA',c+d);text('sumB',a+c);text('sumNotB',b+d);text('sumAll',r.total);
+    text('margins','P(A) = '+r.pa.exact+' · P(B) = '+r.pb.exact+' · P(A ∩ B) = '+r.both.exact);
+    get('comparisons').replaceChildren(...Object.entries(r.probabilities).map(([k,value])=>
+      element('p',names[k]+' = '+display(value))));
+    text('test',(r.independent?'Yes. ':'No. ')+'The diagonal products are '+a+' × '+d+' = '+a*d+
+      ' and '+b+' × '+c+' = '+b*c+'. They must be equal for independence.');
+  },
+  csv(s,r){
+    return ['both,A_only,B_only,neither,total,condition,selected,numerator,denominator,status,independent',
+      ...Object.entries(r.probabilities).map(([key,value])=>
+        [s.a,s.b,s.c,s.d,r.total,key,+(s.given===key),value?.num??'',value?.den??'',
+         value?'defined':'undefined',r.independent].join(','))].join('\n');
+  }
+});
+get('reverse').onclick=()=>{
+  const field=get('given');
+  field.value=({A:'B',B:'A',notA:'notB',notB:'notA'})[field.value];draw('given');
+};
+get('independent').onclick=()=>load({a:20,b:30,c:20,d:30,given:'B'});
+get('empty').onclick=()=>load({a:0,b:25,c:0,d:75,given:'B'});
+
+</script>
+</body></html>

@@ -35,6 +35,35 @@ def run(browser,mobile):
     for name in ('index','universal','explorer','surface','calculus','linear','laboratory'):
         navigate(name)
     print('Pages loaded',mobile,flush=True)
+    for name in ('counting','binomial','conditional'):
+        navigate(name)
+        assert p.is_visible('#results') and not txt('error')
+        assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        if name=='counting':
+            p.click('#podium')
+            p.click('#last')
+            assert txt('total')=='336' and p.input_value('#position')=='336'
+        elif name=='binomial':
+            p.click('#rare')
+            p.locator('#bars button').nth(3).click()
+            assert p.input_value('#k')==p.input_value('#kRange')=='3'
+        else:
+            p.click('#empty')
+            assert 'Undefined' in txt('answer')
+            fill('c',1)
+            assert txt('answer')=='0'
+        raw=download('portableSave')
+        csvdata=download('csv')
+        p.click('#reset')
+        restore('portableLoad',raw)
+        p.wait_for_function("document.querySelector('#portableStatus').textContent.includes('restored')")
+        assert download('csv')==csvdata
+        navigate('index')
+        restore('upload-file',raw)
+        p.wait_for_url(root+name+'.html?restore=1')
+        p.click('#restore')
+        p.wait_for_function("document.querySelector('#portableStatus').textContent.includes('restored')")
+        assert download('csv')==csvdata
     navigate('explorer')
     for k,v in zip('abc',['0.1','0.6','0.9']):p.get_by_label(k+' coefficient',exact=True).fill(v)
     assert 'repeated' in txt('result') and '-3' in txt('result'),txt('result')
@@ -120,7 +149,7 @@ def run(browser,mobile):
     backup=download('backup')
     assert json.loads(json.loads(backup)['body'])['payload']['draft']['title']=='Audit'
     ctx.set_offline(True)
-    for page in ('index','universal','explorer','surface','calculus','linear','laboratory',
+    for page in ('index','universal','explorer','surface','calculus','linear','counting','binomial','conditional','laboratory',
                  'disciplines/pure','disciplines/applied','disciplines/discrete',
                  'disciplines/probability-statistics','disciplines/advanced','disciplines/computational'):
         navigate(page)

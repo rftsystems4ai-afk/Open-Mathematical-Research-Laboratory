@@ -11,6 +11,7 @@ class Element {
   set innerHTML(v){this.html=v;parse(v)}
   get innerHTML(){return this.html}
   setAttribute(k,v){this[k]=v}
+  getAttribute(k){return this[k]}
   append(...els){if(this.select&&!this.children.length)this.value=els[0].value;this.children.push(...els)}
   replaceChildren(...els){if(this.select)this.value='';this.textContent='';this.html='';this.children=els}
   querySelector(){return this.children.flatMap(e=>e.children??[]).find(e=>e.invalid)??null}
@@ -55,6 +56,7 @@ async function load(page){
   const html=readFileSync(new URL('../'+page+'.html',import.meta.url),'utf8');
   parse(html.split('<script')[0]);
   const script=html.split('<script type="module">')[1].split('</script>')[0]
+    .replaceAll('./shared-components/',new URL('../shared-components/',import.meta.url).href)
     .replaceAll('./mathematical-engine/',new URL('../mathematical-engine/',import.meta.url).href);
   try{await import('data:text/javascript;base64,'+Buffer.from(script).toString('base64'))}
   catch(e){throw Error(page+': '+e.message+' '+e.stack.split('\n')[1]?.slice(-20))}

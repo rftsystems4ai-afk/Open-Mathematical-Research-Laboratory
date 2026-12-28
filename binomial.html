@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Binomial distribution | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+</head>
+<body><main>
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/probability-statistics.html">Probability and statistics</a><a href="./counting.html">Counting</a><a href="./conditional.html">Conditional probability</a></nav>
+<header><h1>Binomial distribution</h1><p>Count successes in n independent trials with the same success probability p on every trial. X is the number of successes.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+<div class="fields"><div class="field">
+<label for="n">Trials n</label>
+<input id="n" type="text" inputmode="numeric" autocomplete="off" aria-label="Trials n">
+<input type="range" id="nRange" min="0" max="60" step="1" aria-label="Trials n slider">
+</div>
+<div class="field">
+<label for="p">Success chance p (%)</label>
+<input id="p" type="text" inputmode="numeric" autocomplete="off" aria-label="Success chance p (%)">
+<input type="range" id="pRange" min="0" max="100" step="1" aria-label="Success chance p (%) slider">
+</div>
+<div class="field">
+<label for="k">Successes k</label>
+<input id="k" type="text" inputmode="numeric" autocomplete="off" aria-label="Successes k">
+<input type="range" id="kRange" min="0" max="60" step="1" aria-label="Successes k slider">
+</div>
+</div><label class="label" for="event">Find the probability of</label>
+<select id="event"><option value="eq">Exactly k</option><option value="le">At most k</option><option value="ge">At least k</option></select>
+<p class="hint">Use 0 to 60 trials, a whole percentage from 0 to 100 and 0 ≤ k ≤ n.</p>
+<div class="actions"><button id="coin">Ten fair flips</button><button id="rare">Rare successes</button><button id="certain">Certain success</button></div></section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden><section class="answer" aria-live="polite"><h2 id="headline"></h2><p class="big" id="answer"></p><p class="value" id="other"></p></section>
+<section class="box"><h2>Probability at each outcome</h2><p class="hint" id="scale"></p>
+<div id="bars" role="group" aria-label="Select an outcome"></div><div id="axis" aria-hidden="true"></div>
+<p class="hint">Choose a bar or move k. Green bars belong to the event. The outline marks k. Very small bars may be invisible at this scale.</p>
+<p class="value" id="mass"></p><details><summary>All outcomes and cumulative probabilities</summary>
+<div class="scroll"><table><thead><tr><th>X</th><th>P(X = x)</th><th>P(X ≤ x)</th></tr></thead><tbody id="rows"></tbody></table></div></details></section>
+<section class="box"><h2>How it works</h2><p>For x successes, P(X = x) = C(n, x) pˣ (1 − p)ⁿ⁻ˣ. Add the masses of the selected outcomes. An empty product is 1, including when n = 0.</p>
+<p id="mean" class="value"></p><p id="variance" class="value"></p><p id="check"></p>
+<p class="hint">Fractions are exact. Decimal approximations use up to seven significant figures. Try <a href="./counting.html">counting</a> to explore C(n, x).</p></section></div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV includes every mass and cumulative probability as integer ratios. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {counts,selection,binomial,conditional,display} from './mathematical-engine/discrete/finite.mjs';
+const defaults={n:10,p:50,k:5,event:'eq'};
+const {load,draw}=setup({
+  module:'binomial.html',defaults,limits:{n:60,p:100,k:'n'},calculate:binomial,
+  render(s,r){
+    text('headline','P(X '+({ge:'≥',le:'≤',eq:'='})[s.event]+' '+s.k+')');
+    text('answer',display(r.probability));
+    text('other','Complement = '+display(r.other));
+    text('mean','Mean np = '+display(r.mean));
+    text('variance','Variance np(1 − p) = '+display(r.variance));
+    text('check','Exact sum of all '+r.rows.length+' masses = 1');
+    text('mass','P(X = '+s.k+') = '+display(r.rows[s.k].mass));
+    const peak=Math.max(...r.rows.map(row=>row.mass.value));
+    text('scale','Vertical scale from 0 to the peak probability (≈ '+Number(peak.toPrecision(7))+'). Horizontal axis gives successes.');
+    const bars=get('bars'),axis=get('axis'),body=get('rows');
+    if(bars.children.length!==r.rows.length){
+      bars.replaceChildren();axis.replaceChildren();body.replaceChildren();
+      const step=Math.max(1,Math.ceil(s.n/6));
+      for(const {i} of r.rows){
+        const button=element('button','');button.append(element('span',''));
+        button.onclick=()=>{get('k').value=String(i);draw('k')};
+        bars.append(button);
+        axis.append(element('span',i===s.n||i===0||i%step===0&&s.n-i>=step/2?i:''));
+        const tr=element('tr','');
+        tr.append(element('td',i),element('td',''),element('td',''));body.append(tr);
+      }
+    }
+    for(const {i,included,mass,cdf} of r.rows){
+      const btn=bars.children[i],tr=body.children[i];
+      btn.setAttribute('aria-label',i+' successes, probability '+display(mass));
+      btn.setAttribute('aria-pressed',String(i===s.k));
+      btn.title=i+' successes · '+display(mass);
+      btn.children[0].className=included?'included':'';
+      btn.children[0].style.height=(100*mass.value/peak)+'%';
+      tr.className=included?'highlight':'';
+      tr.children[1].textContent=mass.exact;
+      tr.children[2].textContent=cdf.exact;
+    }
+  },
+  csv(s,r){
+    return ['n,p_percent,k,event,x,included,mass_num,mass_den,cdf_num,cdf_den,event_num,event_den',
+      ...r.rows.map(x=>[s.n,s.p,s.k,s.event,x.i,+x.included,x.mass.num,x.mass.den,x.cdf.num,x.cdf.den,
+        r.probability.num,r.probability.den].join(','))].join('\n');
+  }
+});
+get('coin').onclick=()=>load(defaults);
+get('rare').onclick=()=>load({n:40,p:2,k:1,event:'ge'});
+get('certain').onclick=()=>load({n:10,p:100,k:10,event:'eq'});
+
+</script>
+</body></html>
