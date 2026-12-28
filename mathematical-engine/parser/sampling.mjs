@@ -1,3 +1,4 @@
+import {grid} from './coordinates.mjs';
 // Finite differences on both sides at two scales. Return no estimate for
 // missing samples, indistinguishable abscissae, corners or unstable slopes.
 export function slope(f,x,h,constant=false) {
@@ -31,9 +32,9 @@ export function sum(values){
   return total+correction;
 }
 export function trapezoid(f,a,b,n){
-  const step=(b-a)/n;
+  const step=(b-a)/n,at=grid(a,b,n);
   const values=Array.from({length:n+1},(_,i)=>{
-    const v=f(i===n?b:a+(b-a)*(i/n));
+    const v=f(at(i));
     if(!Number.isFinite(v))return NaN;
     const part=v*(i===0||i===n?step/2:step);
     return part===0&&v!==0&&a!==b?NaN:part;

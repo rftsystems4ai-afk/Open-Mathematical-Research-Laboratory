@@ -82,3 +82,28 @@ All nine Node files passed, including 344 scaled derivative and integral compari
 [Revision 47d22313](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/commit/47d22313a92d5ed6cdc0a2ad48469798fdcf0450) deployed successfully. Public Chrome withheld the derivative of 1e−8 abs(x−1) at 1, returned 2e−8 for the derivative of 1e−8 x² at 1 and withheld the aliased integral of 1e−12 cos(4000 pi x) on [0,3] with 500 starting subdivisions. The two independent Python suites passed again.
 
 The ten-file Node run includes a simulated service worker. When core installation failed, the worker did not request activation or delete the previous cache. When optional documents failed, the core remained available. Offline queries for the tested pages and sampling dependency used cached responses. An uncached path returned 503. This simulation does not establish browser cache persistence or update safety on a device.
+
+### Slider and plot audit, 28 December 2026
+
+Baseline `fa8f170be5d7d8129618cd3b0a279c1f860864f9`. In public Chrome the matrix entry 0.123 showed 0.12 on the slider while the determinant used 0.123. The elimination control showed 0 beside Step 1. The revised controls preserve fine typed values, count elimination from one and invalidate stale steps after edits.
+
+Other reproducible cases and changes
+
+- For 1/(x − p) at p = 0.1, sample 330 of 600 intervals over [−1,1] could produce a spurious value above 10¹⁶. On a surface of half-width 3, a slice at fraction 0.1 and a mesh point at x = 0.3 could evaluate different finite values at the same pole. Constructing coordinates from decimal inputs before conversion restores the gap. A blank CSV field or a JSON null represents an unavailable sample.
+- At x = −3, the polynomial with coefficients (0.1, 0.6, 0.9) now gives zero for both value and slope in the samples shared by plot and export.
+- Calculus checks cover signed integration with reversed limits, shading, the inspection point and the plotted curve. Surface checks include a tilted plane, both slice directions, contour connectivity and map alignment. Both 3D tools now use a right-handed camera. Positive elevation looks from above, so earlier saved views can look different.
+- Manual control takes precedence over animation. Restore tests check parameter names and values with 12 parameters as well as saved view and analysis settings.
+
+Run `OMRL_FULL=1 node --test tests/*.test.mjs` from the repository root. All 12 test files passed. The full position sweep drives the actual page handlers with simulated DOM and canvas objects. It checks 15,335 positions across 20 controls, with separate passes for the two multiplication orders and slice axes.
+
+| Tool | Positions | Checks include |
+| --- | ---: | --- |
+| Polynomial | 303 | All 401 samples of the curve and derivative at each position |
+| Linear algebra | 8,748 | Entries, vector, determinant, trace, composition, 3D axes and 10 steps of the example system |
+| Calculus | 3,003 | Point and integration bounds for f(x) = x |
+| Universal | 2,001 | Parameter, range and endpoints for p x |
+| Surface | 1,280 | Parameter, slice, rotation and zoom for p x + y |
+
+The separate polynomial test covers all 1,030,301 supported coefficient triples for solution classification and checks root residuals where applicable. The independent Python checks can be repeated with `python tests/rational_reference.py` and `python tests/linear_reference.py`.
+
+Each position sweep varies one control at a time on specific fixtures. This leaves combinations, arbitrary functions and singularities between samples outside the guarantee. Numerical convergence checks remain estimates. Physical iPhone Safari, the separate browser automation suite, offline restart and interrupted upgrades on a real device still need verification. No acceptance gate is closed by this entry.
