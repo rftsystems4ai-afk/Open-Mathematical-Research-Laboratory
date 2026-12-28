@@ -1,0 +1,28 @@
+{
+  "configurations": 36,
+  "method": "NumPy independent linear/geometric grids, vectorised analytical functions, RMS differences and analytic parameter derivatives",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "node": "v24.24.0"
+  },
+  "passing": {
+    "x_coordinates": 3686,
+    "parameter_coordinates": 836,
+    "sample_values": 86986,
+    "probe_values": 836,
+    "min_max": 1672,
+    "rms_differences": 836,
+    "sensitivities": 764,
+    "coverage": 836,
+    "endpoint_withholding": 72
+  },
+  "maximum_absolute_errors": {
+    "sample_values": 1.4551915228366852e-11,
+    "probe_values": 8.881784197001252e-15,
+    "min_max": 4.263256414560601e-14,
+    "rms_differences": 7.275957614183426e-12,
+    "sensitivities": 4.977374068459994e-10
+  },
+  "failures": []
+}
