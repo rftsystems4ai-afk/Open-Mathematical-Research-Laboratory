@@ -50,3 +50,5 @@ Real desktop export replay: `node tests/parameter-sweep-live-replay.mjs` using [
 ## Model fitting (28 December 2026)
 
 Source revision `07ca05a8ef7dc1397b86bc7c78d1defee5c24bbf`. Run `node --test tests/model-fit.test.mjs`, `python tests/model-fit-reference.py` and `node tests/model-fit-nist.mjs`. The 71 NumPy SVD configurations and three selected NIST certified datasets passed. Reports: [NumPy reference](model-fit-results-2026-12-28.json), [NIST reference](model-fit-nist-2026-12-28.json). See [method and limits](../MODEL-FIT.md). Existing 2,716 baseline comparisons and all existing unit suites also passed after integration; these remain separate reports.
+
+Live synthetic data import, actual downloads and Upload Work restoration verified in Chrome on v78. The saved work checksum matched; `node tests/model-fit-live-replay.mjs` reproduced the actual CSV byte for byte. See [fixture](model-fit-live-example-2026-12-28.json) and [replay report](model-fit-live-replay-2026-12-28.json). No personal data included.
