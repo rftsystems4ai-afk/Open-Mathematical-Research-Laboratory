@@ -46,3 +46,7 @@ Source revision `9970cdc3fc3c5e97a19515769cfe058605cbf124`: use `node tests/func
 Source revision `b0809be869c4520b09de7fab1aa48de6a6c4c4e2`: run `node tests/parameter-sweep.test.mjs` and `OPENBLAS_NUM_THREADS=1 python tests/parameter-sweep-reference.py` from the repository root. 36 configurations compare grids, 86,986 sample values, 836 RMS differences and 764 derivative estimates to NumPy and analytic references. See [parameter-sweep-results-2026-12-28.json](parameter-sweep-results-2026-12-28.json) and [PARAMETER-SWEEP.md](../PARAMETER-SWEEP.md). Earlier reports remain separate and unchanged.
 
 Real desktop export replay: `node tests/parameter-sweep-live-replay.mjs` using [synthetic browser export fixture](parameter-sweep-live-example-2026-12-28.json) and [measured replay report](parameter-sweep-live-replay-2026-12-28.json). Numerical tolerances explicitly account for observed last-bit logarithmic-grid variation across JS runtimes.
+
+## Model fitting (28 December 2026)
+
+Source revision `07ca05a8ef7dc1397b86bc7c78d1defee5c24bbf`. Run `node --test tests/model-fit.test.mjs`, `python tests/model-fit-reference.py` and `node tests/model-fit-nist.mjs`. The 71 NumPy SVD configurations and three selected NIST certified datasets passed. Reports: [NumPy reference](model-fit-results-2026-12-28.json), [NIST reference](model-fit-nist-2026-12-28.json). See [method and limits](../MODEL-FIT.md). Existing 2,716 baseline comparisons and all existing unit suites also passed after integration; these remain separate reports.
