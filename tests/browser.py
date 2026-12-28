@@ -67,6 +67,8 @@ def run(browser,mobile):
     fill('hi','1.0000000000000002');fill('lo',1)
     assert 'narrow' in txt('error')
     navigate('calculus')
+    for name in ('Tangent point','Integration start','Integration end'):
+        assert p.get_by_role('slider',name=name,exact=True).count()==1
     fill('x',0);fill('a',-1);fill('b',1)
     calc('abs(x)',False)
     assert 'derivative = undefined' in txt('result'),txt('result')
@@ -97,7 +99,14 @@ def run(browser,mobile):
     fill('expr','x')
     assert not txt('integralResults') and not txt('stats')
     navigate('linear');p.goto(root+'linear.html?view=all')
+    for key,target in [('ArrowRight','0.13'),('ArrowLeft','0.12')]:
+        fill('n0','0.123')
+        assert p.input_value('#r0')=='0.123'
+        p.press('#r0',key)
+        assert p.input_value('#r0')==p.input_value('#n0')==target
+    fill('n0',1)
     p.click('#runN')
+    assert p.input_value('#stepN')=='1' and 'Step 1 /' in txt('resultN')
     assert 'Unique' in txt('resultN'),txt('resultN')
     for btn in ['luN','qrN','svdN','pcaN','charN','rootsN','calcPower','calcExp']:
         p.click('#'+btn)

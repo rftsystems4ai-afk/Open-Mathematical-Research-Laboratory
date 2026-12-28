@@ -44,6 +44,23 @@ const a=get('controls').children[0].children[1];
 move(a,5);get('animate').click();tick();assert.equal(+a.value,4.9);
 move(a,-2);tick();assert.equal(+a.value,-2);
 await load('linear');
+for(const [start,key,target] of [
+  [.123,'ArrowRight',.13],[.123,'ArrowLeft',.12],
+  [-.129,'ArrowUp',-.12],[-.129,'ArrowDown',-.13],
+  [-9.999,'ArrowLeft',-10],[9.999,'ArrowRight',10],
+  [.29000000000000004,'ArrowLeft',.29],[.2899999999999999,'ArrowRight',.29]
+]){
+  move(get('n0'),start);
+  const slider=get('r0');
+  assert.equal(slider.step,'any');
+  let prevented=false;
+  slider.onkeydown({key,preventDefault(){prevented=true}});
+  assert.ok(prevented);
+  assert.equal(+slider.value,target);
+  assert.equal(+get('n0').value,target);
+  assert.equal(slider.step,'.01');
+}
+move(get('n0'),1);
 move(get('progress'),.24);get('play').click();tick();tick(300);
 assert.equal(+get('progressLabel').textContent,.34);
 move(get('progress'),.71);tick();assert.equal(+get('progressLabel').textContent,.71);

@@ -107,3 +107,9 @@ Run `OMRL_FULL=1 node --test tests/*.test.mjs` from the repository root. All 12 
 The separate polynomial test covers all 1,030,301 supported coefficient triples for solution classification and checks root residuals where applicable. The independent Python checks can be repeated with `python tests/rational_reference.py` and `python tests/linear_reference.py`.
 
 Each position sweep varies one control at a time on specific fixtures. This leaves combinations, arbitrary functions and singularities between samples outside the guarantee. Numerical convergence checks remain estimates. Physical iPhone Safari, the separate browser automation suite, offline restart and interrupted upgrades on a real device still need verification. No acceptance gate is closed by this entry.
+
+#### Browser follow-up
+
+[Revision 17a938f4](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/commit/17a938f42e5d4f9d3723c1902d0bd6e95fd7a3aa) passed [Pages deployment](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/actions/runs/52198224980). All 15 changed files matched the tested copies. Public Chrome checks moved all 20 types of control. Examples included elimination steps 1 and 10, the signed integral of x² from 5 to −5 (approximately −83.333375), p x on [0,10] at p = 0.01 (range 0 to 0.1) and p x + y on [−3,3]² at p = 1.05 (range −6.15 to 6.15). A slice at fraction 0.01 showed y = 0.03. The two supplied earlier experiments also passed a local load and save comparison.
+
+Entering 0.123 now matched the matrix slider and determinant. A subsequent right-arrow press exposed a browser-specific jump to 0.32. This follow-up handles the first arrow after a fine entry by moving to the next hundredth in that direction, adds regression cases in both test environments and gives the three calculus sliders explicit accessible names. The separate browser automation script requires an installed Chromium executable.
