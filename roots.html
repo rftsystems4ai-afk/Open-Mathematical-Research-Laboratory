@@ -40,22 +40,46 @@
 <p id="portableStatus" role="status"></p>
 <p class="hint">CSV includes every bracket, midpoint, sign and available bound. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
 
-<section class="box omrl-education" aria-labelledby="edu-title">
+<section class="box omrl-education" data-education aria-labelledby="edu-title">
 <h2 id="edu-title">Explore the mathematics</h2>
 <p class="edu-intro">Open an explanation to explore how the laboratory works. Your experiment and results stay exactly as they are.</p>
-<details class="edu-card">
-<summary>Understanding bisection</summary>
+<div class="edu-control" data-education-control hidden><label for="edu-depth">Explanation depth</label><select id="edu-depth"><option value="all">All levels</option><option value="foundation">Foundation</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option><option value="engineering">Engineering</option><option value="research">Research</option></select></div>
+<p class="edu-status" data-education-status role="status"></p>
+<details class="edu-card" data-level="foundation">
+<summary>Foundation — understanding bisection</summary>
 <div class="edu-content">
 <p>Imagine a continuous curve crossing the horizontal axis. If its values have opposite signs at the ends of an interval, at least one zero lies between them. Bisection repeatedly halves that interval and keeps a half with opposite endpoint signs.</p>
 <p>A zero can also touch the axis without crossing it. A search without a sign change is not a proof that no root exists.</p>
 </div>
 </details>
-<details class="edu-card">
-<summary>A worked example</summary>
+<details class="edu-card" data-level="intermediate">
+<summary>Intermediate — a worked example</summary>
 <div class="edu-content">
 <p class="edu-equation">f(x) = x² − 2, on [1, 2]</p>
 <p>Evaluate f(1) = −1 and f(2) = 2. The midpoint 1.5 gives f(1.5) = 0.25, so keep [1, 1.5]. The next midpoint 1.25 gives −0.4375, so keep [1.25, 1.5].</p>
 <p>After two bisections the new midpoint is 1.375, with error at most 0.125 from a root in that bracket.</p>
+</div>
+</details>
+
+<details class="edu-card" data-level="advanced">
+<summary>Advanced — convergence and error bounds</summary>
+<div class="edu-content">
+<p>For continuous f on [a,b] with strictly opposite endpoint signs, the intermediate value theorem guarantees a root. After n bisections the retained bracket has width (b − a)/2<sup>n</sup>. Its midpoint is within (b − a)/2<sup>n+1</sup> of at least one root.</p>
+<p>The guarantee requires continuity and a bracket. It does not establish uniqueness.</p>
+</div>
+</details>
+<details class="edu-card" data-level="engineering">
+<summary>Engineering — precision and stopping criteria</summary>
+<div class="edu-content">
+<p>This module evaluates polynomial signs using integer arithmetic on rational coordinates, avoiding sign errors from rounding decimal inputs. The displayed graph is sampled and may miss crossings; it is not used to choose the bracket.</p>
+<p>Use a narrower interval or more steps to reduce the position bound. Interpret units from your own physical model; coefficients and x have no built-in units in this calculator.</p>
+</div>
+</details>
+<details class="edu-card" data-level="research">
+<summary>Research — guarantees and counterexamples</summary>
+<div class="edu-content">
+<p>The sign-changing bracket is an invariant until an exact zero is found. Nested closed intervals have lengths tending to zero; their common point is a root by continuity.</p>
+<p>Counterexample to detection by endpoint signs alone: f(x)=(x−1)² on [0,3] has a double root but positive endpoints. Save Work preserves input settings and CSV exports the sequence of sign checks for independent reproduction.</p>
 </div>
 </details>
 </section>
@@ -105,4 +129,4 @@ get('cubic').onclick=()=>load({...defaults,coefficients:'1,0,-1,-2'});
 get('touch').onclick=()=>load({...defaults,coefficients:'1,-2,1',lo:'0',hi:'3'});
 get('endpoint').onclick=()=>load({...defaults,coefficients:'1,0,-1'});
 
-</script></body></html>
+</script><script type="module">import {initEducation} from "./shared-components/education.mjs";initEducation();</script></body></html>
