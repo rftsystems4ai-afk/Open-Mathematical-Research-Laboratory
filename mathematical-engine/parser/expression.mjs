@@ -3,7 +3,7 @@
 import {decimal, op, number} from './arithmetic.mjs';
 
 import {range} from './screen.mjs';
-import {exactRange,rationalBounds,numericEnclosure} from './exact-range.mjs';
+import {exactRange,rationalBounds,numericEnclosure,compareRationals,rationalText} from './exact-range.mjs';
 const prec={'+':1,'-':1,'*':2,'/':2,'^':4};
 // Preserve rational multiples of pi until a function or a mixed sum needs a number.
 const isPi=x=>x!==null&&typeof x==='object'&&Object.hasOwn(x,'pi');
@@ -72,12 +72,14 @@ function binary(sign,a,b) {
   if(z===0&&x!==0&&(sign==='/'||sign==='^'||(sign==='*'&&y!==0))) throw Error('Numerical underflow');
   return z;
 }
-const fixed=value=>Object.assign(()=>value,{fixed:true,bounds:()=>Array.isArray(value)?numericEnclosure([value,value]):[approx(value),approx(value)],...(Array.isArray(value)?{exactBounds:()=>[value,value]}:{})});
+const fixed=(value,rationalProof=Array.isArray(value))=>Object.assign(()=>value,{fixed:true,rationalProof,bounds:()=>Array.isArray(value)?numericEnclosure([value,value]):[approx(value),approx(value)],...(Array.isArray(value)?{exactBounds:()=>[value,value]}:{})});
 function combine(name,f,...args) {
   const run=v=>f(...args.map(a=>a(v)));
-  if(args.every(a=>a.fixed))return fixed(run());
   const rationalOp=['neg','abs','+','-','*','/'].includes(name)
     ||(name==='^'&&args[1].fixed&&Array.isArray(args[1]())&&args[1]()[1]===1n);
+  const rationalProof=rationalOp&&args.every(a=>a.rationalProof);
+  if(args.every(a=>a.fixed))return fixed(run(),rationalProof);
+  run.rationalProof=rationalProof;
   if(rationalOp&&args.every(a=>a.exactBounds)){
     run.exactBounds=v=>{
       const r=exactRange(name,...args.map(a=>a.exactBounds(v)));
@@ -121,7 +123,7 @@ export function compile(source) {
     }
     if(/^(infinity|nan)$/i.test(t)) throw Error('Nonfinite constant');
     vars.add(t);
-    return Object.assign(v=>v[t],{bounds:v=>Object.hasOwn(v,t)?numericEnclosure(rationalBounds(v[t])):null,exactBounds:v=>Object.hasOwn(v,t)?rationalBounds(v[t]):null});
+    return Object.assign(v=>v[t],{rationalProof:true,bounds:v=>Object.hasOwn(v,t)?numericEnclosure(rationalBounds(v[t])):null,exactBounds:v=>Object.hasOwn(v,t)?rationalBounds(v[t]):null});
   }
   function expr(min) {
     let a=atom();
@@ -137,6 +139,41 @@ export function compile(source) {
   return {variables:[...names],exactValue:Array.isArray(value)?value[1]===1n?String(value[0]):value.join('/'):null,
     screen(v) {
       try{return names.every(k=>Object.hasOwn(v,k)&&Array.isArray(v[k])&&v[k].length===2&&v[k].every(Number.isFinite)&&v[k][0]<=v[k][1])&&fn.bounds(v)!==null}catch{return false}
+    },
+    // Unlike screen(), this is an exact-arithmetic mathematical enclosure
+    // over a closed real box, never a result of floating-point range screening.
+    // Syntax containing any approximate/transcendental operation is excluded,
+    // even if special-case constant evaluation happens to yield a rational.
+    exactEnclosure(v={}) {
+      if(!fn.rationalProof||!fn.exactBounds)return {ok:false,reason:'Only rational expressions with fixed integer powers and abs are supported.'};
+      try {
+        if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).length!==names.length)
+          throw Error('Supply exactly one closed interval for every named variable.');
+        const bindings=Object.create(null);
+        const box=Object.create(null);
+        for(const name of names){
+          const xs=v[name];
+          if(!Object.hasOwn(v,name)||!Array.isArray(xs)||xs.length!==2||!Object.hasOwn(xs,0)||!Object.hasOwn(xs,1))
+            throw Error('Missing two endpoints for '+name+'.');
+          const text=xs.map(x=>{
+            if(typeof x==='number'&&Number.isFinite(x))return String(x);
+            if(typeof x==='string')return x;
+            throw Error('Endpoints must be finite numbers or exact decimal strings.');
+          });
+          const r=rationalBounds(text);
+          if(compareRationals(r[0],r[1])>0)throw Error('Reversed interval for '+name+'.');
+          if(!numericEnclosure(r))throw Error('Box endpoint cannot be enclosed by finite binary64 values.');
+          bindings[name]=text;
+          box[name]=r.map(rationalText);
+        }
+        const r=fn.exactBounds(bindings);
+        if(!r)return {ok:false,reason:'Domain could not be established on the whole box (possible zero denominator or zero base with nonpositive power; interval dependency can overestimate).'};
+        const f=numericEnclosure(r);
+        if(!f)return {ok:false,reason:'Exact interval cannot be enclosed by finite binary64 endpoints.'};
+        const [a,b]=r.map(q=>q[0]<0n?-1:q[0]>0n?1:0);
+        const sign=a>0?'strictly-positive':b<0?'strictly-negative':a===0&&b===0?'zero':a===0?'nonnegative':b===0?'nonpositive':'undetermined';
+        return {ok:true,exactLower:rationalText(r[0]),exactUpper:rationalText(r[1]),lower:f[0],upper:f[1],sign,box};
+      } catch(e) {return {ok:false,reason:'Enclosure withheld: '+String(e?.message||e)}}
     },
     evaluate(v={}) {
       if(fn.fixed) return approx(value);

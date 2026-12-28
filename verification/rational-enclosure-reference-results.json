@@ -1,0 +1,25 @@
+{
+  "seed": 28122872,
+  "configurations": 1260,
+  "passing": {
+    "exact-lower": 1004,
+    "exact-upper": 1004,
+    "sign-classification": 1004,
+    "outward-lower": 1004,
+    "outward-upper": 1004,
+    "tight-directed-lower": 1004,
+    "tight-directed-upper": 1004,
+    "box-roundtrip": 1166,
+    "independent-rational-point-containment": 16064,
+    "unresolved-domain-withheld": 256
+  },
+  "withheld": {
+    "domain": 256
+  },
+  "failures": [],
+  "versions": {
+    "python": "3.12.16",
+    "node": "v24.24.0"
+  },
+  "method": "Independent Fraction interval recursion, exact point evaluation, canonical box roundtrip, proof-status/sign comparison and exact binary64 rational/nextafter checks. Containment is a mathematical interval argument; finite regression samples do not prove completeness."
+}

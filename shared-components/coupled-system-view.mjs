@@ -1,8 +1,8 @@
-import {exampleSystem,prepareSystem} from '../mathematical-engine/models/coupled-system.mjs?v=88';
-import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=88';
+import {exampleSystem,prepareSystem} from '../mathematical-engine/models/coupled-system.mjs?v=89';
+import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=89';
 import {representable} from '../mathematical-engine/parser/arithmetic.mjs';
 const $=id=>document.getElementById(id), text=(id,s)=>$(id).textContent=s;
-const inputs=['nodeFields','edgeFields','nodes','edges','parameters','nodeRates','fluxes','edgeRates','duration','steps','method','eqTolerance','eqIterations','contParam','contMin','contMax','contCount','seed','trials','weightRelative','initialAbsolute','threshold','positiveWeights','pertRefine','refinementTolerance'];
+const inputs=['nodeFields','edgeFields','nodes','edges','parameters','nodeRates','fluxes','edgeRates','duration','steps','method','eqTolerance','eqIterations','contParam','contMin','contMax','contCount','seed','trials','weightRelative','initialAbsolute','threshold','positiveWeights','pertRefine','refinementTolerance','period','periodSteps','closureTolerance','derivativeTolerance'];
 let activeWorker=null, output=null, series=null, csvRows=null, revision=0,fileRevision=0;
 function number(s,label){
  const v=String(s).trim();
@@ -44,6 +44,7 @@ function eqOptions(){return {tolerance:numeric('eqTolerance'),maxIterations:inte
 function optionsFor(action){
  if(action==='simulate'||action==='refine')return simOptions();
  if(action==='equilibrium')return eqOptions();
+ if(action==='periodic')return {period:numeric('period'),steps:integer('periodSteps',4,1000),closureTolerance:numeric('closureTolerance'),derivativeTolerance:numeric('derivativeTolerance')};
  if(action==='continuation'){
   const lo=numeric('contMin'),hi=numeric('contMax'),n=integer('contCount',2,31);
   if(!(hi>lo))throw Error('Maximum continuation value must exceed minimum');
@@ -52,7 +53,7 @@ function optionsFor(action){
  if(action==='perturb')return {...simOptions(),seed:integer('seed',0,4294967295),trials:integer('trials',1,100),weightRelative:numeric('weightRelative'),initialAbsolute:numeric('initialAbsolute'),threshold:numeric('threshold'),positiveWeights:$('positiveWeights').checked,refine:$('pertRefine').checked,refinementTolerance:numeric('refinementTolerance')};
  throw Error('Unsupported calculation');
 }
-function setBusy(b){$('cancelRun').disabled=!b;for(const id of ['simulate','refine','equilibrium','continuation','perturb'])$(id).disabled=b}
+function setBusy(b){$('cancelRun').disabled=!b;for(const id of ['simulate','refine','equilibrium','continuation','periodic','perturb'])$(id).disabled=b}
 function clearResult(msg){
  if(activeWorker){activeWorker.terminate();activeWorker=null}
  output=series=csvRows=null;revision++;setBusy(false);
@@ -114,7 +115,14 @@ function render(o){
   const e=r.equilibrium,s=r.stability;showParagraph('Equilibrium search: '+e.status+' · residual '+fmt(e.residual)+' · iterations '+fmt(e.iterations)+'. '+(e.reason||''));
   if(s){showParagraph('Local diagnostic: '+s.status+' — '+(s.reason||'')+'.');if(s.eigenvalues)showParagraph('Numerical eigenvalues (real, imaginary): '+s.eigenvalues.map(z=>'('+z.map(fmt).join(', ')+')').join('; '));if(s.gershgorin?.disks)showParagraph('Largest estimated Gershgorin real-axis upper endpoint: '+fmt(Math.max(...s.gershgorin.disks.map(d=>d.upper)))+'.');}if(Array.isArray(e.state))table([['Component','Candidate state'],...o.labels.map((v,i)=>[v,e.state[i]])])
  }
- else if(o.action==='continuation'){
+ else if(o.action==='periodic'){
+  showParagraph('Return-map diagnostic: '+r.status+' — '+(r.reason||'')+'.');
+  if(r.closure)showParagraph('Closure/refinement checks: '+(r.closure.passed?'met numerical thresholds':'not met')+'. Refined relative closure '+fmt(r.closure.relativeRefined)+'; coarse/fine difference '+fmt(r.closure.relativeRefinementDifference)+'.');
+  if(r.nearUnitDirections!==null&&r.nearUnitDirections!==undefined)showParagraph('Estimated multipliers near the unit circle: '+fmt(r.nearUnitDirections)+'.');
+  if(r.multiplierReason)showParagraph('Individual multipliers withheld: '+r.multiplierReason);
+  if(r.multipliers) table([['Multiplier','Real part','Imaginary part','Modulus'],...r.multipliers.map((v,i)=>[i+1,v[0],v[1],Math.hypot(...v)])]);
+  else if(r.flowMapJacobian?.matrix)table([['Component',...o.labels],...r.flowMapJacobian.matrix.map((row,i)=>[o.labels[i],...row])]);
+ }else if(o.action==='continuation'){
   showParagraph('Parameter '+r.parameter+' — '+r.convergedCount+' converged candidate(s) out of '+r.rows.length+'. Failure does not prove nonexistence.');
   plotSeries({times:r.rows.map(v=>v.value),states:r.rows.map(v=>v.equilibrium?.status==='converged'?v.equilibrium.state:null),labels:o.labels,axis:r.parameter,points:true});
   table([['Parameter','Equilibrium status','Residual','Local diagnostic',...o.labels],...r.rows.map(v=>[v.value,v.equilibrium?.status,v.equilibrium?.residual,v.stability?.status,...o.labels.map((_,i)=>v.equilibrium?.state?.[i]??null)])])
@@ -129,7 +137,7 @@ function run(action){
  clearResult('Validating input…');
  try {
   const spec=readSpec(),options=optionsFor(action),token=revision;
-  activeWorker=new Worker(new URL('./coupled-system-worker.mjs?v=88',import.meta.url),{type:'module'});setBusy(true);text('status','Computing locally. You can cancel without losing settings.');
+  activeWorker=new Worker(new URL('./coupled-system-worker.mjs?v=89',import.meta.url),{type:'module'});setBusy(true);text('status','Computing locally. You can cancel without losing settings.');
   activeWorker.onmessage=e=>{if(token!==revision)return;activeWorker?.terminate();activeWorker=null;setBusy(false);if(!e.data.ok){text('status','Calculation withheld: '+e.data.error);return}try{render(e.data.output)}catch(err){clearResult('Could not display result: '+err.message)}};
   activeWorker.onerror=e=>{if(token!==revision)return;clearResult('Calculation worker stopped: '+(e.message||'module unavailable'));};
   activeWorker.postMessage({spec,action,options})
@@ -154,11 +162,11 @@ async function restore(raw,token){
   $('pending').hidden=true;try{sessionStorage.removeItem('omrl-pending-upload')}catch{}
  }catch(e){if(token===fileRevision)text('fileStatus','File not restored: '+e.message)}
 }
-for(const id of ['simulate','refine','equilibrium','continuation','perturb'])$(id).addEventListener('click',()=>run(id));
+for(const id of ['simulate','refine','equilibrium','continuation','periodic','perturb'])$(id).addEventListener('click',()=>run(id));
 $('cancelRun').addEventListener('click',()=>clearResult('Calculation cancelled. Settings retained.'));
 for(const id of inputs)$(id).addEventListener('input',()=>{fileRevision++;clearResult('Settings changed. Run again to produce current results.');$('network').replaceChildren();text('graph-caption','Run a numeric investigation to view the validated graph.');text('system-description','No validated system yet.')});
 $('series').addEventListener('change',plot);
-$('loadPreset').addEventListener('click',()=>{fileRevision++;const name=$('preset').value; if(name==='pitchfork'){writeSpec({nodeFields:['x'],edgeFields:[],nodes:[[0]],edges:[],parameters:{p:0},nodeRates:{x:'p*x-x^3'},fluxes:{x:'0'},edgeRates:{}});$('contMin').value='-1';$('contMax').value='1'}else{writeSpec(exampleSystem(name));$('contMin').value='0.2';$('contMax').value='2'}clearResult('Synthetic example loaded. Choose a calculation.');$('network').replaceChildren();text('graph-caption','Run a numeric investigation to view the validated graph.');text('system-description','No validated system yet.')});
+$('loadPreset').addEventListener('click',()=>{fileRevision++;const name=$('preset').value; if(name==='rotation'){writeSpec({nodeFields:['x','v'],edgeFields:[],nodes:[[1,0]],edges:[],parameters:{k:1},nodeRates:{x:'v',v:'-k*x'},fluxes:{x:'0',v:'0'},edgeRates:{}});$('period').value='6.283185307179586';$('periodSteps').value='200';$('contMin').value='0.2';$('contMax').value='2'}else if(name==='pitchfork'){writeSpec({nodeFields:['x'],edgeFields:[],nodes:[[0]],edges:[],parameters:{p:0},nodeRates:{x:'p*x-x^3'},fluxes:{x:'0'},edgeRates:{}});$('contMin').value='-1';$('contMax').value='1'}else{writeSpec(exampleSystem(name));$('contMin').value='0.2';$('contMax').value='2'}clearResult('Synthetic example loaded. Choose a calculation.');$('network').replaceChildren();text('graph-caption','Run a numeric investigation to view the validated graph.');text('system-description','No validated system yet.')});
 $('exportCSV').addEventListener('click',()=>{if(csvRows)download('omrl-coupled-table.csv',csvRows.map(r=>r.map(csvCell).join(',')).join('\n'),'text/csv')});
 $('exportResult').addEventListener('click',()=>{if(output)download('omrl-coupled-result.json',JSON.stringify({format:'omrl-coupled-result',version:1,...output},null,2),'application/json')});
 $('exportGraph').addEventListener('click',()=>{if(series)download('omrl-coupled-trajectory.svg',new XMLSerializer().serializeToString($('trajectory')),'image/svg+xml')});

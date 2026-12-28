@@ -1,0 +1,19 @@
+{
+  "seed": 291226,
+  "cases": 73,
+  "classifications": {
+    "constant-linear: stable to stable": 21,
+    "constant-linear: unstable to unstable": 29,
+    "constant-linear: unstable to inconclusive": 14,
+    "periodic-coefficient: stable to stable": 2,
+    "periodic-coefficient: marginal to marginal": 1,
+    "periodic-coefficient: unstable to unstable": 2,
+    "nonlinear-circular: unstable to unstable": 2,
+    "nonlinear-circular: marginal to marginal": 2
+  },
+  "unresolved": 0,
+  "max_relative_flow_map_jacobian_error": 6.921870805102957e-07,
+  "max_relative_multiplier_error": 1.533904242593155e-08,
+  "max_relative_refined_closure_error": 4.858033260390915e-09,
+  "failures": []
+}

@@ -1,7 +1,7 @@
 // Bounded independent perturbation experiments for prepared dynamical systems.
 // These finite-time numerical comparisons are NOT stability proofs.
 // Mulberry32 PRNG, unsigned 32-bit state. Open uniforms remove exact endpoint draws.
-import {integrate,SYSTEM_LIMITS} from './coupled-system.mjs?v=88';
+import {integrate,SYSTEM_LIMITS} from './coupled-system.mjs?v=89';
 
 export const CAMPAIGN_LIMITS=Object.freeze({trials:128,steps:SYSTEM_LIMITS.steps,stageEvaluations:2000000,scalarStageEvaluations:16000000,expressionWork:30000000});
 const finite=Number.isFinite;

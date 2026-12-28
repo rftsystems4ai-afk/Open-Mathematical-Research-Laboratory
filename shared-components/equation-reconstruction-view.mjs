@@ -1,6 +1,6 @@
 import {reconstructEquations} from '../mathematical-engine/models/equation-reconstruction.mjs?v=88';
 import {representable} from '../mathematical-engine/parser/arithmetic.mjs';
-import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=88';
+import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=89';
 
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const set=(id,s)=>{$(id).textContent=String(s)};

@@ -1,0 +1,50 @@
+{
+  "seed": 202612281754,
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "cases": [
+    {
+      "nodes": 128,
+      "edges": 384,
+      "steps": 240,
+      "method": "rk4",
+      "integrationSeconds": 10.256662639,
+      "storedStates": 5,
+      "rhsMaxAbsError": 2.220446049250313e-16,
+      "referenceMaxAbsError": 1.123434678618196e-12,
+      "discreteReplayMaxAbsError": 1.5543122344752192e-15,
+      "conservationMaxAbsDefect": 6.217248937900877e-15,
+      "scalarChecks": 901
+    },
+    {
+      "nodes": 128,
+      "edges": 384,
+      "steps": 480,
+      "method": "heun",
+      "integrationSeconds": 11.765339016999999,
+      "storedStates": 5,
+      "rhsMaxAbsError": 1.6653345369377348e-16,
+      "referenceMaxAbsError": 4.0574796103531874e-07,
+      "discreteReplayMaxAbsError": 2.886579864025407e-15,
+      "conservationMaxAbsDefect": 7.105427357601002e-15,
+      "scalarChecks": 901
+    },
+    {
+      "nodes": 256,
+      "edges": 1024,
+      "steps": 80,
+      "method": "rk4",
+      "integrationSeconds": 9.782392006,
+      "storedStates": 5,
+      "rhsMaxAbsError": 2.7755575615628914e-16,
+      "referenceMaxAbsError": 1.0350609258580334e-12,
+      "discreteReplayMaxAbsError": 1.4432899320127035e-15,
+      "conservationMaxAbsDefect": 6.217248937900877e-15,
+      "scalarChecks": 1797
+    }
+  ],
+  "failures": [],
+  "limitations": "Synthetic non-stiff diffusion, independently assembled sparse reference; not a global error bound or mathematical proof.",
+  "passed": 3,
+  "scalarChecks": 3599
+}

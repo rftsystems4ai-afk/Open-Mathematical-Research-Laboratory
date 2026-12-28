@@ -79,3 +79,7 @@ See [ADVERSARIAL-TESTING.md](ADVERSARIAL-TESTING.md). Six streams found defects 
 ## 28 December 2026 — advanced research workspaces (v88)
 
 Added coupled graph dynamics, numerical stability and parameter continuation, seeded independent perturbations, and equation reconstruction. See [ADVANCED-RESEARCH.md](ADVANCED-RESEARCH.md). Public preview only; mathematical reference checks, explicit limitations and failure handling do not constitute formal certification. Formal release HOLD unchanged.
+
+## 28 December 2026 — higher-scale and verified calculation extensions (v89)
+
+Added explicit local headless graph profile, guarded numerical periodic-return diagnostics, and exact rational interval/sign enclosure for supported syntax. These are model-conditional tools. Public examples are synthetic. See [ADVANCED-RESEARCH.md](ADVANCED-RESEARCH.md). No formal certification, universal PDE/large-periodic stability claims, or automatic release clearance.

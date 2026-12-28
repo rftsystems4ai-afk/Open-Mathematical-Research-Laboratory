@@ -1,5 +1,5 @@
-import {recognise,attachment,NOTEBOOK_FIELDS} from './portable.mjs?v=88';
-import {unseal} from './integrity.mjs?v=88';
+import {recognise,attachment,NOTEBOOK_FIELDS} from './portable.mjs?v=89';
+import {unseal} from './integrity.mjs?v=89';
 
 export const modes={
   quick:'Quick notes',

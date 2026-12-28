@@ -1,0 +1,148 @@
+{
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0",
+    "node": "v24.24.0"
+  },
+  "results": {
+    "binomial": {
+      "passed": 286,
+      "failed": 0
+    },
+    "calculus": {
+      "passed": 24,
+      "failed": 0
+    },
+    "chaos": {
+      "passed": 20,
+      "failed": 0
+    },
+    "complex": {
+      "passed": 36,
+      "failed": 0
+    },
+    "conditional": {
+      "passed": 81,
+      "failed": 0
+    },
+    "counting": {
+      "passed": 271,
+      "failed": 0
+    },
+    "curvature": {
+      "passed": 20,
+      "failed": 0
+    },
+    "descent": {
+      "passed": 12,
+      "failed": 0
+    },
+    "distributions": {
+      "passed": 108,
+      "failed": 0
+    },
+    "explorer": {
+      "passed": 125,
+      "failed": 0
+    },
+    "fourier": {
+      "passed": 9,
+      "failed": 0
+    },
+    "geometry": {
+      "passed": 4,
+      "failed": 0
+    },
+    "graph": {
+      "passed": 66,
+      "failed": 0
+    },
+    "heat": {
+      "passed": 73,
+      "failed": 0
+    },
+    "integers": {
+      "passed": 120,
+      "failed": 0
+    },
+    "linear": {
+      "passed": 261,
+      "failed": 0
+    },
+    "logic": {
+      "passed": 5,
+      "failed": 0
+    },
+    "markov": {
+      "passed": 156,
+      "failed": 0
+    },
+    "monte": {
+      "passed": 4,
+      "failed": 0
+    },
+    "ode": {
+      "passed": 72,
+      "failed": 0
+    },
+    "optimisation": {
+      "passed": 36,
+      "failed": 0
+    },
+    "phase": {
+      "passed": 32,
+      "failed": 0
+    },
+    "projection": {
+      "passed": 36,
+      "failed": 0
+    },
+    "quadrature": {
+      "passed": 108,
+      "failed": 0
+    },
+    "residues": {
+      "passed": 11,
+      "failed": 0
+    },
+    "roots": {
+      "passed": 65,
+      "failed": 0
+    },
+    "sets": {
+      "passed": 65,
+      "failed": 0
+    },
+    "spectrum": {
+      "passed": 108,
+      "failed": 0
+    },
+    "surface": {
+      "passed": 27,
+      "failed": 0
+    },
+    "symmetry": {
+      "passed": 64,
+      "failed": 0
+    },
+    "testing": {
+      "passed": 180,
+      "failed": 0
+    },
+    "topology": {
+      "passed": 64,
+      "failed": 0
+    },
+    "universal": {
+      "passed": 86,
+      "failed": 0
+    },
+    "vector": {
+      "passed": 81,
+      "failed": 0
+    }
+  },
+  "failures": []
+}

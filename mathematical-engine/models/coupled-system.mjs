@@ -7,6 +7,13 @@ export const SYSTEM_LIMITS=Object.freeze({
   maxValue:1e100,maxDuration:1e6,minDuration:1e-12,
   outputValues:120000,formulaEvaluations:1000000,expressionWork:12000000
 });
+// Explicit opt-in for local/offline research. The browser profile is unchanged.
+// These limits bound storage and work; they do not guarantee integration stability.
+export const HEADLESS_SYSTEM_LIMITS=Object.freeze({
+  ...SYSTEM_LIMITS,nodes:256,edges:1024,steps:12000,outputValues:2000000,
+  formulaEvaluations:12000000,expressionWork:180000000,structuralWork:100000000
+});
+export const SYSTEM_PROFILES=Object.freeze({browser:SYSTEM_LIMITS,headless:HEADLESS_SYSTEM_LIMITS});
 const L=SYSTEM_LIMITS;
 const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&
   (Object.getPrototypeOf(x)===Object.prototype||Object.getPrototypeOf(x)===null);
@@ -79,12 +86,12 @@ function derivative(ctx,t,y,override){
     const d=x-correction[i],s=finite(out[i]+d,'Accumulated derivative');
     correction[i]=(s-out[i])-d;out[i]=s;
   }
-  for(let i=0;i<nodes.length;i++){
+  if(ctx.localActive)for(let i=0;i<nodes.length;i++){
     const bindings={...override.parameters,t};
     for(let k=0;k<n;k++)bindings[nf[k]]=y[i*n+k];
     for(let k=0;k<n;k++)out[i*n+k]=evaluate(nr[nf[k]],bindings,'Node '+i+' '+nf[k]);
   }
-  for(let i=0;i<edges.length;i++){
+  if(ctx.edgeActive)for(let i=0;i<edges.length;i++){
     const {from,to}=edges[i],bindings={...override.parameters,t,w:override.weights[i]};
     for(let k=0;k<n;k++){bindings['a_'+nf[k]]=y[from*n+k];bindings['b_'+nf[k]]=y[to*n+k]}
     for(let k=0;k<m;k++)bindings[ef[k]]=y[offset+i*m+k];
@@ -97,20 +104,24 @@ function derivative(ctx,t,y,override){
   return out;
 }
 
-export function prepareSystem(input){
+export function prepareSystem(input,options={}){
+  keysOnly(options,['profile'],'system preparation');
+  const profile=own(options,'profile')?options.profile:'browser';
+  if(typeof profile!=='string'||!own(SYSTEM_PROFILES,profile))fail('Choose the browser or headless profile.');
+  const limits=SYSTEM_PROFILES[profile];
   keysOnly(input,['nodeFields','edgeFields','nodes','edges','parameters','nodeRates','edgeRates','fluxes'],'system');
-  const nodeFields=names(input.nodeFields,1,L.nodeFields,'node field');
-  const edgeFields=names(input.edgeFields,0,L.edgeFields,'edge field');
-  if(!record(input.parameters)||Object.keys(input.parameters).length>L.parameters)fail('Invalid parameters.');
-  const parameterNames=names(Object.keys(input.parameters),0,L.parameters,'parameter');
+  const nodeFields=names(input.nodeFields,1,limits.nodeFields,'node field');
+  const edgeFields=names(input.edgeFields,0,limits.edgeFields,'edge field');
+  if(!record(input.parameters)||Object.keys(input.parameters).length>limits.parameters)fail('Invalid parameters.');
+  const parameterNames=names(Object.keys(input.parameters),0,limits.parameters,'parameter');
   if(new Set([...nodeFields,...edgeFields,...parameterNames]).size!==nodeFields.length+edgeFields.length+parameterNames.length)
     fail('Field and parameter names must be distinct.');
   const parameters=Object.fromEntries(parameterNames.map(k=>[k,finite(input.parameters[k],'Parameter '+k)]));
-  if(!Array.isArray(input.nodes)||input.nodes.length<1||input.nodes.length>L.nodes||!dense(input.nodes))
-    fail('Use 1–'+L.nodes+' nodes.');
+  if(!Array.isArray(input.nodes)||input.nodes.length<1||input.nodes.length>limits.nodes||!dense(input.nodes))
+    fail('Use 1–'+limits.nodes+' nodes.');
   const nodes=input.nodes.map((r,i)=>values(r,nodeFields.length,'node '+i+' state'));
-  if(!Array.isArray(input.edges)||input.edges.length>L.edges||!dense(input.edges))
-    fail('Use 0–'+L.edges+' edges.');
+  if(!Array.isArray(input.edges)||input.edges.length>limits.edges||!dense(input.edges))
+    fail('Use 0–'+limits.edges+' edges.');
   const edges=input.edges.map((e,i)=>{
     keysOnly(e,['from','to','weight','state'],'edge '+i);
     if(!integer(e.from,0,nodes.length-1)||!integer(e.to,0,nodes.length-1)||e.from===e.to)
@@ -131,10 +142,13 @@ export function prepareSystem(input){
   const weighted=(list,count)=>list.reduce((a,e)=>a+(!e.zero?Math.max(1,e.source.length):0),0)*count;
   const active=(list,count)=>list.filter(e=>!e.zero).length*count;
   const local=Object.values(nodeRates),edge=[...Object.values(edgeRates),...Object.values(fluxes)];
-  const ctx={nodeFields,edgeFields,nodes,edges,parameters,weights,nodeRates,edgeRates,fluxes,
+  const ctx={profile,limits,nodeFields,edgeFields,nodes,edges,parameters,weights,nodeRates,edgeRates,fluxes,
+    localActive:local.some(f=>!f.zero),edgeActive:edge.some(f=>!f.zero),
+    // Even a zero-rate model must allocate each derivative and stage vector.
+    structuralWork:initial.length+nodes.length+edges.length,
     evaluations:active(local,nodes.length)+active(edge,edges.length),
     expressionWork:weighted(local,nodes.length)+weighted(edge,edges.length)};
-  const system=Object.freeze({spec,initial:Object.freeze(initial),labels:Object.freeze(labels),weights:Object.freeze(weights),parameters,
+  const system=Object.freeze({spec,profile,initial:Object.freeze(initial),labels:Object.freeze(labels),weights:Object.freeze(weights),parameters,
     autonomous:!all.some(f=>f.engine.variables.includes('t')),
     rhs(t,y,overrides={}){
       finite(t,'Time'); const state=values(y,initial.length,'state');
@@ -142,13 +156,15 @@ export function prepareSystem(input){
     }});
   brand.set(system,ctx);return system;
 }
+export const prepareHeadlessSystem=input=>prepareSystem(input,{profile:'headless'});
 function settings(system,options={}){
   const ctx=brand.get(system);
   if(!ctx)fail('Use a system returned by prepareSystem.');
+  const limits=ctx.limits;
   keysOnly(options,['duration','steps','method','initial','weights','parameters','sampleEvery'],'integration');
   const {duration=1,steps=100,method='rk4',sampleEvery=1}=options;
-  if(!numeric(duration)||duration<L.minDuration||duration>L.maxDuration)fail('Duration must be '+L.minDuration+'–'+L.maxDuration+'.');
-  if(!integer(steps,1,L.steps))fail('Use 1–'+L.steps+' integration steps.');
+  if(!numeric(duration)||duration<limits.minDuration||duration>limits.maxDuration)fail('Duration must be '+limits.minDuration+'–'+limits.maxDuration+'.');
+  if(!integer(steps,1,limits.steps))fail('Use 1–'+limits.steps+' integration steps.');
   if(!['rk4','heun'].includes(method))fail('Choose rk4 or heun.');
   if(!integer(sampleEvery,1,steps))fail('Sample interval must be a whole number within the step count.');
   const y=own(options,'initial')?values(options.initial,system.initial.length,'initial override'):[...system.initial];
@@ -156,9 +172,11 @@ function settings(system,options={}){
   const overrides=normaliseOverrides(ctx,ov);
   const stages=method==='rk4'?4:2;
   const samples=1+Math.floor(steps/sampleEvery)+(steps%sampleEvery?1:0);
-  if(samples*y.length>L.outputValues)fail('Output exceeds the sample limit; increase sampleEvery.');
-  if(stages*steps*ctx.evaluations>L.formulaEvaluations||stages*steps*ctx.expressionWork>L.expressionWork)
+  if(samples*y.length>limits.outputValues)fail('Output exceeds the sample limit; increase sampleEvery.');
+  if(stages*steps*ctx.evaluations>limits.formulaEvaluations||stages*steps*ctx.expressionWork>limits.expressionWork)
     fail('Requested integration exceeds the expression-work limit; reduce graph, steps or formula complexity.');
+  if(limits.structuralWork&&stages*steps*ctx.structuralWork>limits.structuralWork)
+    fail('Requested integration exceeds the structural-work limit; reduce graph or steps.');
   return {ctx,duration,steps,method,sampleEvery,y,overrides};
 }
 export function integrate(system,options={}){
@@ -185,8 +203,10 @@ export function integrate(system,options={}){
 }
 // A terminal-state step-halving comparison, not a rigorous error certificate.
 export function compareRefinement(system,options={}){
-  const {steps=100,sampleEvery=1}=options;
-  if(!integer(steps,1,Math.floor(L.steps/2)))fail('Refinement needs at most '+Math.floor(L.steps/2)+' coarse steps.');
+  const ctx=brand.get(system);
+  if(!ctx)fail('Use a system returned by prepareSystem.');
+  const {steps=100,sampleEvery=1}=options,limit=Math.floor(ctx.limits.steps/2);
+  if(!integer(steps,1,limit))fail('Refinement needs at most '+limit+' coarse steps.');
   const fineOptions={...options,steps:2*steps,sampleEvery:2*sampleEvery};
   // Validate both requests before executing either.
   settings(system,options);settings(system,fineOptions);

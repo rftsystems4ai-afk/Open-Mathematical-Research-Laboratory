@@ -10,3 +10,5 @@ Free open-source mathematical research laboratory for discovery, experimentation
 - [Coupled Systems Laboratory](coupled-system.html): general finite graph dynamics, integration and refinement, numerical equilibrium and continuation, independently seeded perturbations.
 - [Equation Reconstruction](equation-reconstruction.html): candidate term subsets, training-only scaled QR, held-out comparison, uncertainty/withholding.
 - [Methods, limitations and independent reference evidence](ADVANCED-RESEARCH.md).
+- [Exact Rational Enclosure](rational-enclosure.html): proof-backed containment and sign over supported rational expressions and closed parameter boxes.
+- Coupled Systems also offers periodic-return diagnostics and an explicitly opt-in larger local headless integration profile.

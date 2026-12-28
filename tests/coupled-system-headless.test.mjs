@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import {prepareSystem,prepareHeadlessSystem,integrate,compareRefinement,SYSTEM_LIMITS,HEADLESS_SYSTEM_LIMITS,exampleSystem} from '../mathematical-engine/models/coupled-system.mjs';
+const near=(a,b,tol=1e-11)=>assert.ok(Math.abs(a-b)<=tol*Math.max(1,Math.abs(b)),a+' != '+b);
+const ring=(n,m=n)=>({nodeFields:['u'],edgeFields:[],nodes:Array.from({length:n},(_,i)=>[i===0?1:0]),
+ edges:Array.from({length:m},(_,i)=>({from:i%n,to:(i+1)%n,weight:1+(i+1)/m,state:[]})),
+ parameters:{},nodeRates:{},edgeRates:{},fluxes:{u:'w*(a_u-b_u)'}});
+assert.equal(SYSTEM_LIMITS.nodes,40);assert.equal(SYSTEM_LIMITS.edges,80);assert.equal(SYSTEM_LIMITS.steps,2000);
+assert.equal(HEADLESS_SYSTEM_LIMITS.nodes,256);assert.equal(HEADLESS_SYSTEM_LIMITS.edges,1024);assert.equal(HEADLESS_SYSTEM_LIMITS.steps,12000);
+const browser=prepareSystem(exampleSystem('diffusion')),headless=prepareHeadlessSystem(exampleSystem('diffusion'));
+assert.equal(browser.profile,'browser');assert.equal(headless.profile,'headless');
+assert.deepEqual(browser.spec,headless.spec);assert.deepEqual(browser.rhs(0,browser.initial),headless.rhs(0,headless.initial));
+assert.deepEqual(integrate(browser,{steps:11}),integrate(headless,{steps:11}));
+assert.throws(()=>prepareSystem(ring(41)),/40/);assert.throws(()=>prepareSystem(ring(2,81)),/80/);
+assert.throws(()=>prepareSystem(ring(257),{profile:'headless'}),/256/);
+assert.throws(()=>prepareHeadlessSystem(ring(2,1025)),/1024/);
+assert.throws(()=>prepareSystem(ring(2),{profile:'constructor'}));assert.throws(()=>prepareSystem(ring(2),{profile:null}));
+assert.throws(()=>prepareSystem(ring(2),{profile:'headless',extra:1}));
+const large=prepareHeadlessSystem(ring(256,1024));
+assert.equal(large.labels.length,256);assert.equal(large.weights.length,1024);
+const d=large.rhs(0,large.initial);near(d.reduce((a,b)=>a+b,0),0);
+const short=integrate(large,{duration:.02,steps:4,sampleEvery:3});assert.deepEqual(short.times,[0,.015,.02]);near(short.final.reduce((a,b)=>a+b,0),1);
+assert.throws(()=>integrate(large,{steps:12000,sampleEvery:100}),/expression-work/);
+assert.throws(()=>integrate(large,{steps:12000}),/sample limit/);
+const one={nodeFields:['u'],edgeFields:[],nodes:[[2]],edges:[],parameters:{k:.25},nodeRates:{u:'-k*u'},edgeRates:{},fluxes:{}};
+const b=prepareSystem(one),h=prepareHeadlessSystem(one);
+assert.throws(()=>integrate(b,{steps:2001}),/2000/);
+const fine=integrate(h,{duration:2,steps:12000,sampleEvery:1000});
+assert.equal(fine.times.length,13);assert.equal(fine.times.at(-1),2);near(fine.final[0],2*Math.exp(-.5));
+assert.throws(()=>integrate(h,{steps:12001}),/12000/);
+assert.throws(()=>compareRefinement(h,{steps:6001}),/6000/);
+const refinement=compareRefinement(h,{steps:1001,sampleEvery:100,method:'heun'});assert.equal(refinement.fineSteps,2002);assert.deepEqual(refinement.coarse.times,refinement.fine.times);
+assert.throws(()=>compareRefinement(b,{steps:1001}),/1000/);
+const oversized=ring(256,1024);oversized.nodeFields=['u','v','x','z'];oversized.edgeFields=['g','q','h'];oversized.nodes=oversized.nodes.map(r=>[r[0],0,0,0]);oversized.edges=oversized.edges.map(e=>({...e,state:[0,0,0]}));oversized.fluxes={};
+const zero=prepareHeadlessSystem(oversized);
+assert.throws(()=>integrate(zero,{steps:12000,sampleEvery:100}),/structural-work/);
+const stable=integrate(zero,{steps:10,sampleEvery:1});assert.deepEqual(stable.final,zero.initial);
+console.log('Headless limits, opt-in isolation, 256-node/1024-edge model, sparse 12000-step run, refinement, storage and work guards passed.');

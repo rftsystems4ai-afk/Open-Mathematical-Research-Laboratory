@@ -3,7 +3,9 @@
 import {decimal,op,number} from './arithmetic.mjs';
 export const rationalBounds=xs=>xs.map(x=>decimal(String(x)));
 const zero=[0n,1n], sign=r=>r[0]<0n?-1:r[0]>0n?1:0;
-const cmp=(a,b)=>sign([a[0]*b[1]-b[0]*a[1],1n]);
+export const compareRationals=(a,b)=>sign([a[0]*b[1]-b[0]*a[1],1n]);
+const cmp=compareRationals;
+export const rationalText=r=>r[1]===1n?String(r[0]):r.join('/');
 const neg=r=>[-r[0],r[1]];
 const abs=r=>r[0]<0n?neg(r):r;
 const hull=xs=>xs.reduce(([l,h],x)=>[cmp(x,l)<0?x:l,cmp(x,h)>0?x:h],[xs[0],xs[0]]);
