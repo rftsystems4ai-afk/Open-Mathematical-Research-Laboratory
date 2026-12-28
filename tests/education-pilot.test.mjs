@@ -1,0 +1,32 @@
+// Development-only regression for the educational pilot and the existing portable format.
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs';
+import {bisect} from '../mathematical-engine/polynomial/bisection.mjs';
+const html=readFileSync(new URL('../roots.html',import.meta.url),'utf8');
+const levels=[...html.matchAll(/<details class="edu-card" data-level="([^"]+)">/g)].map(m=>m[1]);
+assert.deepEqual(levels,['foundation','intermediate','advanced','engineering','research']);
+assert.equal(new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])).size,[...html.matchAll(/\bid="([^"]+)"/g)].length);
+assert.ok(html.includes('data-education-control hidden'));
+assert.ok(html.includes('role="alert"'));
+const nav=html.match(/<nav class="edu-prerequisites"[\s\S]*?<\/nav>/)[0];
+const links=[...nav.matchAll(/href="\.\/([^"]+)" target="_blank" rel="noopener"/g)].map(m=>m[1]);
+assert.deepEqual(links,['explorer.html','universal.html','calculus.html']);
+for(const link of links)assert.ok(existsSync(new URL('../'+link,import.meta.url)));
+const state={coefficients:'1,0,-2',lo:'1',hi:'2',steps:2};
+const data={format:'omrl-experiment',version:1,module:'roots.html',state};
+const result=bisect(state);assert.equal(result.last.estimate,'1.375');assert.equal(result.last.error,'0.125');
+for(let n=0;n<=20;n++){assert.ok(Math.abs(+bisect({...state,steps:n}).last.error-2**(-n-1))<1e-15);}
+assert.equal(bisect({...state,coefficients:'1,-2,1',lo:'0',hi:'3'}).last.kind,'unresolved');
+assert.equal(bisect({...state,coefficients:'1,0,-1'}).last.kind,'exact');
+assert.throws(()=>bisect({...state,steps:61}));
+const encoded=await seal(data);const decoded=await unseal(encoded);
+assert.equal(decoded.integrity,'checksum-matched');assert.deepEqual(decoded.work.payload,data);
+assert.deepEqual(bisect(decoded.work.payload.state),result);
+const corrupt=JSON.parse(encoded);const body=JSON.parse(corrupt.body);body.payload.state.steps=3;corrupt.body=JSON.stringify(body);
+await assert.rejects(()=>unseal(JSON.stringify(corrupt)),/Checksum mismatch/);
+assert.equal((await unseal(JSON.stringify(data))).integrity,'unverified-legacy');
+await assert.rejects(()=>unseal('{ invalid JSON'));
+const sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
+for(const name of ['education.css','education.mjs'])assert.ok(sw.includes('./shared-components/'+name));
+console.log('PASS educational pilot: native levels and links, exact maths, invalid input, portable envelope and integrity, cache asset references.');
