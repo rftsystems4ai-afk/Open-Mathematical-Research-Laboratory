@@ -276,3 +276,17 @@ Starting revision [5ec7f497](https://github.com/rftsystems4ai-afk/Open-Mathemati
 Run `python tests/spaces_reference.py` with NumPy, SciPy and Node. Floating comparisons use absolute tolerance 1e−12 and relative tolerance 2e−12. Run `OMRL_FULL=1 node --test tests/*.test.mjs` to include 813 new single-control positions and 1,362 operation-table selections. The page doubles cover invalid input, damaged or incompatible files, and CSV equality after saving and restoring settings. Offline simulation includes the new tools and the manifest check covers 86 paths.
 
 The separate local browser run exited before testing because its Chromium launcher could not find the browser binary. Physical touch, native file transfers, installation and offline restart remain open.
+
+#### Published verification for A41–A47
+
+All 24 files in [revision 9ecfd9ff](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/commit/9ecfd9ffaf1b71b0b5ecb52b3043e8415f0ce257) matched the tested copies. [Pages deployment 52245999789](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/actions/runs/52245999789) succeeded. All 17 Node test files passed with no skips. Each of the 34 registered workspaces has a discipline link. Selected public interactions were checked in desktop Chrome.
+
+- **Square symmetries** · Swapping R then H changed the composition from R³H to RH. Selecting the R then R³ cell set both controls and returned the identity.
+- **Residue rings** · The table for modulus seven gave 2 × 4 ≡ 1. The modulus twelve example showed 4 × 3 ≡ 0 and no multiplicative inverse for 4.
+- **Heat flow** · At t = 0.0078125 the coarse mode-seven example warned about sign reversal and showed maximum nodal error approximately 0.9467432. The refined example showed approximately 0.006609418. Setting r to 0.6 hid results and disabled both exports. Reselecting the coarse example restored both exports and the nine nodes on each plot.
+- **Gradient descent** · The oscillation and divergence examples produced distinct classifications. The special start converged with a warning that its step size does not ensure convergence for every start.
+- **Discrete transform** · Aliasing gave nonzero bins 3 and 29 with mean square 2. The cancellation example produced no nonzero bins. A plot click selected bin 15 and updated the slider and coefficient.
+- **Monte Carlo** · Seed 17 gave 87 hits among 100 points, then 3,111 among 4,000. Returning the slider to 100 reproduced the first count.
+- **Functional analysis** · The best constant for x² was 1/3 with squared error 8/45. Lowering the degree of the x⁵ fit from five to four changed its squared error from zero to 128/43659.
+
+No horizontal page overflow appeared at the tested desktop width. The live checks did not establish pixel-level rendering, physical phone usability, native file round trips or installed offline behaviour.
