@@ -1,0 +1,96 @@
+{
+  "method": "NIST Statistical Reference Datasets certified coefficient and residual sum of squares comparisons, not runtime dependencies.",
+  "node": "v24.24.0",
+  "tolerances": {
+    "coefficientRelative": 1e-8,
+    "sseRelative": 1e-8,
+    "centeredR2Absolute": 1e-12
+  },
+  "datasets": [
+    {
+      "dataset": "Norris",
+      "source": "https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Norris.dat",
+      "n": 36,
+      "bases": [
+        "1",
+        "x"
+      ],
+      "coefficients": [
+        -0.2623230737739677,
+        1.0021168180204545
+      ],
+      "certifiedCoefficients": [
+        -0.262323073774029,
+        1.00211681802045
+      ],
+      "relativeErrors": [
+        2.3383311741528083e-13,
+        4.431511395321181e-15
+      ],
+      "sse": 26.6173985294223,
+      "certifiedSse": 26.6173985294224,
+      "sseRelativeError": 3.737254145872108e-15,
+      "centeredR2": 0.9999937458837117,
+      "certifiedCenteredR2": 0.999993745883712,
+      "r2AbsoluteError": 3.3306690738754696e-16,
+      "passed": true
+    },
+    {
+      "dataset": "Pontius",
+      "source": "https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Pontius.dat",
+      "n": 40,
+      "bases": [
+        "1",
+        "x",
+        "x^2"
+      ],
+      "coefficients": [
+        0.0006735657894734056,
+        7.320591604010026e-7,
+        -3.160818713450287e-15
+      ],
+      "certifiedCoefficients": [
+        0.000673565789473684,
+        7.32059160401003e-7,
+        -3.16081871345029e-15
+      ],
+      "relativeErrors": [
+        4.1335697603026117e-13,
+        5.785276607906372e-16,
+        9.982994619263135e-16
+      ],
+      "sse": 0.0000015576176879702115,
+      "certifiedSse": 0.00000155761768796992,
+      "sseRelativeError": 1.87067299059271e-13,
+      "centeredR2": 0.9999999001785371,
+      "certifiedCenteredR2": 0.999999900178537,
+      "r2AbsoluteError": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "dataset": "NoInt1",
+      "source": "https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/NoInt1.dat",
+      "n": 11,
+      "bases": [
+        "x"
+      ],
+      "coefficients": [
+        2.074380165289256
+      ],
+      "certifiedCoefficients": [
+        2.07438016528926
+      ],
+      "relativeErrors": [
+        1.926745615644292e-15
+      ],
+      "sse": 127.27272727272742,
+      "certifiedSse": 127.272727272727,
+      "sseRelativeError": 3.349701468583337e-15,
+      "centeredR2": -0.157024793388431,
+      "certifiedCenteredR2": null,
+      "r2AbsoluteError": null,
+      "notes": "NIST no-intercept R² is uncentered; OMRL consistently reports centered R², so it is not compared.",
+      "passed": true
+    }
+  ]
+}
