@@ -1,0 +1,27 @@
+{
+  "configurations": 46,
+  "method": "NumPy seeded analytic reference functions and derivatives; independent SciPy adaptive quadrature",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "node": "v24.24.0"
+  },
+  "passing": {
+    "root_count": 46,
+    "root_positions": 36,
+    "turn_count": 46,
+    "turn_positions": 34,
+    "turn_values": 34,
+    "tangent_slope": 46,
+    "integral": 46
+  },
+  "maximum_absolute_errors": {
+    "root": 2.90656387846866e-13,
+    "turn": 1.4241747781085223e-09,
+    "turn_value": 0.0,
+    "tangent": 1.499939061844202e-08,
+    "integral": 3.1251445875568606e-11
+  },
+  "failures": []
+}
