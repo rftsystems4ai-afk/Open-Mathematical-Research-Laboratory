@@ -36,3 +36,7 @@ Initial comparison performed on 28 December 2026 against mathematical source rev
 ## Universal Explorer comparison extension (28 December 2026)
 
 The original 2,716 selected baseline comparisons remain a separate historical report. The comparison engine was added at source revision `e9b5e0f7e71c715456b0c616a58f7ed4b0342c62`. Run `node tests/comparison.test.mjs` and `OPENBLAS_NUM_THREADS=1 python tests/comparison-reference.py` from repository root. The latter tests 48 configurations with NumPy grid and sample values, NumPy polynomial roots, SciPy Brent roots and analytic logarithms. The full new report is [comparison-results-2026-12-28.json](comparison-results-2026-12-28.json). See [COMPARISON.md](../COMPARISON.md) for methods, references, numerical limitations and portable compatibility. No new runtime dependencies.
+
+## Universal Explorer function analysis extension (28 December 2026)
+
+Source revision `9970cdc3fc3c5e97a19515769cfe058605cbf124`: use `node tests/function-analysis.test.mjs` and `OPENBLAS_NUM_THREADS=1 python tests/function-analysis-reference.py` from repository root. 46 configurations use independently derived roots, extrema and tangent slopes plus SciPy adaptive quadrature. See [function-analysis-results-2026-12-28.json](function-analysis-results-2026-12-28.json) and [FUNCTION-ANALYSIS.md](../FUNCTION-ANALYSIS.md). The baseline and comparison reference reports remain separate and unchanged.
