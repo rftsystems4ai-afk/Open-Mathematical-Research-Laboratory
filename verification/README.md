@@ -1,0 +1,34 @@
+# Independent reference comparisons
+
+The laboratory itself is client-side JavaScript. SciPy, NumPy, SymPy and Python standard-library reference calculations are **development-time comparisons**, not browser runtime dependencies. They are free/open-source; users do not need to install them to use OMRL.
+
+## Reproduce
+
+From the root of this repository, using an existing Node.js and Python installation:
+
+```sh
+python -m venv .venv
+# Activate the environment, or use its python executable directly.
+python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+python tests/reference-check.py
+```
+
+Run without Python's optimisation flag (-O) so checks execute. The test creates a local Node subprocess, invokes the **same mathematical-engine modules** imported by the laboratory, and compares selected outputs against independent calculations in Python. No API key, paid service, account, or data upload is needed. It exits nonzero on any failed case and prints the full JSON report. The random matrix cases use a fixed seed.
+
+Initial comparison performed on 28 December 2026 against mathematical source revision `b9dd5ae5b2a72806575d20dd79845593d8c8ef98`. All 2,716 selected cases across 34 workspaces passed. The exact report is archived here, including environment versions. These numbers count distinct test calls, not all individual assertions within a call; some calls check several quantities.
+
+## Interpretation and further testing
+
+- Exact rational/integer outputs must agree exactly with independent exact references where tested. Floating-point outputs are compared at case-specific absolute and relative tolerances in the test source. The ODE fixed-step approximation has a separate tolerance from its analytical solution. Confidence interval endpoints are tested for outward rounding, not exact equality to floating-point beta quantiles.
+- The suite includes deliberately invalid inputs, finite enumeration, singular/inconsistent linear systems, degenerate geometry, density tails, zero and unit probabilities, endpoint and repeated roots, periodic/degenerate Fourier bins and numerical refinement-related cases.
+- A passing sample is not proof of correctness across all inputs. Some page-specific functionality (e.g. surface integrals, graphs, pointer coordinates, full matrix-tool coverage, file restoration and mobile interface) still needs additional checks. Mathematical method correctness, code behaviour, user-interface behaviour, and the validity of a user's model are distinct questions.
+- Future releases should rerun this suite, extend independent reference comparisons, examine reported discrepancies, add regression cases and record precise scope, source revision and versions. Do not silently loosen tolerances to hide discrepancies. Mark a test as unresolved when the reference or conditioning is inadequate.
+
+## Reference documentation
+
+- [SciPy root finding](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.bisect.html)
+- [SciPy integration](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html)
+- [SciPy binomial distribution](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binom.html)
+- [NumPy FFT](https://numpy.org/doc/stable/reference/generated/numpy.fft.fft.html)
+- [SymPy exact polynomial calculations](https://docs.sympy.org/latest/modules/polys/reference.html)
+- [SymPy integration](https://docs.sympy.org/latest/modules/integrals/integrals.html)
