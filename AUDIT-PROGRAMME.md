@@ -28,3 +28,38 @@ Inspect source; reproduce failures; preserve failing fixtures; correct; run inde
 
 ## Initial evidence
 Previous 64 deterministic SVD dimension checks and nine parser checks passed; these do not constitute acceptance. All items remain open pending complete evidence. No promise of absolute numerical accuracy.
+
+## Adversarial pass of 28 December 2026
+
+The source baseline was `97d6e1de40ae77cc75d145aa4966e67dceef1568`. The tested files are the ones committed with this entry. All gates remain open. Tests below cover specific behaviours. Counts overlap and must not be added as a measure of correctness.
+
+| Scope | Reproduced behaviour and changes | Outstanding evidence |
+|---|---|---|
+| A00 | Preview warnings on home and the six tools. The six discipline routes link to the tools. Source and local dependency checks cover the worker manifest. | Live route, publication and browser checks |
+| A01 | The numerical parser returned 0 for `(1e16+x)-1e16` at x=1 and 18014398509481984 for `1/(.1+.2-.3)`. Sign-sensitive power limits rejected `(-256)^1700`. Shared reduced rational operations, bounded squaring, final ties-to-even conversion, rational multiples of pi and explicit cancellation errors address these cases. | Mixed-function error propagation, more fuzzing and mobile performance |
+| A02 | 88 of 488 repeated-root cases were misclassified on the coefficient grid. For example, 0.1, 0.6, 0.9 gave a negative discriminant. Integer tenths now determine the sign, vertex and multiplicity. Stable numerical roots drive labels and markers. Off-grid input is rejected. | Browser slider, animation, SVG and CSV parity across all views |
+| A03 | Universal explorer separates the function range from derivative overlays, checks grid resolution, interrupts lines at suspected domain breaks and clears stale samples after edits. | Extreme bounds, multiple singularities, native input and animation tests |
+| A04 | Central differences falsely gave zero at the corner of abs(x). Two-sided step comparison, a domain screen, compensated summation and a fourth coprime grid guard the reported estimate. The three original grids all alias cos(4000*pi*x) on [0,1] at n=500. | More oscillatory and narrow functions, roundoff estimates and independent quadrature |
+| A05 | Surface midpoint grids missed the singular origin of 1/(x^2+y^2). Unresolved cells now interrupt geometry and block complete quadrature. Probe state is saved. Unstable curvature classifications are suppressed. | Full independent reference comparisons of mesh, contours, vector field, area and Hessian, including nonsmooth cases |
+| A06–A08 | The zero matrix with a tiny nonzero target was classed as consistent. Solves now use exact elimination on stored decimals. Inverse and determinant use that reduction, and CSV uses the same determinant. Composition order and 3D transformations checked on small matrices. | Animation parity, ill-conditioned and extreme decimal inputs, solve quality after display rounding |
+| A09–A11 | A one-row matrix with two 1e-200 entries yielded rank two. SVD now scales its input and checks reconstruction and orthogonality. Three identical 0.1 observations gave a false PCA component. Offset centring now yields no component and undefined explained fraction. | Clustered singular values, rank tolerance sweeps, extreme least-squares scaling and load settings |
+| A12–A13 | Triangular eigenvalues use the diagonal. Unresolved eigenvectors no longer produce zero-vector placeholders. Powers use rational products, including an exact zero square of [[.3,.1],[-.9,-.3]]. Exponential calculations reject complete row underflow. | Clustered and defective spectra, nonnormal exponential error bounds, partial underflow |
+| A14–A15 | Checksum rejection, legacy recognition, duplicate IDs, attachment structure, draft recovery and backups checked in part. A checksum only detects changes against the stored digest. It cannot establish authorship or mathematical correctness. | Interrupted writes, quota exhaustion, merges, historical attachment formats and full restoration |
+| A16–A18 | Actual module scripts executed with DOM doubles. Offline path inventory covers 29 core files plus two optional documents, excluding the directory alias. | Real browsers, installed updates, interrupted cache fills, offline restart, independent review and release decision |
+
+### Semantics and limits
+
+The exact reference accepts 512 characters, 256 tokens, decimal exponent and integer-power magnitude up to 2000 and 16384 bits per reduced component. The interactive parser additionally requires representable finite intermediates. Numeric bindings use the shortest round-trip decimal spelling of a JavaScript number. Rational subexpressions are reduced before the final conversion. A rational result such as 1/3 still has a rounded plot coordinate. Functions, sampled derivatives, integrals, condition estimates and numerical decompositions remain approximate. Unsupported operations and detected failures should give no estimate. A conservative screen can reject a valid input. The approximate cancellation guard at a relative result size of 1e-9 and the range screens are heuristics. Finite sampling cannot certify continuity, convergence or differentiability.
+
+### Reproduction from this revision
+
+Run from the repository root. The recorded environment used Node 24.24.0, Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 and SymPy 1.14.0.
+
+- `node --test tests/*.test.mjs` passed all eight files. Includes all 101³ coefficient triples, independent integer discriminant checks, root residuals, Vieta relations, parser limits, storage checks, offline paths and six page scripts exercised with simulated controls. This cannot check native control behaviour or actual painting.
+- `python3 tests/rational_reference.py` passed 8,000 generated cases with seed 282612 against Python Fraction and its binary64 conversion.
+- `python3 tests/linear_reference.py` passed 320 matrices with seed 120628 across shapes 1×1 to 8×8, with exact rank and consistency comparisons, and numerical comparisons using absolute and relative tolerances of 1e-8. Assertions include the four Moore–Penrose identities. Square-only and small-order tests run on the applicable subset.
+- `python3 tests/browser.py` requires Playwright and a working Chromium executable. The local launcher lacked its browser binary. No pass is recorded. Desktop, mobile viewport and offline tests in this script remain pending. A mobile viewport cannot substitute for a physical iPhone.
+
+### Route inventory
+
+The home page and six discipline pages link to `explorer.html` (polynomial), `universal.html`, `calculus.html`, `surface.html`, `linear.html` (including composition, systems and decompositions) and `laboratory.html` (notebook). The parser, rational arithmetic, linear algebra, polynomial and storage dependencies are listed in `sw.js`. The offline path check also follows local module imports and page links. Re-run it whenever a new dependency is introduced.

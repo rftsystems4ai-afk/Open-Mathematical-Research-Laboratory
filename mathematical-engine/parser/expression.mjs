@@ -1,12 +1,139 @@
-// Restricted real-valued expression parser. No eval or dynamic code execution.
+// Rational subexpressions use decimal literals and the round-trip decimal
+// spelling of each numeric binding. Functions and non-integer powers are approximate.
+import {decimal, op, number} from './arithmetic.mjs';
+
+import {range} from './screen.mjs';
+const prec={'+':1,'-':1,'*':2,'/':2,'^':4};
+// Preserve rational multiples of pi until a function or a mixed sum needs a number.
+const isPi=x=>x!==null&&typeof x==='object'&&Object.hasOwn(x,'pi');
+function approx(x){
+  if(isPi(x))return number(x.pi)*Math.PI;
+  return Array.isArray(x)?number(x):x;
+}
+function negate(x){
+  if(isPi(x))return {pi:negate(x.pi)};
+  return Array.isArray(x)?[-x[0],x[1]]:-x;
+}
+function checked(x) {
+  if(!Number.isFinite(approx(x))) throw Error('Nonfinite intermediate or outside real domain');
+  return x;
+}
+function trig(name,x) {
+  // Argument rounding grows with |x|. Withhold unresolved zeroes and poles.
+  const uncertainty=8*Number.EPSILON*Math.abs(x);
+  if(uncertainty>=0.25 || (name!=='cos'&&x!==0&&Math.abs(Math.sin(x))<=uncertainty)
+      || (name!=='sin'&&Math.abs(Math.cos(x))<=uncertainty))
+    throw Error('Trigonometric value unresolved near a zero or pole');
+  return Math[name](x);
+}
+const funcs=new Set(['sin','cos','tan','exp','log','sqrt','cbrt','abs','asin','acos','atan','sinh','cosh','tanh']);
+function call(name,arg) {
+  if(isPi(arg)&&['sin','cos','tan'].includes(name)){
+    const [a,b]=arg.pi;
+    if((2n*a)%b===0n){
+      const k=Number(((2n*a/b)%4n+4n)%4n);
+      if(name==='tan'&&k%2)throw Error('Tangent pole');
+      return [BigInt(name==='sin'?[0,1,0,-1][k]:name==='cos'?[1,0,-1,0][k]:0),1n];
+    }
+  }
+  if(name==='abs'&&Array.isArray(arg)) return [arg[0]<0n?-arg[0]:arg[0],arg[1]];
+  const x=approx(arg);
+  if(['sin','cos','tan'].includes(name)) return trig(name,x);
+  if(Array.isArray(arg)) {
+    const [a,b]=arg;
+    if((name==='acos'||name==='asin')&&(a>b||a< -b)) throw Error('Outside real domain');
+    if((name==='log'||name==='acos')&&x===1&&a!==b) throw Error('Argument too close to one');
+  }
+  const y=checked(Math[name](x));
+  if(name==='sqrt'&&Array.isArray(arg)&&Number.isSafeInteger(y)&&BigInt(y)**2n*arg[1]===arg[0])return [BigInt(y),1n];
+  if(name==='exp'&&y===0) throw Error('Exponential underflow');
+  return y;
+}
+function binary(sign,a,b) {
+  const rational=Array.isArray(b);
+  if(isPi(a)&&isPi(b)){
+    if(sign==='/')return checked(op('/',a.pi,b.pi));
+    if(sign==='+'||sign==='-')return checked({pi:op(sign,a.pi,b.pi)});
+  }
+  if(isPi(a)&&rational&&(sign==='*'||sign==='/'))return checked({pi:op(sign,a.pi,b)});
+  if(isPi(b)&&Array.isArray(a)&&sign==='*')return checked({pi:op('*',a,b.pi)});
+  if(Array.isArray(a)&&rational&&(sign!=='^'||b[1]===1n))
+    return checked(op(sign,a,b));
+  const x=approx(a), y=approx(b);
+  if(sign==='^') {
+    if(x===0&&y===0) throw Error('0^0 requires convention');
+    if(x<0&&((rational&&b[1]!==1n)||!Number.isSafeInteger(y))) throw Error('Unresolved real power');
+  }
+  const z=checked(sign==='+'?x+y:sign==='-'?x-y:sign==='*'?x*y:sign==='/'?x/y:x**y);
+  if((sign==='+'||sign==='-')&&x!==0&&y!==0&&
+     Math.abs(z)<=1e-9*Math.max(Math.abs(x),Math.abs(y)))
+    throw Error('Unresolved cancellation in approximate arithmetic');
+  if(z===0&&x!==0&&(sign==='/'||sign==='^'||(sign==='*'&&y!==0))) throw Error('Numerical underflow');
+  return z;
+}
+const fixed=value=>Object.assign(()=>value,{fixed:true,bounds:()=>[approx(value),approx(value)]});
+function combine(name,f,...args) {
+  const run=v=>f(...args.map(a=>a(v)));
+  if(args.every(a=>a.fixed))return fixed(run());
+  run.bounds=v=>range(name,...args.map(a=>a.bounds(v)));
+  return run;
+}
 export function compile(source) {
- if(typeof source!=='string'||source.length>512) throw Error('Expression exceeds input limit');
- const tokens=[]; let pos=0;
- while(pos<source.length){if(/\s/.test(source[pos])){pos++;continue;}const m=/^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|^[A-Za-z][A-Za-z0-9_]*|^[+\-*/^()]/.exec(source.slice(pos));if(!m)throw Error('Invalid token at '+pos);tokens.push(m[0]);pos+=m[0].length;}
- if(tokens.length>256)throw Error('Too many tokens');
- const funcs=Object.freeze({sin:Math.sin,cos:Math.cos,tan:x=>{if(Math.abs(Math.cos(x))<=8*Number.EPSILON)throw Error('Tangent unresolved near a pole');return Math.tan(x)},exp:x=>{const y=Math.exp(x);if(y===0)throw Error('Exponential underflow');return y},log:Math.log,sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,asin:Math.asin,acos:Math.acos,atan:Math.atan,sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh});
- const finite=n=>{if(!Number.isFinite(n))throw Error('Nonfinite intermediate result or outside real domain');return n;};const vars=new Set();let i=0;
- function atom(){const t=tokens[i++];if(t==='('){const a=expr(0);if(tokens[i++]!==')')throw Error('Expected )');return a;}if(t==='+'||t==='-'){const a=expr(3);return v=>t==='-'?-a(v):a(v);}if(t&&/^[0-9.]/.test(t)){const n=Number(t);if(!Number.isFinite(n))throw Error('Nonfinite constant');if(n===0&&/[1-9]/.test(t.split(/[eE]/)[0]))throw Error('Constant underflows floating-point range');return ()=>n;}if(t&&/^[A-Za-z]/.test(t)){if(t==='pi'||t==='e')return ()=>t==='pi'?Math.PI:Math.E;if(Object.hasOwn(funcs,t)){if(tokens[i++]!=='(')throw Error('Expected function argument');const a=expr(0);if(tokens[i++]!==')')throw Error('Expected )');return v=>finite(funcs[t](a(v)));}vars.add(t);return v=>{if(!Object.hasOwn(v,t)||typeof v[t]!=='number'||!Number.isFinite(v[t]))throw Error('Missing finite variable: '+t);return v[t];};}throw Error('Expected expression');}
- function expr(min){let a=atom();const p={'+':1,'-':1,'*':2,'/':2,'^':4};while(Object.hasOwn(p,tokens[i])&&p[tokens[i]]>=min){const op=tokens[i++],b=expr(p[op]+(op==='^'?0:1)),left=a;a=v=>{const x=left(v),y=b(v);switch(op){case '+':return finite(x+y);case '-':return finite(x-y);case '*':{const z=finite(x*y);if(z===0&&x!==0&&y!==0)throw Error('Multiplication underflow');return z;}case '/':{const z=finite(x/y);if(z===0&&x!==0)throw Error('Division underflow');return z;}case '^':if(x===0&&y===0)throw Error('0^0 requires an explicit convention');{const z=finite(x**y);if(z===0&&x!==0)throw Error('Power underflow');return z;}}};}return a;}
- const fn=expr(0);if(i!==tokens.length)throw Error('Unexpected token: '+tokens[i]);return {variables:[...vars].sort(),evaluate(v={}){const n=fn(v);if(!Number.isFinite(n))throw Error('Nonfinite result or outside real domain');return n;}};
+  if(typeof source!=='string'||source.length>512) throw Error('Expression exceeds input limit');
+  const tokens=[], vars=new Set();
+  for(let pos=0;pos<source.length;) {
+    if(/\s/.test(source[pos])) {pos++;continue}
+    const m=/^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|^[A-Za-z][A-Za-z0-9_]*|^[+\-*/^()]/.exec(source.slice(pos));
+    if(!m) throw Error('Invalid token at '+pos);
+    tokens.push(m[0]); pos+=m[0].length;
+  }
+  if(tokens.length>256) throw Error('Too many tokens');
+  let i=0;
+  function group() {
+    const a=expr(0);
+    if(tokens[i++]!==')') throw Error('Expected )');
+    return a;
+  }
+  function atom() {
+    const t=tokens[i++];
+    if(t==='(') return group();
+    if(t==='+'||t==='-') {
+      const a=expr(3);
+      return t==='+'?a:combine('neg',negate,a);
+    }
+    if(t&&/^[0-9.]/.test(t)) return fixed(checked(decimal(t)));
+    if(!t||!/^[A-Za-z]/.test(t)) throw Error('Expected expression');
+    if(t==='pi'||t==='e') return fixed(t==='pi'?{pi:[1n,1n]}:Math.E);
+    if(funcs.has(t)) {
+      if(tokens[i++]!=='(') throw Error('Expected function argument');
+      return combine(t,x=>call(t,x),group());
+    }
+    if(/^(infinity|nan)$/i.test(t)) throw Error('Nonfinite constant');
+    vars.add(t);
+    return Object.assign(v=>v[t],{bounds:v=>Object.hasOwn(v,t)?v[t]:null});
+  }
+  function expr(min) {
+    let a=atom();
+    while(Object.hasOwn(prec,tokens[i])&&prec[tokens[i]]>=min) {
+      const sign=tokens[i++], b=expr(prec[sign]+(sign==='^'?0:1));
+      a=combine(sign,(x,y)=>binary(sign,x,y),a,b);
+    }
+    return a;
+  }
+  const fn=expr(0);
+  if(i!==tokens.length) throw Error('Unexpected token: '+tokens[i]);
+  const names=[...vars].sort(), value=fn.fixed?fn():null;
+  return {variables:[...names],exactValue:Array.isArray(value)?value[1]===1n?String(value[0]):value.join('/'):null,
+    screen(v) {
+      return names.every(k=>Object.hasOwn(v,k)&&Array.isArray(v[k])&&v[k].length===2&&v[k].every(Number.isFinite)&&v[k][0]<=v[k][1])&&fn.bounds(v)!==null;
+    },
+    evaluate(v={}) {
+      if(fn.fixed) return approx(value);
+      const bindings=Object.create(null);
+      for(const name of names) {
+        if(!Object.hasOwn(v,name)||!Number.isFinite(v[name])) throw Error('Missing finite variable: '+name);
+        bindings[name]=decimal(String(v[name]));
+      }
+      return approx(fn(bindings));
+    }};
 }

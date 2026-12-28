@@ -1,0 +1,129 @@
+"""From repository root with Python Playwright and Chromium on PATH."""
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from shutil import which
+from playwright.sync_api import sync_playwright
+import csv,json,io
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+server=ThreadingHTTPServer(('127.0.0.1',0),Quiet)
+Thread(target=server.serve_forever,daemon=True).start()
+root=f'http://127.0.0.1:{server.server_port}/'
+def run(browser,mobile):
+    ctx=browser.new_context(viewport={'width':390 if mobile else 1320,'height':844},is_mobile=mobile,has_touch=mobile)
+    p=ctx.new_page()
+    errors=[]
+    p.on('pageerror',lambda e: errors.append(str(e)))
+    p.on('dialog',lambda d: d.accept(d.default_value) if d.type=='prompt' else d.accept())
+    p.set_default_timeout(5500)
+    def navigate(page):
+        assert p.goto(root+page+'.html').ok
+        assert not errors, (page,errors)
+    def txt(id):return p.locator('#'+id).inner_text()
+    def fill(id,x):p.fill('#'+id,str(x))
+    def calc(s,form=True):
+        fill('expr',s)
+        p.click('#form button' if form else '#apply')
+        assert not errors, errors
+    def download(id):
+        with p.expect_download() as d:p.click('#'+id)
+        return d.value.path().read_text()
+    def restore(id,data):
+        p.set_input_files('#'+id,{'name':'test.json','mimeType':'application/json','buffer':data.encode()})
+    navigate('index')
+    p.wait_for_function('navigator.serviceWorker.controller !== null')
+    for name in ('index','universal','explorer','surface','calculus','linear','laboratory'):
+        navigate(name)
+    print('Pages loaded',mobile,flush=True)
+    navigate('explorer')
+    for k,v in zip('abc',['0.1','0.6','0.9']):p.get_by_label(k+' coefficient',exact=True).fill(v)
+    assert 'repeated' in txt('result') and '-3' in txt('result'),txt('result')
+    assert p.locator('#markers circle').count()==2
+    data=download('portableSave')
+    rows=list(csv.reader(io.StringIO(download('save'))))
+    assert len(rows)==402 and rows[201][3:]==['0.1','0.6','0.9']
+    p.get_by_label('a coefficient',exact=True).fill('0.05')
+    assert p.is_disabled('#save') and not p.is_visible('#plot')
+    restore('portableLoad',data)
+    p.wait_for_function("document.querySelector('#result').textContent.includes('repeated')")
+    restore('portableLoad',data.replace('Guided','Broken'))
+    p.wait_for_function("document.querySelector('#portableStatus').textContent.includes('Checksum mismatch')")
+    assert 'repeated' in txt('result')
+    p.select_option('#preset','0,0,0')
+    assert 'all real' in txt('result')
+    navigate('universal')
+    calc('(1e16+x)-1e16')
+    rows=list(csv.reader(io.StringIO(download('export'))))
+    assert len(rows)==602 and all(float(r[0])==float(r[1]) for r in rows[1:])
+    calc('1/3+1/6')
+    assert '1/2' in txt('stats'),txt('stats')
+    calc('1/(0.1+0.2-0.3)')
+    assert 'zero' in txt('error') and not txt('stats')
+    calc('1/(x-.1234567)')
+    assert p.get_attribute('#curve','d').count('M')>=2
+    fill('expr','x')
+    assert not txt('stats') and not p.get_attribute('#curve','d')
+    calc('x')
+    fill('hi','1.0000000000000002');fill('lo',1)
+    assert 'narrow' in txt('error')
+    navigate('calculus')
+    fill('x',0);fill('a',-1);fill('b',1)
+    calc('abs(x)',False)
+    assert 'derivative = undefined' in txt('result'),txt('result')
+    csvdata=list(csv.reader(io.StringIO(download('csvExport'))))
+    assert csvdata[501][2]==''
+    calc('1/(x-.1234567)',False)
+    assert 'withheld' in txt('result')
+    calc('x^2',False)
+    assert '0.666667' in txt('result'),txt('result')
+    fill('expr','x^3')
+    assert not txt('result') and not txt('symbolic')
+    navigate('surface')
+    calc('1/(x^2+y^2)')
+    p.click('#integrate')
+    assert 'withheld' in txt('integralStatus'),txt('integralStatus')
+    calc('x^2+y^2')
+    assert 'minimum' in txt('curvature'),txt('curvature')
+    calc('abs(x)+y^2')
+    assert 'unavailable' in txt('curvature'),txt('curvature')
+    calc('2')
+    p.click('#integrate')
+    assert '72.000000' in txt('integralResults') and '36.000000' in txt('integralResults'),txt('integralResults')
+    fill('probeX',1.5)
+    state=download('portableSave')
+    fill('probeX',2)
+    restore('portableLoad',state)
+    p.wait_for_function("document.querySelector('#probeX').value==='1.5'")
+    fill('expr','x')
+    assert not txt('integralResults') and not txt('stats')
+    navigate('linear');p.goto(root+'linear.html?view=all')
+    p.click('#runN')
+    assert 'Unique' in txt('resultN'),txt('resultN')
+    for btn in ['luN','qrN','svdN','pcaN','charN','rootsN','calcPower','calcExp']:
+        p.click('#'+btn)
+        assert 'decomposition' in txt('decompN'),(btn,txt('decompN'))
+    fill('N0_0',2)
+    assert 'Solution' not in txt('resultN') and 'residual:' not in txt('decompN')
+    navigate('laboratory')
+    fill('title','Audit');fill('notes','Test recovery')
+    p.reload()
+    assert p.input_value('#notes')=='Test recovery'
+    backup=download('backup')
+    assert json.loads(json.loads(backup)['body'])['payload']['draft']['title']=='Audit'
+    ctx.set_offline(True)
+    for page in ('index','universal','explorer','surface','calculus','linear','laboratory',
+                 'disciplines/pure','disciplines/applied','disciplines/discrete',
+                 'disciplines/probability-statistics','disciplines/advanced','disciplines/computational'):
+        navigate(page)
+        assert p.locator('h1').count()
+    navigate('universal')
+    calc('0.1+0.2')
+    assert '3/10' in txt('stats')
+    assert not errors,errors
+    ctx.close()
+    print('Desktop' if not mobile else 'Mobile viewport','Chromium checks passed',flush=True)
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=which('chromium'),args=['--no-sandbox'])
+    for mobile in [False,True]:run(browser,mobile)
+    browser.close()
+server.shutdown()

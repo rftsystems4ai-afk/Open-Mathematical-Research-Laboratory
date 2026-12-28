@@ -1,7 +1,14 @@
+import {decimalDot,eliminate,inverseAndDeterminant} from './elimination.mjs';
 export const identity3=()=>[1,0,0,0,1,0,0,0,1];
-export function transform3(m,v){return [0,3,6].map(i=>m[i]*v[0]+m[i+1]*v[1]+m[i+2]*v[2])}
-export function determinant3(m){const [a,b,c,d,e,f,g,h,i]=m;return a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g)}
-export function inverse3(m){const [a,b,c,d,e,f,g,h,i]=m,D=determinant3(m);return D===0?null:[e*i-f*h,c*h-b*i,b*f-c*e,f*g-d*i,a*i-c*g,c*d-a*f,d*h-e*g,b*g-a*h,a*e-b*d].map(v=>v/D)}
-
-export function vector3(u,v){const dot=u.reduce((s,x,i)=>s+x*v[i],0),cross=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],nu=Math.hypot(...u),nv=Math.hypot(...v);return {dot,cross,area:Math.hypot(...cross),angle:nu&&nv?Math.atan2(Math.hypot(...cross),dot)*180/Math.PI:null}}
-export function solve3(m,v){const scale=Math.max(...m.map(Math.abs)),a=Array.from({length:3},(_,i)=>[...m.slice(i*3,i*3+3),v[i]]),tol=scale*1e-10,pivots=[];let r=0;for(let c=0;c<3&&r<3;c++){let p=r;for(let i=r+1;i<3;i++)if(Math.abs(a[i][c])>Math.abs(a[p][c]))p=i;if(Math.abs(a[p][c])<=tol)continue;[a[r],a[p]]=[a[p],a[r]];for(let i=r+1;i<3;i++){const t=a[i][c]/a[r][c];for(let j=c;j<4;j++)a[i][j]-=t*a[r][j]}pivots.push(c);r++}const x=[0,0,0];for(let i=r-1;i>=0;i--){const c=pivots[i];x[c]=(a[i][3]-x.reduce((s,z,j)=>s+(j>c?a[i][j]*z:0),0))/a[i][c]}const residual=Math.hypot(...transform3(m,x).map((z,i)=>z-v[i])),consistent=residual<=1e-10*Math.max(1,Math.hypot(...v),scale*Math.hypot(...x));return {rank:r,solution:consistent?x:null,residual,consistent}}
+export function transform3(m,v){return [0,3,6].map(i=>decimalDot(m.slice(i,i+3),v))}
+function rows(m){
+  if(m.length!==9) throw Error('Expected nine entries');
+  return [0,3,6].map(i=>m.slice(i,i+3));
+}
+export const determinant3=m=>inverseAndDeterminant(rows(m)).det;
+export const inverse3=m=>inverseAndDeterminant(rows(m)).inverse;
+export function vector3(u,v){const dot=decimalDot(u,v),cross=[0,1,2].map(i=>{
+  const j=(i+1)%3,k=(i+2)%3;
+  return decimalDot([u[j],-u[k]],[v[k],v[j]]);
+}),nu=Math.hypot(...u),nv=Math.hypot(...v);return {dot,cross,area:Math.hypot(...cross),angle:nu&&nv?Math.atan2(Math.hypot(...cross),dot)*180/Math.PI:null}}
+export const solve3=(m,v)=>eliminate(rows(m),v);

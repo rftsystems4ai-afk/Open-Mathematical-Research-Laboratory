@@ -13,9 +13,23 @@ export function recognise(x){
  }
  return recogniseLegacy(x);
 }
+function attachment(x) {
+  if(x==null)return true;
+  if(!object(x))return false;
+  if(x.format==='omrl-experiment')return x.version===1&&modules.has(x.module)&&object(x.state);
+  const rows=x.points??x.samples;
+  return typeof x.expression==='string'&&Array.isArray(rows)&&rows.every(row=>
+    Array.isArray(row)&&row.length>=2&&row.every(n=>n===null||Number.isFinite(n)));
+}
+function textFields(r){
+  return object(r)&&typeof r.title==='string'&&r.title.length<=160&&
+    typeof r.notes==='string'&&r.notes.length<=20000&&attachment(r.experiment);
+}
 function recogniseLegacy(x){
  if(x.format==='omrl-experiment'&&x.version===1&&modules.has(x.module)&&object(x.state))return {format:FORMAT,version:1,kind:'experiment',payload:x};
- if(x.version===1&&Array.isArray(x.records)&&x.records.every(r=>object(r)&&typeof r.id==='string'&&typeof r.title==='string'&&typeof r.notes==='string'&&typeof r.created==='string'))return {format:FORMAT,version:1,kind:'notebook',payload:x};
+ if(x.version===1&&Array.isArray(x.records)&&x.records.every(r=>textFields(r)&&typeof r.id==='string'&&r.id.trim()&&
+    typeof r.created==='string'&&Number.isFinite(Date.parse(r.created)))&&
+    new Set(x.records.map(r=>r.id)).size===x.records.length&&(x.draft==null||textFields(x.draft)))return {format:FORMAT,version:1,kind:'notebook',payload:x};
  throw Error('Unsupported research file; existing work unchanged');
 }
 export function encode(payload){return JSON.stringify(recognise(payload),null,2)}
