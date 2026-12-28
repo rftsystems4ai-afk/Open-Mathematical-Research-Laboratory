@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Abstract algebra · square symmetries | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/pure.html">Pure mathematics</a><a href="./residues.html">Groups, rings and fields</a></nav>
+<header><h1>Abstract algebra · square symmetries</h1><p>Compose two symmetries of a labelled square. Reverse the order and watch where the four vertices move.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<div class="panel"><div class="field"><label for="firstOp">First code</label>
+<input id="firstOp" type="text" inputmode="numeric" autocomplete="off" aria-label="First code">
+<input id="firstOpRange" type="range" step="1" min="0" max="7" aria-label="First code slider"></div>
+<div class="field"><label for="secondOp">Second code</label>
+<input id="secondOp" type="text" inputmode="numeric" autocomplete="off" aria-label="Second code">
+<input id="secondOpRange" type="range" step="1" min="0" max="7" aria-label="Second code slider"></div>
+</div><p class="hint">Codes 0–3 are I, R, R² and R³. Codes 4–7 are H, RH, R²H and R³H. R rotates 90° anticlockwise. H reflects across the horizontal axis. RH applies H first.</p><div class="actions"><button id="swap">Swap order</button><button id="undo">Undo a turn</button><button id="mirrors">Two reflections</button><button id="same">Repeat a reflection</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="detail"></p><p id="order"></p></section>
+<section class="box"><h2>Follow the vertices</h2><div class="panel"><div><h3>Initial</h3><svg id="start" class="chart mini-square" role="img" aria-label="Initial square"></svg></div><div><h3>After one operation</h3><svg id="middle" class="chart mini-square" role="img" aria-label="After one operation square"></svg></div><div><h3>Final</h3><svg id="plot" class="chart mini-square" role="img" aria-label="Final square"></svg></div></div><p id="moves" class="equation"></p></section>
+<section class="box"><h2>Composition table</h2><p>Choose a cell to apply its row first, then its column. I leaves the square unchanged. The order of a symmetry is the smallest positive number of repeats that returns every vertex to its starting place.</p><div class="scroll"><table class="operations" aria-label="Operation table"><tbody id="operations"></tbody></table></div></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV records all 64 compositions and the final compass position of each vertex. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {squareGrid,symmetry} from './mathematical-engine/models/algebra.mjs';
+import {operationTable} from './shared-components/study-view.mjs';
+const defaults={firstOp:1,secondOp:4};
+const names=['I','R','R²','R³','H','RH','R²H','R³H'];
+function paint(id,perm){
+  const pts=[[154,46],[46,46],[46,154],[154,154]];
+  let svg='<rect x="46" y="46" width="108" height="108" fill="#e4f4f0" stroke="'+blue+'" stroke-width="3"/>';
+  perm.forEach((j,i)=>{
+    const [x,y]=pts[j],col=[amber,blue,green,'#604881'][i];
+    svg+='<circle cx="'+x+'" cy="'+y+'" r="18" fill="'+col+'"/>'+
+      '<text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" style="fill:white;font-weight:700">'+('ABCD'[i])+'</text>';
+  });
+  get(id).setAttribute('viewBox','0 0 200 200');get(id).innerHTML=svg;
+}
+const {load,draw}=setup({module:'symmetry.html',defaults,limits:squareGrid,calculate:symmetry,
+  render(s,r){
+    const {firstOp:a,secondOp:b}=s;
+    text('answer',names[a]+' then '+names[b]+' gives '+names[r.result]);
+    text('detail','Reversed order gives '+names[r.reverse]+'. '+(r.reverse===r.result?'These operations commute.':'Order changes the result.'));
+    text('order','Order of the composition = '+r.order+' · inverse = '+names[r.inverse]);
+    paint('start',r.permutations[0]);paint('middle',r.permutations[a]);paint('plot',r.permutations[r.result]);
+    text('moves',r.permutations[r.result].map((p,i)=>'ABCD'[i]+' → '+['NE','NW','SW','SE'][p]).join(' · '));
+    operationTable(names,r.composition,a,b,'then',(i,j)=>{
+      get('firstOp').value=i;get('secondOp').value=j;draw('cell');
+    });
+  },
+  csv:(s,r)=>csv(s,['row_first','column_second','result_code','corner_A','corner_B','corner_C','corner_D'],
+    r.composition.flatMap((row,i)=>row.map((k,j)=>[i,j,k,...r.permutations[k].map(p=>['NE','NW','SW','SE'][p])])))
+});
+presets(load,defaults,{undo:{secondOp:3},mirrors:{firstOp:4,secondOp:6},same:{firstOp:5,secondOp:5}});
+get('swap').onclick=()=>{
+  if(get('results').hidden)return;
+  const a=get('firstOp').value;get('firstOp').value=get('secondOp').value;get('secondOp').value=a;draw('swap');
+};
+</script></body></html>

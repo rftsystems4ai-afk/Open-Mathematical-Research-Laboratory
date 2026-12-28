@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Multivariable optimisation | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/applied.html">Applied mathematics</a><a href="./optimisation.html">Optimisation</a></nav>
+<header><h1>Multivariable optimisation</h1><p>Follow gradient descent on a positive definite quadratic with minimum zero at the origin. Compare different starts and step sizes.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<div class="panel"><div class="field"><label for="a">Curvature a</label>
+<input id="a" type="text" inputmode="numeric" autocomplete="off" aria-label="Curvature a">
+<input id="aRange" type="range" step="1" min="1" max="3" aria-label="Curvature a slider"></div>
+<div class="field"><label for="b">Curvature b</label>
+<input id="b" type="text" inputmode="numeric" autocomplete="off" aria-label="Curvature b">
+<input id="bRange" type="range" step="1" min="1" max="3" aria-label="Curvature b slider"></div>
+<div class="field"><label for="x">Initial x</label>
+<input id="x" type="text" inputmode="text" autocomplete="off" aria-label="Initial x">
+<input id="xRange" type="range" step="1" min="-3" max="3" aria-label="Initial x slider"></div>
+<div class="field"><label for="y">Initial y</label>
+<input id="y" type="text" inputmode="text" autocomplete="off" aria-label="Initial y">
+<input id="yRange" type="range" step="1" min="-3" max="3" aria-label="Initial y slider"></div>
+<div class="field"><label for="rate">Step size η</label>
+<input id="rate" type="text" inputmode="decimal" autocomplete="off" aria-label="Step size η">
+<input id="rateRange" type="range" step="0.1" min="0.1" max="1" aria-label="Step size η slider"></div>
+<div class="field"><label for="steps">Iterations</label>
+<input id="steps" type="text" inputmode="numeric" autocomplete="off" aria-label="Iterations">
+<input id="stepsRange" type="range" step="1" min="0" max="12" aria-label="Iterations slider"></div>
+</div><div class="actions"><button id="cycle">Oscillation</button><button id="escape">Divergence</button><button id="safeStart">Special start</button><button id="minimum">At minimum</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="detail"></p><p id="equation" class="equation"></p><p id="warning" class="warning"></p></section>
+<section class="box"><h2>Path in the xy-plane</h2><div class="key"><span class="green">Start</span><span class="blue">Iterates</span><span class="orange">Selected step</span></div><svg id="plot" class="chart square" role="img" aria-label="Gradient descent on quadratic level curves"></svg><div class="actions"><button id="less">Previous step</button><button id="more">Next step</button></div><p>Pale ellipses are level curves. Axes rescale to fit the path. Repeated points may overlap.</p></section>
+<section class="box"><h2>Objective against iteration</h2><svg id="loss" class="chart " role="img" aria-label="Objective by iteration"></svg><p id="factors"></p><p>Subtract η times the gradient at each step. The components x + y and x − y scale by 1 − ηa and 1 − ηb respectively. Each initially nonzero component must have a factor strictly between −1 and 1 for convergence to zero. The classification refers to continuing the iteration indefinitely.</p><div class="scroll"><table><thead><tr><th>Step</th><th>x</th><th>y</th><th>Objective</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV includes exact fractions and decimal evaluations for every step. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {descentGrid,descent} from './mathematical-engine/models/evolution.mjs';
+import {fraction} from './shared-components/study-view.mjs';
+const defaults={a:1,b:3,x:3,y:1,rate:.4,steps:5};
+const {load,draw}=setup({module:'descent.html',defaults,limits:descentGrid,calculate:descent,
+  render(s,r){
+    const end=r.rows.at(-1);
+    text('answer',r.behaviour);
+    text('detail','Step '+end.i+' · (x, y) ≈ ('+fmt(end.x)+', '+fmt(end.y)+') · f ≈ '+fmt(end.loss));
+    text('equation','f(x, y) = ['+s.a+'(x + y)² + '+s.b+'(x − y)²] / 4');
+    text('factors','Step factors for x + y and x − y are '+r.f+' and '+r.g+'.');
+    text('warning',r.all?'':'This step size does not guarantee convergence from every start. A direction with zero starting component stays absent.');
+    const m=1.15*Math.max(1,...r.rows.flatMap(p=>[Math.abs(p.x),Math.abs(p.y)]));
+    const g=frame(-m,m,-m,m,true);
+    let curves='';
+    for(const d of [.2,.4,.6,.8]){
+      const radius=d*m/Math.sqrt(1/s.a+1/s.b);
+      curves+=g.path(Array.from({length:145},(_,i)=>{
+        const u=radius*Math.cos(i*Math.PI/72)/Math.sqrt(s.a),v=radius*Math.sin(i*Math.PI/72)/Math.sqrt(s.b);
+        return [u+v,u-v];
+      }),light,2);
+    }
+    g.plot('plot',curves+g.path(r.rows.map(p=>[p.x,p.y]),blue)+r.rows.map(p=>g.dot(p.x,p.y,blue,4)).join('')+
+      g.dot(s.x,s.y,green,9)+g.dot(end.x,end.y,amber,6));
+    const h=frame(0,Math.max(1,s.steps),0,Math.max(1,...r.rows.map(p=>p.loss))*1.1);
+    h.plot('loss',h.path(r.rows.map(p=>[p.i,p.loss]),blue)+r.rows.map(p=>h.dot(p.i,p.loss,green,4)).join(''));
+    get('loss').setAttribute('viewBox','-48 0 792 344');
+    table('rows',r.rows.map(p=>[p.i,fraction(p.X),fraction(p.Y),fraction(p.value)]));
+    get('less').disabled=!s.steps;get('more').disabled=s.steps===12;
+  },
+  csv:(s,r)=>csv(s,['iteration','x_exact','y_exact','objective_exact','x_decimal','y_decimal','objective_decimal'],
+    r.rows.map(p=>[p.i,fraction(p.X),fraction(p.Y),fraction(p.value),p.x,p.y,p.loss]))
+});
+presets(load,defaults,{cycle:{b:2,rate:1},escape:{rate:1},safeStart:{x:2,y:2,rate:.8},minimum:{x:0,y:0}});
+stepper('steps',draw,1);
+</script></body></html>

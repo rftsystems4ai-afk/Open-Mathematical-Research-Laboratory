@@ -26,3 +26,12 @@
 .work .twins>div{min-width:0}
 .work .actions button[aria-pressed=true]{background:#076857;color:#fff}
 @media(max-width:610px){.work .board{grid-template-columns:repeat(6,1fr);gap:4px}}
+.work .operations{width:auto;margin:0 auto;text-align:center}
+.work .operations td,.work .operations th{padding:2px;text-align:center}
+.work .operations button{width:100%;min-width:44px;padding:4px}
+.work .operations th{background:#eef3f7;min-width:42px}
+.work .operations tr:first-child th{position:sticky;top:0;z-index:2}
+.work .operations tr th:first-child{position:sticky;left:0;z-index:1}
+.work .operations tr:first-child th:first-child{z-index:3}
+.work .mini-square{max-width:330px}
+.work .equation{overflow-wrap:anywhere}

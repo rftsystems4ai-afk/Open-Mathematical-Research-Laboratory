@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Monte Carlo simulation | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/computational.html">Computational mathematics</a><a href="./distributions.html">Distributions</a></nav>
+<header><h1>Monte Carlo simulation</h1><p>Estimate π by sampling points in a unit square. Replay a seed and inspect how the estimate changes as points accumulate.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<div class="panel"><div class="field"><label for="seed">Seed</label>
+<input id="seed" type="text" inputmode="numeric" autocomplete="off" aria-label="Seed">
+<input id="seedRange" type="range" step="1" min="1" max="100" aria-label="Seed slider"></div>
+<div class="field"><label for="batches">Hundreds of points</label>
+<input id="batches" type="text" inputmode="numeric" autocomplete="off" aria-label="Hundreds of points">
+<input id="batchesRange" type="range" step="1" min="1" max="40" aria-label="Hundreds of points slider"></div>
+</div><div class="actions"><button id="few">100 points</button><button id="many">4,000 points</button><button id="alternate">Another seed</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="detail"></p><p class="equation" id="identity"></p></section>
+<section class="box"><h2>Quarter disk</h2><div class="key"><span class="green">Inside or on the arc</span><span class="orange">Outside</span></div><svg id="plot" class="chart square" role="img" aria-label="Points in the unit square and quarter disk"></svg><div class="actions"><button id="less">Remove 100</button><button id="more">Add 100</button></div><p>Under ideal uniform sampling the chance of a hit is the area ratio π/4. Multiplying the observed proportion by four estimates π. The programme uses integer comparisons before plotting, so the centre of a marker determines membership.</p></section>
+<section class="box"><h2>Estimate against sample count</h2><div class="key"><span class="blue">Every ten points</span><span class="green">π reference</span></div><svg id="history" class="chart " role="img" aria-label="Running estimate of pi"></svg><p>Increasing the sample size can temporarily increase the error. These are deterministic pseudorandom points. No confidence level or guaranteed accuracy follows from this run.</p><div class="scroll"><table><thead><tr><th>Points</th><th>Hits</th><th>Estimate ≈</th><th>Absolute error ≈</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="box"><h2>Reproduce the sequence</h2><p>Begin with the seed. For each coordinate, multiply the previous state by 16,807 and take the remainder modulo 2,147,483,647. Divide by that modulus. Consecutive coordinates form each point. Changing only the count preserves the earlier points.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV includes the integer states, coordinates, hit indicator, cumulative count and running estimate. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {monteGrid,monte} from './mathematical-engine/models/evolution.mjs';
+const defaults={seed:17,batches:10};
+const {load,draw}=setup({module:'monte.html',defaults,limits:monteGrid,calculate:monte,
+  render(s,r){
+    const n=r.rows.length;
+    text('answer','Estimate of π ≈ '+fmt(r.estimate,9));
+    text('detail',r.hits+' hits out of '+n+' · absolute error ≈ '+fmt(Math.abs(Math.PI-r.estimate)));
+    text('identity','4 × '+r.hits+' / '+n+' = '+4*r.hits+'/'+n);
+    const g=frame(0,1,0,1,true);
+    const cloud=(inside,colour)=>'<path stroke="'+colour+'" stroke-width="2.6" stroke-linecap="round" opacity=".75" d="'+
+      r.rows.filter(p=>p.inside===inside).map(p=>'M'+g.X(p.x).toFixed(3)+' '+g.Y(p.y).toFixed(3)+'h.01').join('')+'"/>';
+    const arc=Array.from({length:181},(_,i)=>[Math.cos(i*Math.PI/360),Math.sin(i*Math.PI/360)]);
+    g.plot('plot',cloud(false,amber)+cloud(true,green)+g.path(arc,blue,2));
+    const h=frame(0,n,0,4.1);
+    h.plot('history',h.line(0,Math.PI,n,Math.PI,green,3)+h.path(r.trace,blue,2)+h.dot(n,r.estimate,amber,6));
+    table('rows',r.rows.filter(p=>p.i%100===0).map(p=>[p.i,p.hits,fmt(p.estimate,9),fmt(Math.abs(p.estimate-Math.PI))]));
+    get('less').disabled=s.batches===1;get('more').disabled=s.batches===40;
+  },
+  csv:(s,r)=>csv(s,['point','x_numerator','y_numerator','denominator','x','y','hit','cumulative_hits','estimate'],
+    r.rows.map(p=>[p.i,p.u,p.v,2147483647,p.x,p.y,+p.inside,p.hits,p.estimate]))
+});
+presets(load,defaults,{few:{batches:1},many:{batches:40},alternate:{seed:73}});
+stepper('batches',draw,1);
+</script></body></html>

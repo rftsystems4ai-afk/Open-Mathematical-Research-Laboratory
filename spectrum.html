@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Discrete Fourier transform | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/pure.html">Pure mathematics</a><a href="./fourier.html">Fourier series</a></nav>
+<header><h1>Discrete Fourier transform</h1><p>Build a 32-sample signal from two cosines. Inspect its spectrum, reconstruct the samples and see how different frequencies can become indistinguishable.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<div class="panel"><div class="field"><label for="frequency">First frequency</label>
+<input id="frequency" type="text" inputmode="numeric" autocomplete="off" aria-label="First frequency">
+<input id="frequencyRange" type="range" step="1" min="0" max="32" aria-label="First frequency slider"></div>
+<div class="field"><label for="other">Second frequency</label>
+<input id="other" type="text" inputmode="numeric" autocomplete="off" aria-label="Second frequency">
+<input id="otherRange" type="range" step="1" min="0" max="32" aria-label="Second frequency slider"></div>
+<div class="field"><label for="amplitude">Second amplitude</label>
+<input id="amplitude" type="text" inputmode="text" autocomplete="off" aria-label="Second amplitude">
+<input id="amplitudeRange" type="range" step="1" min="-2" max="2" aria-label="Second amplitude slider"></div>
+<div class="field"><label for="bin">Inspect bin</label>
+<input id="bin" type="text" inputmode="numeric" autocomplete="off" aria-label="Inspect bin">
+<input id="binRange" type="range" step="1" min="0" max="31" aria-label="Inspect bin slider"></div>
+</div><div class="actions"><button id="alias">Aliasing</button><button id="cancelPair">Cancellation</button><button id="nyquist">Nyquist</button><button id="dc">Constant samples</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="detail"></p><p id="formula" class="equation"></p><p id="bins"></p></section>
+<section class="box"><h2>Samples and reconstruction</h2><div class="key"><span class="blue">Original</span><span class="green">Inverse transform</span></div><svg id="plot" class="chart " role="img" aria-label="Signal and inverse transform by sample index"></svg><p>Frequencies count cycles per 32 samples. The two markers overlap when reconstruction agrees. Frequencies 3 and 29 give the same cosine samples, so opposite amplitudes cancel.</p></section>
+<section class="box"><h2>Signed real coefficients</h2><svg id="binsPlot" class="chart tap" role="img" aria-label="Real cosine coefficients by frequency bin"></svg><p>Tap a bin to inspect it. For these cosines the exact imaginary parts are zero. An amplitude A contributes A/2 to each signed frequency modulo 32. At bins 0 and 16 both contributions land in the same bin.</p><p class="equation">X[k] = (1/32) Σ x[j] exp(−2πijk/32)</p><p>Both indices run from 0 to 31. The inverse uses the positive sign with no scale factor. Numerical coefficients and inverse samples must agree with the reference within 10⁻¹². The displayed mean square is the sum of squared coefficient magnitudes.</p><div class="scroll"><table><thead><tr><th>Bin</th><th>Exact real</th><th>Numerical real</th><th>Numerical imaginary</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV pairs time sample j with frequency bin k at the same index. The axes represent different quantities. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {dftGrid,transform} from './mathematical-engine/models/transforms.mjs';
+const defaults={frequency:3,other:7,amplitude:1,bin:3};
+const {load,draw}=setup({module:'spectrum.html',defaults,limits:dftGrid,calculate:transform,
+  render(s,r){
+    text('answer','Bin '+s.bin+' · exact coefficient = '+r.selected.value);
+    text('detail','Mean square = '+r.power+' · maximum inverse error ≈ '+fmt(r.error));
+    text('formula','x[j] = cos(2π × '+s.frequency+'j / 32) '+(s.amplitude<0?'− ':'+ ')+Math.abs(s.amplitude)+' cos(2π × '+s.other+'j / 32)');
+    text('bins','Nonzero bins · '+(r.bins.filter(b=>b.value!==0).map(b=>b.k).join(', ')||'none'));
+    const g=frame(0,32,-3.3,3.3);
+    g.plot('plot',r.rows.map(p=>g.line(p.j,0,p.j,p.sample,blue)+g.dot(p.j,p.sample,blue,5)+g.dot(p.j,p.inverse,green,3)).join(''));
+    const max=Math.max(1,...r.bins.map(b=>Math.abs(b.value)))*1.2;
+    const h=frame(0,32,-max,max);
+    h.plot('binsPlot',r.bins.map(b=>{
+      const colour=b.k===s.bin?amber:blue;
+      return h.line(b.k,0,b.k,b.value,colour,8)+h.dot(b.k,b.value,colour,b.k===s.bin?7:4);
+    }).join(''));
+    get('binsPlot').onclick=e=>{
+      const [x,y]=h.pointer('binsPlot',e);
+      if(x>=-.5&&x<31.5&&Math.abs(y)<=max){get('bin').value=Math.round(x);draw('bin')}
+    };
+    table('rows',r.bins.map(b=>[b.k,b.value,fmt(b.re),fmt(b.im)]));
+    get('rows').children[s.bin].className='highlight';
+  },
+  csv:(s,r)=>csv(s,['index','signal','inverse','abs_error','exact_coefficient','DFT_real','DFT_imag'],
+    r.rows.map((p,i)=>[i,p.sample,p.inverse,p.error,r.bins[i].value,r.bins[i].re,r.bins[i].im]))
+});
+presets(load,defaults,{alias:{other:29},cancelPair:{other:29,amplitude:-1},nyquist:{frequency:16,amplitude:0,bin:16},dc:{frequency:32,amplitude:0,bin:0}});
+</script></body></html>

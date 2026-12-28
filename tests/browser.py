@@ -35,7 +35,7 @@ def run(browser,mobile):
     for name in ('index','universal','explorer','surface','calculus','linear','laboratory'):
         navigate(name)
     print('Pages loaded',mobile,flush=True)
-    for name in ('counting','binomial','conditional','graph','sets','logic','markov','roots','geometry','ode','phase','chaos','fourier','distributions','testing','integers','topology','optimisation','vector','complex','quadrature','curvature'):
+    for name in ('counting','binomial','conditional','graph','sets','logic','markov','roots','geometry','ode','phase','chaos','fourier','distributions','testing','integers','topology','optimisation','vector','complex','quadrature','curvature','symmetry','residues','heat','descent','spectrum','monte','projection'):
         navigate(name)
         assert p.is_visible('#results') and not txt('error')
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -116,6 +116,27 @@ def run(browser,mobile):
         elif name=='curvature':
             p.click('#broad')
             assert '0.0625' in txt('answer')
+        elif name=='symmetry':
+            p.click('#swap')
+            assert 'H then R gives RH' in txt('answer')
+        elif name=='residues':
+            p.click('#field')
+            assert 'is a field' in txt('answer')
+        elif name=='heat':
+            p.click('#coarse')
+            assert 'changes sign' in txt('warning')
+        elif name=='descent':
+            p.click('#cycle')
+            assert 'oscillation' in txt('answer')
+        elif name=='spectrum':
+            p.click('#cancelPair')
+            assert 'Mean square = 0' in txt('detail')
+        elif name=='monte':
+            p.click('#few')
+            assert '87 hits' in txt('detail')
+        elif name=='projection':
+            p.click('#mean')
+            assert '8/45' in txt('answer')
         elif name=='testing':
             p.click('#tie')
             assert 'Do not reject' in txt('answer')
@@ -221,7 +242,7 @@ def run(browser,mobile):
     backup=download('backup')
     assert json.loads(json.loads(backup)['body'])['payload']['draft']['title']=='Audit'
     ctx.set_offline(True)
-    for page in ('index','universal','explorer','surface','calculus','linear','counting','binomial','conditional','graph','sets','logic','markov','roots','geometry','ode','phase','chaos','fourier','distributions','testing','integers','topology','optimisation','vector','complex','quadrature','curvature','laboratory',
+    for page in ('index','universal','explorer','surface','calculus','linear','counting','binomial','conditional','graph','sets','logic','markov','roots','geometry','ode','phase','chaos','fourier','distributions','testing','integers','topology','optimisation','vector','complex','quadrature','curvature','symmetry','residues','heat','descent','spectrum','monte','projection','laboratory',
                  'disciplines/pure','disciplines/applied','disciplines/discrete',
                  'disciplines/probability-statistics','disciplines/advanced','disciplines/computational'):
         navigate(page)

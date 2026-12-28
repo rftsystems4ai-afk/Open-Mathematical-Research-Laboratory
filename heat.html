@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Partial differential equations | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/applied.html">Applied mathematics</a><a href="./ode.html">ODEs</a></nav>
+<header><h1>Partial differential equations</h1><p>Follow heat flow on a unit interval with both ends held at zero. Compare an explicit finite difference scheme with a known solution.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<label for="mesh">Spatial intervals N</label><select id="mesh"><option value="8">8</option><option value="16">16</option><option value="32">32</option><option value="64">64</option></select><div class="panel"><div class="field"><label for="mode">Sine mode k</label>
+<input id="mode" type="text" inputmode="numeric" autocomplete="off" aria-label="Sine mode k">
+<input id="modeRange" type="range" step="1" min="1" max="7" aria-label="Sine mode k slider"></div>
+<div class="field"><label for="ratio">Step ratio r</label>
+<input id="ratio" type="text" inputmode="decimal" autocomplete="off" aria-label="Step ratio r">
+<input id="ratioRange" type="range" step="0.1" min="0.1" max="0.5" aria-label="Step ratio r slider"></div>
+<div class="field"><label for="steps">Time steps</label>
+<input id="steps" type="text" inputmode="numeric" autocomplete="off" aria-label="Time steps">
+<input id="stepsRange" type="range" step="1" min="0" max="100" aria-label="Time steps slider"></div>
+</div><div class="actions"><button id="start">Initial state</button><button id="coarse">Coarse high mode</button><button id="fine">Refine at same time</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="detail"></p><p id="modeText"></p><p id="warning" class="warning"></p></section>
+<section class="box"><h2>Temperature against position</h2><div class="key"><span class="blue">Continuous solution</span><span class="green">Numerical nodes</span></div><svg id="plot" class="chart " role="img" aria-label="Heat profile and numerical nodes"></svg><div class="actions"><button id="less">Previous step</button><button id="more">Next step</button></div><p>The pale curve is the initial profile. Green segments join the numerical values. The coarse and refined presets use the same mode and time. Changing N alone also changes elapsed time.</p></section>
+<section class="box"><h2>Absolute error against position</h2><svg id="errors" class="chart " role="img" aria-label="Absolute grid error"></svg><div class="scroll"><table><thead><tr><th>x</th><th>Initial</th><th>Numerical</th><th>Reference</th><th>Absolute error</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="box"><h2>Model and stability</h2><p class="equation">uₜ = uₓₓ · u(x,t) = exp(−k²π²t) sin(kπx)</p><p>Each new interior value combines the left neighbour, current value and right neighbour with weights r, 1 − 2r and r. Here r = Δt / Δx² ≤ 1/2. This keeps the weights nonnegative. The comparison uses floating-point values at the grid nodes. Tiny residuals can reflect round-off.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV contains all nodes at the selected step. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {heatGrid,heat} from './mathematical-engine/models/evolution.mjs';
+const defaults={mesh:'16',mode:1,ratio:.4,steps:12};
+const {load,draw}=setup({module:'heat.html',defaults,limits:heatGrid,calculate:heat,
+  render(s,r){
+    text('answer','Largest absolute error at grid points ≈ '+fmt(r.error));
+    text('detail','Step '+s.steps+' · time ≈ '+fmt(r.time)+' · Δt ≈ '+fmt(r.dt)+' · Δx = 1/'+r.n);
+    text('modeText','Initial profile sin('+s.mode+'πx) · r = '+s.ratio);
+    const g=frame(0,1,-1.1,1.1);
+    const nodes=r.rows.map(p=>[p.x,p.v]);
+    g.plot('plot',g.path(r.curve.map(([x])=>[x,Math.sin(s.mode*Math.PI*x)]),light,3)+g.path(r.curve,blue,5)+
+      g.path(nodes,green,2)+nodes.map(p=>g.dot(...p,green,4)).join(''));
+    const h=frame(0,1,0,Math.max(.0001,1.1*r.error));
+    h.plot('errors',r.rows.map(p=>h.line(p.x,0,p.x,p.error,amber,3)+h.dot(p.x,p.error,amber,3)).join(''));
+    get('errors').setAttribute('viewBox','-44 0 782 344');
+    text('warning',s.steps&&s.ratio>.25&&1-4*s.ratio*Math.sin(Math.PI*s.mode/(2*r.n))**2< -1e-14?
+      'The discrete mode changes sign each step. A stable step can still give a poor approximation to the positive decay factor.':'');
+    table('rows',r.rows.map(p=>[p.x,p.initial,p.v,p.exact,p.error].map(x=>fmt(x,9))));
+    get('less').disabled=!s.steps;get('more').disabled=s.steps===100;
+  },
+  csv:(s,r)=>csv(s,['time','x','initial','numerical','reference','absolute_error'],
+    r.rows.map(p=>[r.time,p.x,p.initial,p.v,p.exact,p.error]))
+});
+presets(load,defaults,{start:{steps:0},coarse:{mesh:'8',mode:7,ratio:.5,steps:1},fine:{mesh:'32',mode:7,ratio:.5,steps:16}});
+stepper('steps',draw,1);
+</script></body></html>

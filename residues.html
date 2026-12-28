@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Groups, rings and fields | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/pure.html">Pure mathematics</a><a href="./symmetry.html">Square symmetries</a></nav>
+<header><h1>Groups, rings and fields</h1><p>Explore addition and multiplication modulo n. Find inverses and see how two nonzero residues can multiply to zero.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<label for="operation">Operation</label><select id="operation"><option value="multiply">Multiplication</option><option value="add">Addition</option></select><div class="panel"><div class="field"><label for="modulus">Modulus n</label>
+<input id="modulus" type="text" inputmode="numeric" autocomplete="off" aria-label="Modulus n">
+<input id="modulusRange" type="range" step="1" min="2" max="12" aria-label="Modulus n slider"></div>
+<div class="field"><label for="left">First integer</label>
+<input id="left" type="text" inputmode="numeric" autocomplete="off" aria-label="First integer">
+<input id="leftRange" type="range" step="1" min="0" max="11" aria-label="First integer slider"></div>
+<div class="field"><label for="right">Second integer</label>
+<input id="right" type="text" inputmode="numeric" autocomplete="off" aria-label="Second integer">
+<input id="rightRange" type="range" step="1" min="0" max="11" aria-label="Second integer slider"></div>
+</div><div class="actions"><button id="field">Field of seven elements</button><button id="zeroPair">Zero product</button><button id="opposite">Additive inverses</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="detail"></p><p id="probe"></p></section>
+<section class="box"><h2>Residue table</h2><p>Each input reduces to its remainder modulo n. Select a cell to use its row and column as the inputs.</p><div class="scroll"><table class="operations" aria-label="Operation table"><tbody id="operations"></tbody></table></div></section>
+<section class="box"><h2>Which elements have inverses?</h2><p id="units" class="equation"></p><p id="divisors"></p><div class="scroll"><table><thead><tr><th>Residue</th><th>Additive inverse</th><th>Multiplicative inverse</th><th>Nonzero partner giving zero</th></tr></thead><tbody id="rows"></tbody></table></div><p>The residues form a group under addition and a commutative ring with identity under addition and multiplication. The units form a group under multiplication. The ring is a field precisely when every nonzero element is a unit.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV gives both operations, inverses and a zero-product witness when one exists. Blank entries denote absence. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {ringGrid,residues} from './mathematical-engine/models/algebra.mjs';
+import {operationTable} from './shared-components/study-view.mjs';
+const defaults={modulus:6,left:2,right:3,operation:'multiply'};
+const {load,draw}=setup({module:'residues.html',defaults,limits:ringGrid,calculate:residues,
+  render(s,r){
+    const n=s.modulus,sign=s.operation==='add'?'+':'×',p=r.rows[r.a];
+    text('answer','ℤ/'+n+'ℤ is '+(r.field?'a field':'a ring with zero divisors'));
+    text('detail',(s.left!==r.a||s.right!==r.b?s.left+' '+sign+' '+s.right+' ≡ ':'')+r.a+' '+sign+' '+r.b+' ≡ '+r.value+' (mod '+n+')');
+    text('units','Units · '+r.units.join(', '));
+    text('divisors','Nonzero zero divisors · '+(r.divisors.join(', ')||'none'));
+    text('probe','For '+r.a+', the additive inverse is '+p.negative+'. '+(p.inverse<0?'There is no multiplicative inverse.':'The multiplicative inverse is '+p.inverse+'.')+
+      (p.partner>0?' For example, '+r.a+' × '+p.partner+' ≡ 0 (mod '+n+').':''));
+    operationTable(r.rows.map(row=>row.i),r.matrix,r.a,r.b,sign,(i,j)=>{
+      get('left').value=i;get('right').value=j;draw('cell');
+    });
+    table('rows',r.rows.map(v=>[v.i,v.negative,v.inverse<0?'None':v.inverse,v.partner<0?'—':v.partner]));
+  },
+  csv:(s,r)=>csv(s,['row','column','sum','product','negative_of_row','inverse_of_row','zero_divisor_partner','is_field'],
+    r.rows.flatMap(v=>v.products.map((p,j)=>[v.i,j,v.sums[j],p,v.negative,v.inverse<0?'':v.inverse,v.partner<0?'':v.partner,+r.field])))
+});
+presets(load,defaults,{field:{modulus:7,left:3,right:5},zeroPair:{modulus:12,left:4,right:3},opposite:{modulus:8,left:5,right:3,operation:'add'}});
+</script></body></html>

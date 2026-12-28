@@ -46,6 +46,13 @@ Status: OPEN. The interactive tools are development previews. All existing accep
 - [ ] A38 Complex mappings, domains and derivatives.
 - [ ] A39 Composite quadrature and signed integration error checks.
 - [ ] A40 Ellipse frames, curvature and osculating circles.
+- [ ] A41 Square symmetries and order of composition.
+- [ ] A42 Finite residue rings, units and field classification.
+- [ ] A43 Explicit heat flow on the unit interval.
+- [ ] A44 Two-variable quadratic gradient descent.
+- [ ] A45 Discrete Fourier transforms of sampled cosines.
+- [ ] A46 Seeded Monte Carlo estimation of π.
+- [ ] A47 Orthogonal polynomial projection in L².
 
 ## Per-item protocol
 Inspect source; reproduce failures; preserve failing fixtures; correct; run independent reference and adversarial tests; verify UI and exports; record revision, commands, actual results, limitations and remaining gates. Statuses: open, defect found, corrected pending verification, accepted within documented scope. Any material unresolved correctness defect blocks acceptance. Unsupported operations must fail explicitly. Do not expand scope to avoid closing existing defects.
@@ -251,3 +258,21 @@ All 24 files in [revision a32f403b](https://github.com/rftsystems4ai-afk/Open-Ma
 - **Differential geometry** · The two ellipse presets gave curvature 4 and 1/16 with radii 1/4 and 16. Clicking the profile changed the angle and local geometry together.
 
 No horizontal page overflow appeared at the tested desktop width. These selected interactions leave physical mobile, pixel-level rendering, native file transfer, installation and offline restart checks open.
+
+### A41–A47 · Interactive previews, 28 December 2026
+
+Starting revision [5ec7f497](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/commit/5ec7f4973303b5b60ea900b79ef0153de8be438b). Checks apply to the finite families and parameter ranges below. All acceptance items remain open.
+
+| Tool | Supported scope | Evidence from this pass |
+|---|---|---|
+| A41 Abstract algebra | Eight symmetries of a labelled square. Apply the row first, then the column. | All 64 ordered pairs matched independent rotation and reflection matrices for both orders, vertex locations, inverse and order. |
+| A42 Groups, rings and fields | Addition and multiplication modulo 2 through 12 using representatives from 0 to 11. | 3,168 settings. Direct integer arithmetic checked reductions and products or sums. Multiplication permutations checked units, and field classification agreed with primality. |
+| A43 Heat equation | Sine modes 1–7 with zero boundary conditions. Explicit steps with r from 0.1 through 0.5, four meshes and 0–100 updates. | All 14,140 settings compared to the discrete sine eigenvalue raised to the step count and the continuous heat solution. Error is measured at nodes only. A negative amplification factor can reverse the numerical mode even in the stable range. |
+| A44 Gradient descent | Positive definite two-variable quadratics with integer eigenvalues 1–3, integer starts in [−3,3]² and step sizes 0.1–1. | 57,330 states from 4,410 paths matched independent rational gradient updates through iteration 12. The limiting classification uses the absolute factors on initially active directions. |
+| A45 Fourier transform | Two cosines sampled 32 times. Frequencies 0–32, second amplitude from −2 through 2. Normalised forward transform. | NumPy FFT, reconstruction and mean-square comparisons passed for all 5,445 signals. Independently counted signed bins check coincident frequencies, cancellation, zero and Nyquist. The page withholds discrepancies of 1e−12 or larger in its numerical checks. |
+| A46 Monte Carlo | Deterministic quarter-disk sampling with 100 selectable seeds, up to 4,000 points per seed. | Independent indexed reproduction and integer square-root comparisons checked 400,000 coordinate pairs, cumulative counts and running estimates. This checks reproducibility and counting. Statistical independence and a guaranteed precision are outside scope. |
+| A47 Functional analysis | Projection of a bounded family of polynomials of degree at most six onto Legendre subspaces of degrees 0–6. | 1,225 settings compared with ten-point Gauss–Legendre quadrature and NumPy basis evaluation. Exact rational calculations check every retained orthogonality condition and the energy decomposition. |
+
+Run `python tests/spaces_reference.py` with NumPy, SciPy and Node. Floating comparisons use absolute tolerance 1e−12 and relative tolerance 2e−12. Run `OMRL_FULL=1 node --test tests/*.test.mjs` to include 813 new single-control positions and 1,362 operation-table selections. The page doubles cover invalid input, damaged or incompatible files, and CSV equality after saving and restoring settings. Offline simulation includes the new tools and the manifest check covers 86 paths.
+
+The separate local browser run exited before testing because its Chromium launcher could not find the browser binary. Physical touch, native file transfers, installation and offline restart remain open.

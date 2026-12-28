@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Functional analysis | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/advanced.html">Advanced mathematics</a><a href="./spectrum.html">Fourier transforms</a></nav>
+<header><h1>Functional analysis</h1><p>Project a real polynomial onto a finite-dimensional subspace of L²[−1, 1]. Compare the best approximation in the L² norm with the original function.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<div class="panel"><div class="field"><label for="power">Power p</label>
+<input id="power" type="text" inputmode="numeric" autocomplete="off" aria-label="Power p">
+<input id="powerRange" type="range" step="1" min="0" max="6" aria-label="Power p slider"></div>
+<div class="field"><label for="linear">Linear coefficient</label>
+<input id="linear" type="text" inputmode="text" autocomplete="off" aria-label="Linear coefficient">
+<input id="linearRange" type="range" step="1" min="-2" max="2" aria-label="Linear coefficient slider"></div>
+<div class="field"><label for="constant">Constant term</label>
+<input id="constant" type="text" inputmode="text" autocomplete="off" aria-label="Constant term">
+<input id="constantRange" type="range" step="1" min="-2" max="2" aria-label="Constant term slider"></div>
+<div class="field"><label for="degree">Subspace degree</label>
+<input id="degree" type="text" inputmode="numeric" autocomplete="off" aria-label="Subspace degree">
+<input id="degreeRange" type="range" step="1" min="0" max="6" aria-label="Subspace degree slider"></div>
+</div><div class="actions"><button id="mean">Best constant</button><button id="odd">Odd function</button><button id="match">Exact fit</button><button id="vanish">Zero function</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="detail"></p><p id="formula" class="equation"></p><p id="expression"></p></section>
+<section class="box"><h2>Orthogonal projection</h2><div class="key"><span class="blue">Target f</span><span class="green">Projection g</span></div><svg id="plot" class="chart " role="img" aria-label="Target polynomial and projection"></svg><div class="actions"><button id="less">Lower degree</button><button id="more">Raise degree</button></div><p>The subspace contains all polynomials up to the chosen degree. The power-zero term represents the constant function 1. Coincident curves can overlap.</p></section>
+<section class="box"><h2>Residual f − g</h2><svg id="residual" class="chart " role="img" aria-label="Residual on the same vertical scale"></svg><p>The squared error is the integral of (f − g)² from −1 to 1. It is an integral, without division by the interval length. Projection minimises this error over the subspace. Pointwise errors may still increase.</p></section>
+<section class="box"><h2>Legendre coefficients</h2><p>For the inner product ⟨f,g⟩ = ∫₋₁¹ fg dx, each weight is ⟨f,Pⱼ⟩ / ⟨Pⱼ,Pⱼ⟩. The table gives the full expansion and shows which terms are retained.</p><div class="scroll"><table><thead><tr><th>Basis</th><th>Weight</th><th>Squared norm</th><th>Retained</th></tr></thead><tbody id="rows"></tbody></table></div><p>The exact calculation checks orthogonality of the residual to every retained basis vector and the identity ‖f‖² = ‖g‖² + ‖f − g‖². The plots use decimal samples.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV includes the sampled curves, exact squared error and full basis weights. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {projectionGrid,projection} from './mathematical-engine/models/transforms.mjs';
+import {fraction} from './shared-components/study-view.mjs';
+const defaults={power:4,linear:0,constant:0,degree:2};
+const {load,draw}=setup({module:'projection.html',defaults,limits:projectionGrid,calculate:projection,
+  render(s,r){
+    const signed=x=>(x<0?' − ':' + ')+Math.abs(x);
+    text('answer','Squared L² error = '+fraction(r.error));
+    text('detail','Energy identity · '+fraction(r.energy)+' = '+fraction(r.retained)+' + '+fraction(r.error));
+    text('formula','f(x) = '+(s.power===0?'1':s.power===1?'x':'x^'+s.power)+signed(s.linear)+'x'+signed(s.constant));
+    text('expression','Projection in the Legendre basis · '+(r.terms.filter(t=>t.included&&t.weight[0]).map(t=>'('+fraction(t.weight)+') P'+t.j).join(' + ')||'0'));
+    const m=1.12*Math.max(1,...r.rows.flatMap(row=>row.slice(1).map(Math.abs)));
+    const g=frame(-1,1,-m,m);
+    const curve=(j,c,w)=>g.path(r.rows.map(row=>[row[0],row[j]]),c,w);
+    g.plot('plot',curve(1,blue,5)+curve(2,green,2.5));
+    const h=frame(-1,1,-m,m);
+    h.plot('residual',h.path(r.rows.map(row=>[row[0],row[3]]),amber,3));
+    table('rows',r.terms.map(t=>['P'+t.j,fraction(t.weight),fraction(t.norm),t.included?'Yes':'No']));
+    get('less').disabled=s.degree===0;get('more').disabled=s.degree===6;
+  },
+  csv:(s,r)=>csv(s,['x','target','projection','residual','squared_error',...r.terms.map(t=>'full_weight_P'+t.j)],
+    r.rows.map(row=>[...row,fraction(r.error),...r.terms.map(t=>fraction(t.weight))]))
+});
+presets(load,defaults,{odd:{power:3,degree:2},mean:{power:2,degree:0},match:{power:5,degree:5},vanish:{power:1,linear:-1}});
+stepper('degree',draw,1);
+</script></body></html>
