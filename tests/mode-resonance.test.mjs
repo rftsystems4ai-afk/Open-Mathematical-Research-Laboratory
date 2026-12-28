@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {analyseMode,scanModes,validateModeSpec,validateModeScan} from '../mathematical-engine/models/mode-resonance.mjs?v=91';
+import {analyseMode,scanModes,validateModeSpec,validateModeScan} from '../mathematical-engine/models/mode-resonance.mjs?v=92';
 const spec=(matrix,period=1,parameters={},background)=>({matrix,period,parameters,...(background?{background}:{})});
 const near=(a,b,tol=1e-8)=>assert.ok(Math.abs(a-b)<=tol*Math.max(1,Math.abs(b)),a+' versus '+b);
 let r=analyseMode(spec([['-0.2']],2),{steps:80});

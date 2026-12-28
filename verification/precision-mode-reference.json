@@ -1,0 +1,10 @@
+{
+  "configurations": 48,
+  "checks": 216,
+  "failures": [],
+  "maximum_matrix_absolute_error": 2.1279644712990375e-11,
+  "maximum_growth_absolute_error": 1.7001955399109647e-11,
+  "certified_affine_checks": 13408,
+  "adaptive_subdivisions": 1530,
+  "reference": "SciPy DOP853 on each knot interval, independent direct affine interpolation, SciPy eigenvalues. 32 correlated systems including dependent denominator and curved exponential path; eight same-path and eight changed-path two-table comparisons."
+}

@@ -1,9 +1,9 @@
-import * as modeEngine from '../mathematical-engine/models/mode-resonance.mjs?v=91';
+import * as modeEngine from '../mathematical-engine/models/mode-resonance.mjs?v=92';
 import {representable} from '../mathematical-engine/parser/arithmetic.mjs';
-import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=91';
+import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=92';
 
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
-const fields=['matrix','parameters','period','background','modeMin','modeMax','modeCount','steps','tolerance','unitMargin'];
+const fields=['matrix','parameters','period','background','comparisonBackground','modeMin','modeMax','modeCount','steps','tolerance','unitMargin'];
 const controls=['modeMin','modeMax','modeCount','steps','tolerance','unitMargin'];
 const set=(id,value)=>{$(id).textContent=String(value)};
 const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -31,11 +31,12 @@ function parseSpec(){
   parameters[name]=number(line.slice(i+1),'Parameter '+name);
  }
  const spec={matrix,parameters,period:number($('period').value,'Period')};
- const rows=lines($('background').value);
- if(rows.length){
+ for(const id of ['background','comparisonBackground']){
+  const rows=lines($(id).value);
+  if(!rows.length)continue;
   const header=rows.shift().replace(/^\uFEFF/,'').split(',').map(x=>x.trim());
   if(header[0]!=='t'||header.length<2||header.slice(1).some(x=>!nameRE.test(x))||new Set(header).size!==header.length)throw Error('Background header must be t followed by distinct variable names.');
-  spec.background={names:header.slice(1),rows:rows.map((r,i)=>{const cells=r.split(',');if(cells.length!==header.length)throw Error('Background row '+(i+1)+': incorrect number of columns.');return cells.map(x=>number(x,'Background row '+(i+1)))})};
+  spec[id]={names:header.slice(1),rows:rows.map((r,i)=>{const cells=r.split(',');if(cells.length!==header.length)throw Error('Background row '+(i+1)+': incorrect number of columns.');return cells.map(x=>number(x,'Background row '+(i+1)))})};
  }
  return spec;
 }
@@ -52,13 +53,13 @@ function validateControls(o){
  return {modes,steps,tolerance,unitMargin};
 }
 function validateSpec(spec,settings){
- if(!obj(spec)||Object.keys(spec).some(k=>!['matrix','parameters','period','background'].includes(k))||!Array.isArray(spec.matrix)||!spec.matrix.length||spec.matrix.length>8||
+ if(!obj(spec)||Object.keys(spec).some(k=>!['matrix','parameters','period','background','comparisonBackground'].includes(k))||!Array.isArray(spec.matrix)||!spec.matrix.length||spec.matrix.length>8||
    spec.matrix.some(r=>!Array.isArray(r)||r.length!==spec.matrix.length||r.some(v=>typeof v!=='string'||!v.trim()||v.length>512))||!obj(spec.parameters)||
    Object.entries(spec.parameters).some(([k,v])=>!nameRE.test(k)||typeof v!=='number'||!Number.isFinite(v))||typeof spec.period!=='number'||!(spec.period>0)||!Number.isFinite(spec.period))throw Error('Invalid square matrix, parameters or period.');
  if(spec.background!==undefined&&(!obj(spec.background)||Object.keys(spec.background).some(k=>!['names','rows'].includes(k))||
    !Array.isArray(spec.background.names)||!Array.isArray(spec.background.rows)||spec.background.names.some(x=>typeof x!=='string'||!nameRE.test(x))||
    spec.background.rows.some(r=>!Array.isArray(r)||r.length!==spec.background.names.length+1||r.some(v=>typeof v!=='number'||!Number.isFinite(v)))))throw Error('Invalid sampled background.');
- return modeEngine.validateModeScan(spec,settings).spec;
+ return spec.comparisonBackground?modeEngine.validateBackgroundComparison(spec,settings).spec:modeEngine.validateModeScan(spec,settings).spec;
 }
 function inputs(){
  const options=controlValues(),settings=validateControls(options);
@@ -68,14 +69,14 @@ function printSpec(spec){
  $('matrix').value=spec.matrix.map(r=>r.join(',')).join('\n');
  $('parameters').value=Object.entries(spec.parameters).map(([k,v])=>k+'='+v).join('\n');
  $('period').value=String(spec.period);
- $('background').value=spec.background?['t,'+spec.background.names.join(','),...spec.background.rows.map(r=>r.join(','))].join('\n'):'';
+ for(const id of ['background','comparisonBackground'])$(id).value=spec[id]?['t,'+spec[id].names.join(','),...spec[id].rows.map(r=>r.join(','))].join('\n'):'';
 }
 function writeInputs(spec,options){printSpec(spec);for(const id of controls)$(id).value=options[id]}
 function busy(b){$('cancelRun').disabled=!b;$('run').disabled=b}
 function clear(message='Inputs changed. Compute a new scan.'){
  if(activeWorker){activeWorker.terminate();activeWorker=null}revision++;current=null;busy(false);
  $('results').hidden=true;$('matrixDetail').hidden=true;
- for(const id of ['summary','legend','modeDetail','coefficientDetail','participationDetail','matrixStatus','status','error','portableStatus'])set(id,'');
+ for(const id of ['summary','legend','modeDetail','coefficientDetail','backgroundComparisonDetail','participationDetail','matrixStatus','status','error','portableStatus'])set(id,'');
  for(const id of ['plot','modeRows','inspectMode','matrixHead','matrixRows'])$(id).replaceChildren();
  set('status',message);
 }
@@ -126,7 +127,9 @@ function selected(){
  if(!current)return;const r=current.results[Number($('inspectMode').value)];if(!r)return;
  set('modeDetail','k = '+fmt(r.mode)+' · '+r.status+' · '+classification(r)+'. '+(r.reason??'')+' '+(r.periodicity?.reason??'')+' Eigenvalues are shown as (real, imaginary) pairs when available. '+(Number.isFinite(r.maxColumnAmplification)?'Largest coordinate-direction amplification: '+fmt(r.maxColumnAmplification)+'. ':'')+' Matrix steps: '+fmt(r.coarseSteps)+' coarse / '+fmt(r.fineSteps)+' refined.');
  const c=r.coefficientResolution;
- set('coefficientDetail',c?'Coefficient-range resolution: '+c.status+'. Refined maximum unseen-row contribution '+fmt(c.fine?.maxUnseenContribution)+'; accumulated unseen contribution '+fmt(c.fine?.sumUnseenContribution)+'. This is a screening estimate, not a certified error bound.':'Coefficient-range diagnostics unavailable.');
+ set('coefficientDetail',c?'Coefficient-range resolution: '+c.status+'. Refined maximum unseen-row contribution '+fmt(c.fine?.maxUnseenContribution)+'; accumulated unseen contribution '+fmt(c.fine?.sumUnseenContribution)+' (legacy box screen '+fmt(c.fine?.legacySumUnseenContribution)+'). Outward affine-path checks '+fmt(c.fine?.precisionRangeChecks)+', adaptive subdivisions '+fmt(c.fine?.precisionSubdivisions)+', legacy fallbacks '+fmt(c.fine?.precisionRangeFallbacks)+'. '+c.backgroundScope+' This is a screening estimate, not a certified integration error bound.':'Coefficient-range diagnostics unavailable.');
+ const bc=r.backgroundComparison,meta=current.backgroundComparison;
+ set('backgroundComparisonDetail',bc?'Background comparison: '+bc.status+'. Table rows '+meta.originalRows+' / '+meta.comparisonRows+'; exact common knots '+meta.exactMatchingKnots+'; shared-knot relative mismatch '+fmt(meta.sharedKnotRelativeMismatch)+'. Between-table relative map difference '+fmt(bc.betweenTableRelativeMatrixDifference)+'; individual RK refinements '+fmt(bc.originalStepRefinement)+' / '+fmt(bc.comparisonStepRefinement)+'. Growth estimates before joint screen '+fmt(bc.originalGrowth)+' / '+fmt(bc.comparisonGrowth)+'. '+bc.reason:'No second background table supplied; interpolation error relative to a generating trajectory is not estimated.');
  const leading=r.leadingModes??[];
  if(leading.length){set('participationDetail','Resolved simple leading right-eigenvector coordinate weights (squared normalized magnitudes, basis/unit dependent, not energy): '+leading.map(v=>'multiplier ('+v.eigenvalue.map(fmt).join(', ')+'), ['+v.squaredMagnitudes.map((w,i)=>'coordinate '+i+': '+fmt(w)).join('; ')+']').join(' · ')+'.')}
  else set('participationDetail','Leading simple eigenvector weights withheld or unavailable. Repeated or ill-conditioned modes are not assigned invented coordinate weights.');
@@ -141,7 +144,7 @@ function selected(){
 function render(output){
  if(!obj(output)||!Array.isArray(output.results)||!output.results.length)throw Error('No mode results returned.');
  current=output;const r=output.results,counts={};r.forEach(x=>counts[x.status]=(counts[x.status]??0)+1);
- set('summary',r.length+' sampled modes · '+Object.entries(counts).map(([k,v])=>v+' '+k).join(' · ')+'. These are numerical diagnostics; no unsampled mode is classified.');
+ set('summary',r.length+' sampled modes'+(output.backgroundComparison?' (two-table comparison)':'')+' · '+Object.entries(counts).map(([k,v])=>v+' '+k).join(' · ')+'. These are numerical diagnostics; no unsampled mode is classified.');
  $('modeRows').replaceChildren(...r.map(x=>row([x.mode,x.status+' / '+classification(x),x.spectralRadius,x.growth,x.maxColumnAmplification,spectralText(x),x.relativeRefinementDifference,periodicity(x),x.reason??''])));
  $('inspectMode').replaceChildren();r.forEach((x,i)=>{const o=el('option','k = '+fmt(x.mode)+' · '+x.status);o.value=String(i);$('inspectMode').append(o)});$('inspectMode').value='0';
  chart(r);$('results').hidden=false;selected();
@@ -150,7 +153,7 @@ function run(){
  clear('Validating scan inputs…');
  try{
   const {spec,settings}=inputs(),token=revision;
-  activeWorker=new Worker(new URL('./mode-resonance-worker.mjs?v=91',import.meta.url),{type:'module'});busy(true);set('status','Computing locally. Cancel at any time without losing settings.');
+  activeWorker=new Worker(new URL('./mode-resonance-worker.mjs?v=92',import.meta.url),{type:'module'});busy(true);set('status','Computing locally. Cancel at any time without losing settings.');
   activeWorker.onmessage=e=>{if(token!==revision)return;activeWorker?.terminate();activeWorker=null;busy(false);
    if(!e.data.ok){set('error',e.data.error);set('status','Calculation withheld.');return}
    try{render(e.data.output);set('status','Scan complete. Inspect the per-mode numerical limitations.')}catch(err){clear('Could not display scan.');set('error',err.message)}
@@ -178,7 +181,7 @@ function cancelPending(){fileRevision++;$('pending').hidden=true;try{sessionStor
 async function restore(file,home=false){
  if(!file)return;const pick=++fileRevision,start=revision,active=()=>pick===fileRevision&&start===revision;
  try{
-  if(file.size>1000000)throw Error('Select a mode resonance settings file up to 1 MB.');
+  if(file.size>2000000)throw Error('Select a mode resonance settings file up to 2 MB.');
   const {work,integrity}=await unseal(await file.text());if(!active())return;
   if(integrity!=='checksum-matched'||work.kind!=='experiment'||work.payload.module!=='mode-resonance.html')throw Error('Choose a checksummed Mode Resonance settings file.');
   const s=work.payload.state;if(!obj(s)||s.schema!==1||!obj(s.spec)||!obj(s.controls)||Object.keys(s).length!==3)throw Error('Unsupported mode resonance settings schema.');

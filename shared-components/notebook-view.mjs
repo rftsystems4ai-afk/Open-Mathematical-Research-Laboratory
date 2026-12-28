@@ -1,6 +1,6 @@
-import {recognise} from '../mathematical-engine/storage/portable.mjs?v=91';
-import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=91';
-import {modes,assessments,fields,visibleFields,emptyDraft,upgradeNotebook,hasWork,entryFromDraft,mergeNotebook,importAttachment,draftText,notebookFilename} from '../mathematical-engine/storage/notebook.mjs?v=91';
+import {recognise} from '../mathematical-engine/storage/portable.mjs?v=92';
+import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=92';
+import {modes,assessments,fields,visibleFields,emptyDraft,upgradeNotebook,hasWork,entryFromDraft,mergeNotebook,importAttachment,draftText,notebookFilename} from '../mathematical-engine/storage/notebook.mjs?v=92';
 
 const $=id=>document.getElementById(id);
 const oldKey='omrl-notebook-v1',key='omrl-notebook-v2';

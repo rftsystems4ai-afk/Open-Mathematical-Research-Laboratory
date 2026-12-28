@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import {prepareSystem} from '../mathematical-engine/models/coupled-system.mjs?v=91';
-import {analyseVariationalReturn} from '../mathematical-engine/models/variational-return.mjs?v=91';
+import {prepareSystem} from '../mathematical-engine/models/coupled-system.mjs?v=92';
+import {analyseVariationalReturn} from '../mathematical-engine/models/variational-return.mjs?v=92';
 function scalar(rate,initial=0,profile='browser'){return prepareSystem({nodeFields:['x'],edgeFields:[],nodes:[[initial]],edges:[],parameters:{},nodeRates:{x:rate},edgeRates:{},fluxes:{}},{profile})}
 for(const a of [-.5,.3]){
  const r=analyseVariationalReturn(scalar(a+'*x'),{period:1,steps:100});

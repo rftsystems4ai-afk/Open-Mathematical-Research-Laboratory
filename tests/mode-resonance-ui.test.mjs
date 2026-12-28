@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {load,get,download} from './page-fixture.mjs';
-import {scanModes} from '../mathematical-engine/models/mode-resonance.mjs?v=91';
-import {seal} from '../mathematical-engine/storage/integrity.mjs?v=91';
+import {scanModes,compareModeBackgrounds} from '../mathematical-engine/models/mode-resonance.mjs?v=92';
+import {seal} from '../mathematical-engine/storage/integrity.mjs?v=92';
 let pending;
 globalThis.Worker=class{
  postMessage(data){this.data=data;pending=this}
  terminate(){this.terminated=true}
- complete(){let result;try{result={ok:true,output:scanModes(this.data.spec,this.data.settings)}}catch(e){result={ok:false,error:e.message}}this.onmessage({data:result})}
+ complete(){let result;try{result={ok:true,output:this.data.spec.comparisonBackground?compareModeBackgrounds(this.data.spec,this.data.settings):scanModes(this.data.spec,this.data.settings)}}catch(e){result={ok:false,error:e.message}}this.onmessage({data:result})}
 };
 const example={matrix:[['k-1','0'],['0','-1']],parameters:{},period:1};
 const controls={modeMin:'0',modeMax:'2',modeCount:'3',steps:'40',tolerance:'0.00001',unitMargin:'0.0001'};
@@ -20,7 +20,7 @@ function preset(name){get('preset').value=name;get('loadPreset').click()}
 function row(i){return get('modeRows').children[i].children.map(c=>c.textContent)}
 test('Actual mode worker wrapper returns the same scan output',async()=>{
  let response;globalThis.self={postMessage:o=>response=o};
- await import('../shared-components/mode-resonance-worker.mjs?v=91');
+ await import('../shared-components/mode-resonance-worker.mjs?v=92');
  const settings={modes:[0,1,2],steps:40,tolerance:1e-5,unitMargin:1e-4};
  self.onmessage({data:{spec:example,settings}});assert.equal(response.ok,true);assert.deepEqual(response.output,scanModes(example,settings));
  self.onmessage({data:{spec:{},settings}});assert.equal(response.ok,false);
@@ -47,6 +47,11 @@ test('Mode resonance UI computation, gaps, exports, checksum restoration, and ca
  assert.equal(get('plot').children.filter(e=>e.points!==undefined).length,0,'isolated resolved endpoints must not be connected across gap');
  // Background interpolation, including exact closed endpoints, exercises real engine.
  preset('background');get('modeCount').value='3';run();const bg=JSON.parse(await download('exportResult'));assert.equal(bg.spec.background.rows.length,5);assert.ok(bg.results.some(r=>r.periodicity.status==='sampled-consistent'));
+ // Independent denser background comparison retains individual maps but withholds joint spectrum.
+ get('matrix').value='b-1';get('background').value='t,b\n0,0\n1,0';get('comparisonBackground').value='t,b\n0,0\n0.5,1\n1,0';get('comparisonBackground').oninput();get('modeCount').value='1';run();
+ assert.match(get('summary').textContent,/1 withheld/);assert.match(get('backgroundComparisonDetail').textContent,/between-table/i);assert.equal(row(0)[3],'—');
+ const comparison=JSON.parse(await download('exportResult'));assert.equal(comparison.backgroundComparison.originalResults[0].status,'resolved');assert.equal(comparison.results[0].growth,null);
+ const twoTableSaved=await download('saveWork');assert.match(twoTableSaved,/comparisonBackground/);
  // Late worker callbacks after cancellation or editing cannot reanimate old results.
  preset('constant');get('run').click();const old=pending;get('cancelRun').click();old.complete();assert.match(get('status').textContent,/cancelled/);assert.equal(get('results').hidden,true);
  get('run').click();const old2=pending;get('modeMax').value='3';get('modeMax').oninput();old2.complete();assert.equal(get('results').hidden,true);

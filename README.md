@@ -15,3 +15,7 @@ Free open-source mathematical research laboratory for discovery, experimentation
 
 - [Mode & Resonance Explorer](mode-resonance.html): time-dependent linear matrix systems, background interpolation, resolved multiplier and mode scans.
 - Coupled Systems Laboratory: independent endpoint contributions, optional global mean-zero projection, analytic variational and explicit relative returns. See [mode and variational methods](MODE-AND-VARIATIONAL-RESEARCH.md).
+
+### Precision and background sensitivity
+
+The [Precision Enclosure Laboratory](precision-enclosure.html) exposes outward rational and exponential fixed-point intervals, conservative cancellation retries, and dependent affine-path ranges. The Mode & Resonance Explorer can compare two separately supplied background tables. See [methods, sources and limits](PRECISION-AND-RESOLUTION.md).

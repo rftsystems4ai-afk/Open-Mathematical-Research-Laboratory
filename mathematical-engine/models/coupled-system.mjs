@@ -1,7 +1,8 @@
 // Generic graph-coupled initial-value problems. Uses the existing expression
 // parser; no code execution and no claim of validated/stiff integration.
-import {compile} from '../parser/expression.mjs?v=91';
-import {graphExactJacobian,graphLinearisation} from './rational-jacobian.mjs?v=91';
+import {compile} from '../parser/expression.mjs?v=92';
+import {allowPrecisionCancellation} from '../parser/precision-fallback.mjs';
+import {graphExactJacobian,graphLinearisation} from './rational-jacobian.mjs?v=92';
 import {number as rationalNumber} from '../parser/arithmetic.mjs';
 
 export const SYSTEM_LIMITS=Object.freeze({
@@ -49,7 +50,7 @@ function formulas(map,fields,scope,label){
     const src=own(map,name)?map[name]:'0';
     if(typeof src!=='string'||!src.trim()||src.length>512)fail('Invalid '+label+' formula for '+name+'.');
     let e;
-    try{e=compile(src)}catch(err){fail(label+' '+name+': '+err.message)}
+    try{e=allowPrecisionCancellation(compile(src),src)}catch(err){fail(label+' '+name+': '+err.message)}
     const bad=e.variables.find(v=>!scope.has(v));
     if(bad!==undefined)fail(label+' '+name+': unavailable variable '+bad+'.');
     return [name,{source:src,engine:e,zero:e.exactValue==='0'}];

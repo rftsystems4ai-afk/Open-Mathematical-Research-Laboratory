@@ -1,6 +1,6 @@
 // Model Investigation Studio. Freeze candidate predictions before revealing outcomes.
 // A local checksum is a consistency check, not trusted time, identity or proof.
-import {compile} from '../parser/expression.mjs?v=91';
+import {compile} from '../parser/expression.mjs?v=92';
 import {representable} from '../parser/arithmetic.mjs';
 import {sum} from '../parser/sampling.mjs';
 import {calculateFit,parseData} from './model-fit.mjs?v=87';

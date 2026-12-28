@@ -74,7 +74,7 @@ export function graphLinearisation(ctx,t,y,override){
   if(exact.ok){const rows=sparse(exact.matrix);return {...exact,rows,dimension:d,nonzeros:rows.reduce((p,r)=>p+r.length,0),method:'exact-rational'}}
  }
  const raw=Array.from({length:d},()=>new Map());
- let work=0,transcendental=false;
+ let work=0,transcendental=false,validatedPrecisionFallbacks=0;
  const add=(i,j,v)=>{
   if(!Number.isFinite(v))throw Error('Analytic derivative is nonfinite.');
   if(v===0)return;
@@ -91,6 +91,7 @@ export function graphLinearisation(ctx,t,y,override){
    const p=formula.engine.smoothPartials(bindings,keys);
    if(!p.ok)derivativeError(p);formulaValue(p.value);
    if(p.method!=='exact-rational')transcendental=true;
+   if(p.method==='validated-precision-cancellation')validatedPrecisionFallbacks++;
    for(const [row,sign] of targets)for(let j=0;j<keys.length;j++)add(row,indices[j],sign*p.partials[keys[j]]);
   });
   const J=raw.map(row=>new Map([...row].map(([j,p])=>[j,resolvedSum(p)]).filter(([,v])=>v!==0)));
@@ -107,7 +108,7 @@ export function graphLinearisation(ctx,t,y,override){
   }
   const rows=J.map(row=>[...row].sort((a,b)=>a[0]-b[0]));
   const out={ok:true,dimension:d,rows,nonzeros:rows.reduce((s,r)=>s+r.length,0),
-    method:transcendental?'analytic-chain-rule':'analytic-rounded-exact-partials',work,
+    method:transcendental?'analytic-chain-rule':'analytic-rounded-exact-partials',work,validatedPrecisionFallbacks,
     limitations:'Point derivative assembled numerically; no certified enclosure or stability proof.'};
   if(d<=L.exactDimension)out.matrix=J.map(row=>Array.from({length:d},(_,j)=>row.get(j)??0));
   return out;

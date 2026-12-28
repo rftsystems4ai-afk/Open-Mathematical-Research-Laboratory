@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {load,get,download} from './page-fixture.mjs';
-import {seal} from '../mathematical-engine/storage/integrity.mjs?v=91';
-import {exampleSystem} from '../mathematical-engine/models/coupled-system.mjs?v=91';
-import {runResearchAction} from '../mathematical-engine/models/coupled-system-workflow.mjs?v=91';
-import {emptyDraft,entryFromDraft} from '../mathematical-engine/storage/notebook.mjs?v=91';
+import {seal} from '../mathematical-engine/storage/integrity.mjs?v=92';
+import {exampleSystem} from '../mathematical-engine/models/coupled-system.mjs?v=92';
+import {runResearchAction} from '../mathematical-engine/models/coupled-system-workflow.mjs?v=92';
+import {emptyDraft,entryFromDraft} from '../mathematical-engine/storage/notebook.mjs?v=92';
 let worker;
 globalThis.Worker=class{postMessage(data){this.data=data;worker=this}terminate(){}complete(){this.onmessage({data:{ok:true,output:runResearchAction(this.data.spec,this.data.action,this.data.options)}})}};
 const storage=new Map();globalThis.sessionStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};

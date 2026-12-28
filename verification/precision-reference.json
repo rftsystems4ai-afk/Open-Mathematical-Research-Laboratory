@@ -1,0 +1,16 @@
+{
+  "cases": 755,
+  "checks": 7595,
+  "by_kind": {
+    "point": 200,
+    "partials": 800,
+    "box": 3840,
+    "line": 2720,
+    "exp-cancellation": 26,
+    "exp-endpoints": 9
+  },
+  "rounded_values_checked": 1014,
+  "max_relative_point_enclosure_width": "3.9485258375474000691232433956484078190663306839390142089987569097858472555468513043770280412646157918458715670185396445636804795799562529779699878717932698971083346831564403062150416597216040504036982383695431053638458251953125e-93",
+  "failures": [],
+  "reference": "mpmath 270 decimal digits; independently expressed formulas, derivatives and finite sampled box/line points; not a proof by sampling."
+}

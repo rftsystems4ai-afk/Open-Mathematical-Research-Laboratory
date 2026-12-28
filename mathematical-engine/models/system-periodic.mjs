@@ -1,8 +1,8 @@
 // General numerical periodic-return diagnostic for a prepared coupled system.
 // Closure, derivative refinement and spectral margins are numerical evidence only.
-import {integrate,SYSTEM_LIMITS} from './coupled-system.mjs?v=91';
+import {integrate,SYSTEM_LIMITS} from './coupled-system.mjs?v=92';
 import {spectral3} from '../linear/decomposition.mjs';
-import {numericalJacobian} from './system-stability.mjs?v=91';
+import {numericalJacobian} from './system-stability.mjs?v=92';
 export const PERIODIC_LIMITS=Object.freeze({dimension:16,steps:Math.floor(SYSTEM_LIMITS.steps/2),stageEvaluations:600000,expressionWork:30000000});
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
 const vec=v=>Array.isArray(v)&&Array.from(v).every(finite);

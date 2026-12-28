@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {compile} from '../mathematical-engine/parser/expression.mjs';
-import {prepareSystem} from '../mathematical-engine/models/coupled-system.mjs?v=91';
+import {prepareSystem} from '../mathematical-engine/models/coupled-system.mjs?v=92';
 let seed=202612281732;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed};const r=()=>rand()%9-4;
 let compares=0;
 for(let k=0;k<200;k++){

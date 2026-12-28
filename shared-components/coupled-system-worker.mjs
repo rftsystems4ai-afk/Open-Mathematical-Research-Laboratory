@@ -1,4 +1,4 @@
-import {runResearchAction} from '../mathematical-engine/models/coupled-system-workflow.mjs?v=91';
+import {runResearchAction} from '../mathematical-engine/models/coupled-system-workflow.mjs?v=92';
 self.onmessage=event=>{
  const {spec,action,options}=event.data;
  try{self.postMessage({ok:true,output:runResearchAction(spec,action,options)})}

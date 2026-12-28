@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {load,get,download} from './page-fixture.mjs';
-import {seal} from '../mathematical-engine/storage/integrity.mjs?v=91';
+import {seal} from '../mathematical-engine/storage/integrity.mjs?v=92';
 const E=(expression,bindings={})=>({expression,bindings});
 function select(file){get('portableLoad').files=[file];return get('portableLoad').onchange()}
 function file(text){return new File([text],'synthetic.json')}

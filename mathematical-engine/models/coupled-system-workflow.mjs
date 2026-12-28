@@ -1,9 +1,9 @@
-import {prepareSystem,integrate,compareRefinement} from './coupled-system.mjs?v=91';
-import {findEquilibrium,localStability,continueEquilibria} from './system-stability.mjs?v=91';
-import {analysePeriodicOrbit} from './system-periodic.mjs?v=91';
-import {evaluateObservables} from './system-observables.mjs?v=91';
-import {analyseVariationalReturn} from './variational-return.mjs?v=91';
-import {runPerturbationCampaign} from './system-perturbation.mjs?v=91';
+import {prepareSystem,integrate,compareRefinement} from './coupled-system.mjs?v=92';
+import {findEquilibrium,localStability,continueEquilibria} from './system-stability.mjs?v=92';
+import {analysePeriodicOrbit} from './system-periodic.mjs?v=92';
+import {evaluateObservables} from './system-observables.mjs?v=92';
+import {analyseVariationalReturn} from './variational-return.mjs?v=92';
+import {runPerturbationCampaign} from './system-perturbation.mjs?v=92';
 export function runResearchAction(spec,action,options={},profile='browser') {
  const system=prepareSystem(spec,{profile}), base={profile:system.profile,spec:system.spec,labels:system.labels,initial:system.initial,autonomous:system.autonomous,action,settings:options}; 
  const {observables,...calculationOptions}=options;

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import {compile} from '../mathematical-engine/parser/expression.mjs?v=91';
-import {encloseRationalBox} from '../mathematical-engine/models/rational-enclosure.mjs?v=91';
+import {compile} from '../mathematical-engine/parser/expression.mjs?v=92';
+import {encloseRationalBox} from '../mathematical-engine/models/rational-enclosure.mjs?v=92';
 const run=(expression,bindings={})=>encloseRationalBox({expression,bindings});
 function yes(expression,bindings,a,b,sign){
  const r=run(expression,bindings);assert.equal(r.ok,true,JSON.stringify(r));

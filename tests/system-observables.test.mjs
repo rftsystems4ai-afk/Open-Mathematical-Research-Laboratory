@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import {prepareSystem,integrate,exampleSystem,periodicRingEdges} from '../mathematical-engine/models/coupled-system.mjs?v=91';
-import {evaluateObservables} from '../mathematical-engine/models/system-observables.mjs?v=91';
+import {prepareSystem,integrate,exampleSystem,periodicRingEdges} from '../mathematical-engine/models/coupled-system.mjs?v=92';
+import {evaluateObservables} from '../mathematical-engine/models/system-observables.mjs?v=92';
 const close=(a,b,tol=1e-12)=>assert.ok(Math.abs(a-b)<=tol*Math.max(1,Math.abs(b)),a+' != '+b);
 const s=prepareSystem(exampleSystem('diffusion')),r=integrate(s,{duration:1,steps:100,sampleEvery:10});
 const total=evaluateObservables(s,r,[{name:'Mass',node:'u',edge:'0',rateNode:'0'},{name:'Zero',node:'0',edge:'0'}]);

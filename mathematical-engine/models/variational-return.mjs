@@ -1,6 +1,6 @@
 // Numerical variational integration and explicitly supplied rotation-corrected
 // return maps. No claim of exact periodicity, equivariance or nonlinear stability.
-import {analyseModeSpectrum} from '../linear/mode-spectrum.mjs?v=91';
+import {analyseModeSpectrum} from '../linear/mode-spectrum.mjs?v=92';
 export const VARIATIONAL_LIMITS=Object.freeze({browserDimension:24,headlessDimension:160,browserWork:30000000,headlessWork:1200000000,browserSteps:1000,headlessSteps:3000});
 const finite=Number.isFinite;
 const norm=v=>{let m=0;for(const x of v)m=Math.max(m,Math.abs(x));return m};

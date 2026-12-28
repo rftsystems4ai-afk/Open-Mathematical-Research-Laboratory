@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import {prepareSystem,prepareHeadlessSystem,integrate,periodicRingEdges,SYSTEM_LIMITS} from '../mathematical-engine/models/coupled-system.mjs?v=91';
-import {GRAPH_LINEARISATION_LIMITS} from '../mathematical-engine/models/rational-jacobian.mjs?v=91';
+import {prepareSystem,prepareHeadlessSystem,integrate,periodicRingEdges,SYSTEM_LIMITS} from '../mathematical-engine/models/coupled-system.mjs?v=92';
+import {GRAPH_LINEARISATION_LIMITS} from '../mathematical-engine/models/rational-jacobian.mjs?v=92';
 const near=(a,b,t=1e-11)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),a+' != '+b);
 const basic=()=>({nodeFields:['u'],edgeFields:[],nodes:[[1],[0],[-1]],edges:periodicRingEdges(3),parameters:{},nodeRates:{},edgeRates:{},fluxes:{u:'w*(a_u-b_u)'}});
 const old=prepareSystem(basic());

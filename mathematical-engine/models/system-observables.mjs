@@ -1,8 +1,8 @@
 // Generic local observable and rate sums on stored graph trajectories.
 // This is a numerical diagnostic, not a conservation theorem or error bound.
-import {compile} from '../parser/expression.mjs?v=91';
+import {compile} from '../parser/expression.mjs?v=92';
 import {sum} from '../parser/sampling.mjs';
-import {prepareSystem,SYSTEM_PROFILES} from './coupled-system.mjs?v=91';
+import {prepareSystem,SYSTEM_PROFILES} from './coupled-system.mjs?v=92';
 
 export const OBSERVABLE_LIMITS=Object.freeze({definitions:8,errorsPerDefinition:100,expressionLength:512});
 const L=OBSERVABLE_LIMITS;

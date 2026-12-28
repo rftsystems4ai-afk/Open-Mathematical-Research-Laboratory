@@ -1,7 +1,10 @@
 // Finite-time linear matrix evolution, sampled mode scans and conditional
 // periodic-return diagnostics. No claim of a global spectrum or stability proof.
-import {compile} from '../parser/expression.mjs?v=91';
-import {analyseModeSpectrum} from '../linear/mode-spectrum.mjs?v=91';
+import {compile} from '../parser/expression.mjs?v=92';
+import {compilePrecision} from '../parser/precision-enclosure.mjs';
+import {decimal,op} from '../parser/arithmetic.mjs';
+import {allowPrecisionCancellation} from '../parser/precision-fallback.mjs';
+import {analyseModeSpectrum} from '../linear/mode-spectrum.mjs?v=92';
 
 export const MODE_LIMITS=Object.freeze({dimension:8,parameters:12,backgroundNames:8,backgroundRows:4001,steps:1000,modes:128,
  periodMin:1e-12,periodMax:1e6,maxMode:1e6,maxValue:1e100,
@@ -42,15 +45,16 @@ function prepare(input){
  const bg=background(input.background,input.period,Object.keys(parameters));
  const scope=new Set(['t','k',...Object.keys(parameters),...(bg?.names??[])]);
  const compiled=input.matrix.map((r,i)=>r.map((src,j)=>{
-  let engine;try{engine=compile(src)}catch(e){fail('Matrix entry '+(i+1)+','+(j+1)+': '+e.message)}
+  let engine;try{engine=allowPrecisionCancellation(compile(src),src)}catch(e){fail('Matrix entry '+(i+1)+','+(j+1)+': '+e.message)}
   const bad=engine.variables.find(k=>!scope.has(k));if(bad!==undefined)fail('Unavailable variable '+bad+' at matrix entry '+(i+1)+','+(j+1)+'.');
-  return {engine,source:src,constant:engine.variables.length===0,value:engine.variables.length===0?bounded(engine.evaluate(),'Constant matrix entry'):null};
+  let precise=null;try{precise=compilePrecision(src)}catch{}
+  return {engine,precise,source:src,constant:engine.variables.length===0,value:engine.variables.length===0?bounded(engine.evaluate(),'Constant matrix entry'):null};
  }));
  const usesTime=compiled.some(r=>r.some(e=>e.engine.variables.includes('t')));
  const usesBackground=compiled.some(r=>r.some(e=>e.engine.variables.some(k=>bg?.names.includes(k))));
  const evalCost=compiled.reduce((sum,r)=>sum+r.filter(e=>!e.constant).length,0);
  const expressionCost=compiled.reduce((sum,r)=>sum+r.reduce((v,e)=>v+(e.constant?0:e.source.length),0),0);
- return {spec:{matrix:input.matrix.map(r=>[...r]),parameters:{...parameters},...(bg?{background:bg}:{}),period:input.period},
+ return {precisionBudget:{remaining:160000},spec:{matrix:input.matrix.map(r=>[...r]),parameters:{...parameters},...(bg?{background:bg}:{}),period:input.period},
   n,bg,compiled,usesTime,usesBackground,evalCost,expressionCost};
 }
 function optionsFor(o,scan){
@@ -162,19 +166,71 @@ function product(A,Y){
  }));
 }
 function combine(Y,K,h){return Y.map((r,i)=>r.map((v,j)=>bounded(v+h*K[i][j],'RK4 stage')))}
+// Exact decimal-rational affine interpolation for a segment lying between
+// table knots. This encloses the *prescribed interpolant*, not the unknown
+// trajectory that produced the table.
+const rational=x=>decimal(String(x));
+const lerp=(a,b,t)=>op('+',a,op('*',t,op('-',b,a)));
+function affineBindings(ctx,k,a,b){
+ const result={t:[rational(a),rational(b)],k:[rational(k),rational(k)]};
+ for(const [name,v] of Object.entries(ctx.spec.parameters))result[name]=[rational(v),rational(v)];
+ if(ctx.usesBackground){
+  const rows=ctx.bg.rows;let l=0,h=rows.length-1;
+  while(h-l>1){const m=(l+h)>>1;if(rows[m][0]<=a)l=m;else h=m}
+  const lo=rows[l],hi=rows[h];
+  if(a<lo[0]||b>hi[0])fail('Certified affine screen requires one background knot interval.');
+  const d=op('-',rational(hi[0]),rational(lo[0])),ratio=t=>op('/',op('-',rational(t),rational(lo[0])),d);
+  const fa=ratio(a),fb=ratio(b);
+  for(let j=0;j<ctx.bg.names.length;j++){const x=rational(lo[j+1]),y=rational(hi[j+1]);result[ctx.bg.names[j]]=[lerp(x,y,fa),lerp(x,y,fb)];}
+ }
+ return result;
+}
+function certifiedPathRange(ctx,e,path,smin,smax,diagnostic){
+ const v=Object.fromEntries(e.precise.variables.map(n=>[n,path[n]]));
+ function enclose(v,depth){
+  if(ctx.precisionBudget.remaining<=0)fail('Certified affine screen work limit.');
+  ctx.precisionBudget.remaining--;
+  let r,error;try{r=e.precise.line(v,96);if(!finite(r.lower)||!finite(r.upper))fail('Finite affine range unresolved.')}catch(e){error=e}
+  const width=r?Math.max(1,Math.abs(r.lower),Math.abs(r.upper),Math.abs(smin),Math.abs(smax)):null;
+  const excess=r?Math.max(0,smin-r.lower,r.upper-smax):null;
+  // An uncertain parent domain may be dependency overestimation. A failed
+  // child never disappears: both children must successfully enclose their
+  // entire paths. Bisection does not change the RK samples or acceptance limits.
+  if(depth<2&&(error||excess>1e-6*width&&r.linearDeviation.upper>1e-6*width)){
+   const l={},h={};
+   for(const [name,[a,b]] of Object.entries(v)){const m=op('/',op('+',a,b),[2n,1n]);l[name]=[a,m];h[name]=[m,b]}
+   const p=enclose(l,depth+1),q=enclose(h,depth+1);diagnostic.precisionSubdivisions++;
+   return {lower:Math.min(p.lower,q.lower),upper:Math.max(p.upper,q.upper)};
+  }if(error)throw error;return r;
+ }
+ return enclose(v,0);
+}
 function screenSegment(ctx,k,a,b,A,B,C,diagnostic){
  const va=valuesAt(ctx.bg,a),vb=valuesAt(ctx.bg,b),box={t:[a,b],k:[k,k]};
  for(const [key,v] of Object.entries(ctx.spec.parameters))box[key]=[v,v];
  for(const key of Object.keys(va))box[key]=[Math.min(va[key],vb[key]),Math.max(va[key],vb[key])];
- let segmentUnseen=0,segmentVariation=0;
+ let segmentUnseen=0,segmentVariation=0,legacySegmentUnseen=0,path=null;
  for(let i=0;i<ctx.n;i++){
-  let rowUnseen=0,rowVariation=0;
+  let rowUnseen=0,rowVariation=0,legacyRowUnseen=0;
   for(let j=0;j<ctx.n;j++){
    const e=ctx.compiled[i][j];
    if(e.constant)continue;
-   const range=e.engine.rangeEstimate(box);
+   const legacy=e.engine.rangeEstimate(box),smin=Math.min(A[i][j],B[i][j],C[i][j]),smax=Math.max(A[i][j],B[i][j],C[i][j]);
+   let range=legacy;
+   const legacyGap=legacy.ok?Math.max(0,smin-legacy.lower,legacy.upper-smax):Infinity;
+   const scale=Math.max(1,Math.abs(smin),Math.abs(smax));
+   if(e.precise&&legacyGap>1e-11*scale){
+    try{
+     path??=affineBindings(ctx,k,a,b);
+     const r=certifiedPathRange(ctx,e,path,smin,smax,diagnostic);
+     range={ok:true,lower:r.lower,upper:r.upper,certifiedAffine:true};diagnostic.precisionRangeChecks++;
+    }catch(err){diagnostic.precisionRangeFallbacks++;range=legacy;}
+   }
    if(!range.ok)fail('Coefficient domain screen unresolved at matrix entry '+(i+1)+','+(j+1)+': '+range.reason);
-   const lo=range.lower,hi=range.upper,smin=Math.min(A[i][j],B[i][j],C[i][j]),smax=Math.max(A[i][j],B[i][j],C[i][j]);
+   const lo=range.lower,hi=range.upper;
+   // Retain legacy evidence, even when a tighter dependent-path enclosure
+   // is available. A failed legacy domain screen is recorded separately.
+   if(legacy.ok)legacyRowUnseen+=legacyGap;else diagnostic.legacyUnresolvedChecks++;
    if(!finite(lo)||!finite(hi)||lo>hi)fail('Coefficient range unresolved.');
    // This is a resolution heuristic: if box ranges extend far beyond the
    // sampled RK stage values, agreement of two time grids is insufficient.
@@ -183,14 +239,14 @@ function screenSegment(ctx,k,a,b,A,B,C,diagnostic){
    if(disagreement>1e-8*Math.max(1,Math.abs(lo),Math.abs(hi),Math.abs(smin),Math.abs(smax)))
     fail('Coefficient range estimate disagrees with evaluated stage values.');
    rowUnseen+=gap;rowVariation+=hi-lo;
-   if(range.exactRational)diagnostic.exactRationalRangeChecks++;else diagnostic.heuristicRangeChecks++;
+   if(range.exactRational)diagnostic.exactRationalRangeChecks++;else if(!range.certifiedAffine)diagnostic.heuristicRangeChecks++;
   }
-  segmentUnseen=Math.max(segmentUnseen,rowUnseen);segmentVariation=Math.max(segmentVariation,rowVariation);
+  segmentUnseen=Math.max(segmentUnseen,rowUnseen);segmentVariation=Math.max(segmentVariation,rowVariation);legacySegmentUnseen=Math.max(legacySegmentUnseen,legacyRowUnseen);
  }
  const h=b-a,unseen=h*segmentUnseen,variation=h*segmentVariation;
  if(!finite(unseen)||!finite(variation))fail('Coefficient variation outside numerical resolution.');
  diagnostic.maxUnseenContribution=Math.max(diagnostic.maxUnseenContribution,unseen);
- diagnostic.sumUnseenContribution+=unseen;
+ diagnostic.sumUnseenContribution+=unseen;diagnostic.legacySumUnseenContribution+=h*legacySegmentUnseen;
  diagnostic.maxRangeContribution=Math.max(diagnostic.maxRangeContribution,variation);
  diagnostic.checkedSegments++;
 }
@@ -209,15 +265,16 @@ function integrate(ctx,k,times,diagnostic){
  return Y;
 }
 function analysePrepared(ctx,s,g,k){
+ ctx.precisionBudget.remaining=Math.floor(160000/s.modes.length);
  const out={mode:k,period:ctx.spec.period,status:'failed',reason:null,coarseMatrix:null,fineMatrix:null,coarseSteps:g.coarseSteps,fineSteps:g.fineSteps,
   refinementDifference:null,relativeRefinementDifference:null,uncertainty:null,coefficientResolution:null,periodicity:null,spectrum:null,spectralRadius:null,growth:null,classification:'inconclusive',
   columnAmplifications:null,maxColumnAmplification:null,leadingModes:[],participationNote:'Resolved simple leading right-eigenvectors only. Normalized squared coordinate magnitudes are basis- and unit-dependent, not physical participation factors or energy transfer.',amplificationNote:'Euclidean magnitudes of terminal coordinate-basis columns, dependent on chosen coordinates and units. They do not establish energy transfer; that requires a defined energy or quadratic form.'};
  try{
   out.periodicity=periodicity(ctx,s,k);
-  const empty=()=>({checkedSegments:0,exactRationalRangeChecks:0,heuristicRangeChecks:0,maxUnseenContribution:0,sumUnseenContribution:0,maxRangeContribution:0});
+  const empty=()=>({checkedSegments:0,exactRationalRangeChecks:0,heuristicRangeChecks:0,precisionRangeChecks:0,precisionRangeFallbacks:0,precisionSubdivisions:0,legacySumUnseenContribution:0,legacyUnresolvedChecks:0,maxUnseenContribution:0,sumUnseenContribution:0,maxRangeContribution:0});
   const limits={maxUnseenContribution:Math.max(32*s.tolerance,s.unitMargin/4,1e-8),sumUnseenContribution:Math.max(100*s.tolerance,2*s.unitMargin,1e-4),maxRangeContribution:.25};
   const cr=empty(),fr=empty();
-  out.coefficientResolution={status:'unresolved',coarse:cr,fine:fr,limits,note:'Dimensionless step-width times coefficient range gaps, aggregated by absolute row sums. Conservative screening heuristic, not certified integration error or a proof of adequate sampling.'};
+  out.coefficientResolution={backgroundScope:ctx.usesBackground?'Prescribed piecewise-linear table only; error relative to generating trajectory is unquantified.':'No sampled background used.',status:'unresolved',coarse:cr,fine:fr,limits,note:'Dimensionless step-width times coefficient range gaps, aggregated by absolute row sums. Supported affine-path ranges use outward intervals and bounded adaptive bisection; other ranges retain legacy screening. Aggregation remains a heuristic, not certified integration or background interpolation error.'};
   const coarse=out.coarseMatrix=integrate(ctx,k,g.coarse,cr),fine=out.fineMatrix=integrate(ctx,k,g.fine,fr);
   let d=0,rel=0;
   const uncertainty=fine.map((r,i)=>r.map((x,j)=>{
@@ -273,4 +330,47 @@ export function scanModes(input,options={}){
  const peak=eligible.length?eligible.reduce((a,b)=>b.growth>a.growth?b:a):null;
  return {spec:ctx.spec,settings:s,results,summary,peak:peak?{mode:peak.mode,growth:peak.growth,spectralRadius:peak.spectralRadius,classification:peak.classification}:null,work,
   note:'Only the supplied mode coordinates were tested. Finite sampling and numerical refinement do not establish complete mode-band coverage or physical/nonlinear stability. Modal amplitudes alone are not energy transfer; a specified energy or quadratic form is required.'};
+}
+
+// Separate a change of the supplied background table from a change of the
+// RK4 step grid. Both runs retain their own refinement and range screens.
+// Agreement is a numerical comparison, not a bound on the unknown generator.
+export function validateBackgroundComparison(input,options={}){
+ only(input,['matrix','parameters','period','background','comparisonBackground'],'background comparison');
+ if(!input.background||!input.comparisonBackground)fail('Supply both original and comparison background tables.');
+ const {comparisonBackground,...base}=input;
+ const original=validateModeScan(base,options),refined=validateModeScan({...base,background:comparisonBackground},options);
+ if(JSON.stringify(original.spec.background.names)!==JSON.stringify(refined.spec.background.names))fail('Both background tables must have the same named columns in the same order.');
+ if(refined.spec.background.rows.length<=original.spec.background.rows.length)fail('Comparison background must contain more supplied rows than the original.');
+ return {spec:{...original.spec,comparisonBackground:refined.spec.background},settings:original.settings,originalWork:original.work,comparisonWork:refined.work};
+}
+export function compareModeBackgrounds(input,options={}){
+ const validation=validateBackgroundComparison(input,options),{comparisonBackground,...base}=validation.spec;
+ const original=scanModes(base,options),refined=scanModes({...base,background:comparisonBackground},options),tol=validation.settings.tolerance;
+ // Report exact matching knots and changes in shared data, without silently
+ // assuming a denser table was derived from the same underlying solution.
+ const rows=new Map(comparisonBackground.rows.map(r=>[r[0],r]));
+ let matching=0,sharedMismatch=0;
+ for(const row of base.background.rows){const r=rows.get(row[0]);if(r){matching++;for(let j=1;j<row.length;j++)sharedMismatch=Math.max(sharedMismatch,relative(row[j],r[j]));}}
+ const results=refined.results.map((r,i)=>{
+  const p=original.results[i];let mapDifference=null,absoluteDifference=null;
+  if(p.fineMatrix&&r.fineMatrix){mapDifference=0;absoluteDifference=0;for(let j=0;j<r.fineMatrix.length;j++)for(let k=0;k<r.fineMatrix.length;k++){
+   mapDifference=Math.max(mapDifference,relative(p.fineMatrix[j][k],r.fineMatrix[j][k]));absoluteDifference=Math.max(absoluteDifference,Math.abs(p.fineMatrix[j][k]-r.fineMatrix[j][k]));}}
+  const growthDifference=finite(p.growth)&&finite(r.growth)?Math.abs(p.growth-r.growth):null;
+  const both=p.status==='resolved'&&r.status==='resolved';
+  const agree=both&&mapDifference!==null&&mapDifference<=tol&&p.classification===r.classification&&finite(growthDifference)&&relative(p.growth,r.growth)<=tol;
+  const comparison={status:agree?'numerically-consistent':'withheld',originalStatus:p.status,comparisonStatus:r.status,originalClassification:p.classification,comparisonClassification:r.classification,
+   originalGrowth:p.growth,comparisonGrowth:r.growth,originalStepRefinement:p.relativeRefinementDifference,comparisonStepRefinement:r.relativeRefinementDifference,
+   betweenTableRelativeMatrixDifference:mapDifference,betweenTableAbsoluteMatrixDifference:absoluteDifference,betweenTableAbsoluteGrowthDifference:growthDifference,tolerance:tol,
+   reason:agree?'Both individual screens and the between-table numerical comparison agree; no certified error to the underlying trajectory.':'Table replacement or individual calculation is unresolved at the stated tolerance; joint spectral interpretation withheld.'};
+  // Keep individual matrices and raw diagnostics, but do not display the
+  // finer table's spectrum as a jointly supported classification on failure.
+  return agree?{...r,backgroundComparison:comparison}:{...r,status:'withheld',classification:'inconclusive',spectralRadius:null,growth:null,leadingModes:[],reason:comparison.reason,backgroundComparison:comparison};
+ });
+ const summary={resolved:0,inconclusive:0,withheld:0,failed:0,inside:0,outside:0,nearUnit:0,classificationInconclusive:0};
+ for(const r of results){summary[r.status]++;const key=r.classification==='near-unit'?'nearUnit':r.classification==='inconclusive'?'classificationInconclusive':r.classification;if(Object.hasOwn(summary,key))summary[key]++}
+ const eligible=results.filter(r=>r.status==='resolved'&&finite(r.growth)),peak=eligible.length?eligible.reduce((a,b)=>b.growth>a.growth?b:a):null;
+ return {spec:validation.spec,settings:validation.settings,results,summary,peak:peak?{mode:peak.mode,growth:peak.growth,spectralRadius:peak.spectralRadius,classification:peak.classification}:null,work:{original:original.work,comparison:refined.work},
+  backgroundComparison:{originalRows:base.background.rows.length,comparisonRows:comparisonBackground.rows.length,exactMatchingKnots:matching,allOriginalKnotsPresent:matching===base.background.rows.length,sharedKnotRelativeMismatch:sharedMismatch,originalResults:original.results,comparisonResults:refined.results,
+    note:'Two independently supplied piecewise-linear paths; no proof they approximate a common generator, no interpolation-error certificate. Between-table discrepancy is separate from each within-table refinement discrepancy.'},note:refined.note};
 }

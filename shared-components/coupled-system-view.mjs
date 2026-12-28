@@ -1,5 +1,5 @@
-import {exampleSystem,prepareSystem,SYSTEM_LIMITS,periodicRingEdges} from '../mathematical-engine/models/coupled-system.mjs?v=91';
-import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=91';
+import {exampleSystem,prepareSystem,SYSTEM_LIMITS,periodicRingEdges} from '../mathematical-engine/models/coupled-system.mjs?v=92';
+import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=92';
 import {representable} from '../mathematical-engine/parser/arithmetic.mjs';
 const $=id=>document.getElementById(id), text=(id,s)=>$(id).textContent=s;
 const inputs=['nodeFields','edgeFields','nodes','edges','parameters','nodeRates','fluxes','edgeRates','sourceRates','targetRates','projectedFields','duration','steps','method','eqTolerance','eqIterations','contParam','contMin','contMax','contCount','seed','trials','weightRelative','initialAbsolute','threshold','positiveWeights','pertRefine','refinementTolerance','period','periodSteps','closureTolerance','derivativeTolerance','variationalSteps','mapTolerance','unitMargin','rotations','neutralVectors','observableDefinitions'];
@@ -172,7 +172,7 @@ function run(action){
  clearResult('Validating input…');
  try {
   const spec=readSpec(),options=optionsFor(action),token=revision;
-  activeWorker=new Worker(new URL('./coupled-system-worker.mjs?v=91',import.meta.url),{type:'module'});setBusy(true);text('status','Computing locally. You can cancel without losing settings.');
+  activeWorker=new Worker(new URL('./coupled-system-worker.mjs?v=92',import.meta.url),{type:'module'});setBusy(true);text('status','Computing locally. You can cancel without losing settings.');
   activeWorker.onmessage=e=>{if(token!==revision)return;activeWorker?.terminate();activeWorker=null;setBusy(false);if(!e.data.ok){text('status','Calculation withheld: '+e.data.error);return}try{render(e.data.output)}catch(err){clearResult('Could not display result: '+err.message)}};
   activeWorker.onerror=e=>{if(token!==revision)return;clearResult('Calculation worker stopped: '+(e.message||'module unavailable'));};
   activeWorker.postMessage({spec,action,options})

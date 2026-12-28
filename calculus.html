@@ -3,7 +3,7 @@ import {representable} from './mathematical-engine/parser/arithmetic.mjs';
 
 import {centred,grid,offset,inspect,labels} from './mathematical-engine/parser/coordinates.mjs';
 import {slope,trapezoid} from './mathematical-engine/parser/sampling.mjs';
-import {seal,unseal} from './mathematical-engine/storage/integrity.mjs';import {chooseFilename} from './mathematical-engine/storage/filename.mjs';import {compile} from './mathematical-engine/parser/expression.mjs?v=91';const $=id=>document.getElementById(id);let fn,source,engine,areaKey,areaCache,graphKey,graphCache;
+import {seal,unseal} from './mathematical-engine/storage/integrity.mjs';import {chooseFilename} from './mathematical-engine/storage/filename.mjs';import {compile} from './mathematical-engine/parser/expression.mjs?v=92';const $=id=>document.getElementById(id);let fn,source,engine,areaKey,areaCache,graphKey,graphCache;
 let animation=0,last=0;
 function readouts(){
  for(const [field,label] of [['x','point'],['a','aval'],['b','bval']])$(label).textContent=$(field).value;

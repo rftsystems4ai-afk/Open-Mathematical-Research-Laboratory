@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {load,get,download} from './page-fixture.mjs';
-import {runResearchAction} from '../mathematical-engine/models/coupled-system-workflow.mjs?v=91';
-import {seal} from '../mathematical-engine/storage/integrity.mjs?v=91';
+import {runResearchAction} from '../mathematical-engine/models/coupled-system-workflow.mjs?v=92';
+import {seal} from '../mathematical-engine/storage/integrity.mjs?v=92';
 let pending;
 globalThis.Worker=class {
  postMessage(data){this.data=data;pending=this}

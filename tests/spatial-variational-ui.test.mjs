@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {load,get,download} from './page-fixture.mjs';
-import {runResearchAction} from '../mathematical-engine/models/coupled-system-workflow.mjs?v=91';
+import {runResearchAction} from '../mathematical-engine/models/coupled-system-workflow.mjs?v=92';
 let pending;globalThis.Worker=class{postMessage(data){this.data=data;pending=this}terminate(){}complete(){try{this.onmessage({data:{ok:true,output:runResearchAction(this.data.spec,this.data.action,this.data.options)}})}catch(e){this.onmessage({data:{ok:false,error:e.message}})}}};
 test('spatial operators on real UI, endpoint source projection, relative map and portable migration',async()=>{
  await load('coupled-system');
