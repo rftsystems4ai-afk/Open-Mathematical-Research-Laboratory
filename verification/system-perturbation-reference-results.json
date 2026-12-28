@@ -1,0 +1,49 @@
+{
+  "seed": 29122821,
+  "configurations": 36,
+  "trials": 324,
+  "baseline_comparisons": 36,
+  "passing": {
+    "coarse_endpoint": 360,
+    "no_refinement": 120,
+    "selected_endpoint": 360,
+    "exact_flow_accuracy": 360,
+    "baseline_status": 36,
+    "weight_draws": 324,
+    "initial_draws": 324,
+    "weight_drawn": 324,
+    "initial_drawn": 324,
+    "weight_delta": 324,
+    "initial_delta": 324,
+    "final_distance": 324,
+    "maximum_component": 324,
+    "classification": 324,
+    "summary": 36,
+    "fine_endpoint": 240,
+    "refinement_difference": 240
+  },
+  "maximum_absolute_errors": {
+    "coarse_endpoint": 3.419486915845482e-14,
+    "selected_endpoint": 5.417888360170764e-14,
+    "rk4_continuous": 4.746955395429353e-08,
+    "weight_draws": 0.0,
+    "initial_draws": 0.0,
+    "weight_drawn": 0.0,
+    "initial_drawn": 0.0,
+    "weight_delta": 0.0,
+    "initial_delta": 0.0,
+    "final_distance": 6.838973831690964e-14,
+    "maximum_component": 8.260059303211165e-14,
+    "fine_endpoint": 5.417888360170764e-14,
+    "refinement_difference": 5.46455242167454e-14,
+    "heun_continuous": 0.0009731020342584884
+  },
+  "failures": [],
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "node": "v24.24.0"
+  },
+  "method": "Independent Python integer PRNG, graph matrix construction, NumPy powers of RK4/Heun stability polynomials, and SciPy matrix exponential continuous-flow controls; finite-time numerical evidence only."
+}

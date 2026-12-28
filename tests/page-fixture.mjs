@@ -61,7 +61,7 @@ async function load(page){
   const src=tag[1].match(/\bsrc="([^"]+)"/)?.[1];
   const pageURL=new URL('../'+page+'.html',import.meta.url);
   const moduleURL=src?new URL(src,pageURL):pageURL;
-  const script=(src?readFileSync(moduleURL,'utf8'):tag[2]).replace(/(from\s+['"])(\.{1,2}\/[^'"]+)(['"])/g,(_,start,path,end)=>start+new URL(path,moduleURL).href+end);
+  const script=(src?readFileSync(moduleURL,'utf8'):tag[2]).replace(/(from\s+['"])(\.{1,2}\/[^'"]+)(['"])/g,(_,start,path,end)=>start+new URL(path,moduleURL).href+end).replace(/new URL\((['"])(\.{1,2}\/[^'"]+)\1,\s*import\.meta\.url\)/g,(_,quote,path)=>'new URL('+JSON.stringify(new URL(path,moduleURL).href)+')');
   try{await import('data:text/javascript;base64,'+Buffer.from(script).toString('base64'))}
   catch(e){throw Error(page+': '+e.message+' '+e.stack.split('\n')[1]?.slice(-20))}
 }

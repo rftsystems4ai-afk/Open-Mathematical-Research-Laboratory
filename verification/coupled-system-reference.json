@@ -1,0 +1,50 @@
+{
+  "seed": 202612281650,
+  "validCases": 200,
+  "passed": 200,
+  "scalarChecks": 11879,
+  "modules": {
+    "diffusion": {
+      "cases": 50,
+      "passed": 50,
+      "maxReferenceError": {
+        "rk4": 1.4999856912112364e-10,
+        "heun": 1.0490948109994312e-05
+      },
+      "maxDiscreteReplayError": 2.220446049250313e-16,
+      "maxConservationDefect": 1.6653345369377348e-15
+    },
+    "oscillator": {
+      "cases": 50,
+      "passed": 50,
+      "maxReferenceError": {
+        "rk4": 3.691894234769677e-09,
+        "heun": 1.6414265213811167e-05
+      },
+      "maxDiscreteReplayError": 2.220446049250313e-16,
+      "maxConservationDefect": 0
+    },
+    "adaptation": {
+      "cases": 50,
+      "passed": 50,
+      "maxReferenceError": {
+        "rk4": 1.7346268865736647e-10,
+        "heun": 5.024985061496956e-06
+      },
+      "maxDiscreteReplayError": 2.220446049250313e-16,
+      "maxConservationDefect": 1.1102230246251565e-15
+    },
+    "time-dependent": {
+      "cases": 50,
+      "passed": 50,
+      "maxReferenceError": {
+        "rk4": 4.994865215879329e-09,
+        "heun": 2.713797644876559e-05
+      },
+      "maxDiscreteReplayError": 2.220446049250313e-16,
+      "maxConservationDefect": 0
+    }
+  },
+  "failures": [],
+  "limitations": "Bounded synthetic non-stiff cases. Numerical comparisons and invariants do not prove global accuracy, stability, physical relevance or general conservation."
+}

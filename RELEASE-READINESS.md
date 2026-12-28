@@ -75,3 +75,7 @@ establish trusted preregistration or claim uniqueness among existing tools.
 ## 28 December 2026 — parallel adversarial hardening (v87)
 
 See [ADVERSARIAL-TESTING.md](ADVERSARIAL-TESTING.md). Six streams found defects in rational pole screening, difficult matrix exponentials/repeated eigenvalues, Studio replay consistency, stale notebook state, asynchronous import ordering, provenance wording and offline version fallback. Corrections integrated; all 45 full automated Node suites passed; independent reference suite reported no failures. Baseline failures, conservative withholding and reproducibility scripts retained. These are internal AI-assisted tests, not external accreditation. The formal release hold remains in place.
+
+## 28 December 2026 — advanced research workspaces (v88)
+
+Added coupled graph dynamics, numerical stability and parameter continuation, seeded independent perturbations, and equation reconstruction. See [ADVANCED-RESEARCH.md](ADVANCED-RESEARCH.md). Public preview only; mathematical reference checks, explicit limitations and failure handling do not constitute formal certification. Formal release HOLD unchanged.

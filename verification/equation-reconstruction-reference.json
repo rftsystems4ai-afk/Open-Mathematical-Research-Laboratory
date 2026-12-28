@@ -1,0 +1,22 @@
+{
+  "seed": 872663,
+  "numpy": "2.3.5",
+  "threshold": 2e-08,
+  "counts": {
+    "plans": 145,
+    "candidates": 4880,
+    "fitted": 4664,
+    "rank_withheld": 132,
+    "condition_withheld": 84,
+    "predictions": 144492,
+    "metrics": 9328,
+    "coefficients": 11430
+  },
+  "worst": {
+    "prediction": 1.4651126081242215e-13,
+    "rmse": 3.3449269820920254e-14,
+    "coefficient_scaled": 3.2475416809002205e-14
+  },
+  "failures": [],
+  "notes": "Synthetic independent SVD reference; scaled coefficient and predictor errors use problem-relative scales. Withheld full-rank designs require ill-conditioning in independent SVD. No physical or universal claims."
+}

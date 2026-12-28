@@ -1,0 +1,20 @@
+{
+  "seed": 281226,
+  "linear_systems": 217,
+  "continuation_points": 17,
+  "stability_classifications": {
+    "linear: stable\u2192stable": 53,
+    "linear: unstable\u2192unstable": 72,
+    "linear: unstable\u2192inconclusive": 30,
+    "linear: marginal\u2192marginal": 1,
+    "linear: stable\u2192inconclusive": 1,
+    "graph: stable\u2192stable": 38,
+    "graph: unstable\u2192inconclusive": 19,
+    "graph: unstable\u2192unstable": 3
+  },
+  "max_root_error": 4.4134251808714e-11,
+  "max_relative_jacobian_error": 3.407022812022357e-11,
+  "max_relative_eigenvalue_error": 3.951743376973113e-10,
+  "max_branch_root_error": 1.4370379886052831e-11,
+  "failures": []
+}

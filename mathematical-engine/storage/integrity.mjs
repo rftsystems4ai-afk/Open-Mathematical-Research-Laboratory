@@ -1,4 +1,4 @@
-import {recognise,decode} from './portable.mjs?v=85';
+import {recognise,decode} from './portable.mjs?v=88';
 const LIMIT=5000000;
 async function digest(text){
  const bytes=new TextEncoder().encode(text);
