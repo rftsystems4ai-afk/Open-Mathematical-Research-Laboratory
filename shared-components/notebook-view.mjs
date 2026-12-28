@@ -1,7 +1,6 @@
 import {recognise} from '../mathematical-engine/storage/portable.mjs';
-import {chooseFilename} from '../mathematical-engine/storage/filename.mjs';
 import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs';
-import {modes,assessments,fields,visibleFields,emptyDraft,upgradeNotebook,hasWork,entryFromDraft,mergeNotebook,importAttachment,draftText} from '../mathematical-engine/storage/notebook.mjs';
+import {modes,assessments,fields,visibleFields,emptyDraft,upgradeNotebook,hasWork,entryFromDraft,mergeNotebook,importAttachment,draftText,notebookFilename} from '../mathematical-engine/storage/notebook.mjs';
 
 const $=id=>document.getElementById(id);
 const oldKey='omrl-notebook-v1',key='omrl-notebook-v2';
@@ -10,6 +9,19 @@ const elt=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e
 const button=(label,action)=>{const b=elt('button',label);b.type='button';b.onclick=action;return b};
 const status=s=>{$('status').textContent=s};
 let records=[],attachments=[],available=true,busy=false,pendingNotice=null;
+function ask(message){
+ const d=$('confirmation');
+ if(typeof d?.showModal!=='function')return Promise.resolve(window.confirm(message));
+ if(d.open)return Promise.resolve(false);
+ $('confirmMessage').textContent=message;d.returnValue='cancel';
+ return new Promise(resolve=>{
+   d.addEventListener('close',()=>resolve(d.returnValue==='yes'),{once:true});
+   d.showModal();
+ });
+}
+function filename(suggested,extension='json'){
+ return notebookFilename(suggested,$('exportName')?.value||'',extension,new Date().toISOString().replace(/[:.]/g,'-'),crypto.randomUUID());
+}
 const sectionControls=new Map();
 
 function renderFields(){
@@ -77,7 +89,7 @@ function persist(next){
   $('protection').textContent='Local changes saved; external backup not verified. Export a fresh backup.';
 }
 function draftBusy(state){
-  busy=state;for(const id of ['file','keep','backup','newDraft','uploadWork','title','notes','mode','assessment','outline','insertOutline','shareDraft','exportDraft'])$(id).disabled=state;
+  busy=state;for(const id of ['file','keep','backup','newDraft','uploadWork','title','notes','mode','assessment','outline','insertOutline','shareDraft','exportDraft','exportName'])if($(id))$(id).disabled=state;
   for(const {area} of sectionControls.values())area.disabled=state;
   renderAttachments();
 }
@@ -108,7 +120,7 @@ $('file').onchange=async()=>{
 };
 async function download(payload,suggested){
   try{
-    const name=chooseFilename(suggested.replace(/\.json$/i,''));if(name===null)return false;const data=await seal(payload);
+    const name=filename(suggested);const data=await seal(payload);
     saveBlob(data,name,'application/json');return true;
   }catch(e){status(e.message+(e.message.includes('size')?'. Save individual investigations or remove large draft attachments.':''));return false}
 }
@@ -120,7 +132,7 @@ async function saveAttached(a){
     const x=a.experiment;
     if(x.format==='omrl-experiment')await download(x,'omrl-'+x.module.replace('.html',''));
     else{
-      const name=chooseFilename('omrl-legacy-experiment');if(name)saveBlob(JSON.stringify(x,null,2),name,'application/json');
+      const name=filename('omrl-legacy-experiment');saveBlob(JSON.stringify(x,null,2),name,'application/json');
     }
   }catch(e){status(e.message)}
 }
@@ -152,12 +164,12 @@ function render(){
     const actions=elt('div');actions.className='buttons';
     actions.append(button('Save Work (this investigation)',()=>download({version:2,records:[r]},'omrl-investigation')),
       button('Share investigation',()=>shareRecord(r)),
-      button('Continue as new investigation',()=>{
+      button('Continue as new investigation',async()=>{
         if(busy){status('Wait until the file selection finishes.');return}
-        if(hasWork(readDraft())&&!confirm('Replace the current draft? Save it first if needed.'))return;
+        if(hasWork(readDraft())&&!await ask('Replace the current draft? Save it first if needed.'))return;
         const {id,created,...d}=r;setDraft(d);saveDraft();$('title').focus();status('Copied all notes and experiments into the draft. Original investigation remains unchanged.');
       }),
-      button('Delete',()=>{if(busy){status('Wait until the current operation finishes.');return}if(confirm('Delete this local investigation?'))try{persist(records.filter(x=>x.id!==r.id))}catch(e){status(e.message)}}));
+      button('Delete',async()=>{if(busy){status('Wait until the current operation finishes.');return}if(await ask('Delete this local investigation?'))try{persist(records.filter(x=>x.id!==r.id))}catch(e){status(e.message)}}));
     a.append(actions);$('list').append(a);
   }
 }
@@ -174,8 +186,8 @@ $('form').onsubmit=async e=>{
   }catch(e){status(e.message)}
   finally{draftBusy(false)}
 };
-$('newDraft').onclick=()=>{
-  if(hasWork(readDraft())&&!confirm('Clear this draft? Saved investigations will remain.'))return;
+$('newDraft').onclick=async()=>{
+  if(hasWork(readDraft())&&!await ask('Clear this draft? Saved investigations will remain.'))return;
   setDraft(emptyDraft());saveDraft();status('Draft cleared. Saved investigations unchanged.');
 };
 $('backup').onclick=async()=>{
@@ -188,7 +200,7 @@ async function restoreFile(f,fromHome=false){
     if(f.size>5000000)throw Error('Select a work file up to 5 MB');
     const {work}=await unseal(await f.text());if(work.kind!=='notebook')throw Error('Open this experiment in '+work.payload.module);
     const merged=mergeNotebook({version:2,records,draft:readDraft()},work,crypto.randomUUID(),new Date().toISOString());
-    if(!confirm('Upload saved work without replacing existing investigations or the current draft?'))return;
+    if(!await ask('Upload saved work without replacing existing investigations or the current draft?'))return;
     persist(merged.records);status('Work uploaded locally. Any backed-up draft is preserved as a separate investigation.');
     if(fromHome)completePending();
   }catch(e){status(e.message)}
@@ -215,7 +227,7 @@ $('insertOutline').onclick=()=>{
   $('notes').value=next;saveDraft();$('notes').focus();
 };
 function saveText(){
-  try{const name=chooseFilename('omrl-notes','md');if(name)saveBlob(draftText(readDraft()),name,'text/markdown;charset=utf-8')}catch(e){status(e.message)}
+  try{const name=filename('omrl-notes','md');saveBlob(draftText(readDraft()),name,'text/markdown;charset=utf-8')}catch(e){status(e.message)}
 }
 $('exportDraft').onclick=saveText;
 $('shareDraft').onclick=async()=>{
