@@ -44,3 +44,5 @@ Source revision `9970cdc3fc3c5e97a19515769cfe058605cbf124`: use `node tests/func
 ## Universal Explorer parameter investigation extension (28 December 2026)
 
 Source revision `b0809be869c4520b09de7fab1aa48de6a6c4c4e2`: run `node tests/parameter-sweep.test.mjs` and `OPENBLAS_NUM_THREADS=1 python tests/parameter-sweep-reference.py` from the repository root. 36 configurations compare grids, 86,986 sample values, 836 RMS differences and 764 derivative estimates to NumPy and analytic references. See [parameter-sweep-results-2026-12-28.json](parameter-sweep-results-2026-12-28.json) and [PARAMETER-SWEEP.md](../PARAMETER-SWEEP.md). Earlier reports remain separate and unchanged.
+
+Real desktop export replay: `node tests/parameter-sweep-live-replay.mjs` using [synthetic browser export fixture](parameter-sweep-live-example-2026-12-28.json) and [measured replay report](parameter-sweep-live-replay-2026-12-28.json). Numerical tolerances explicitly account for observed last-bit logarithmic-grid variation across JS runtimes.
