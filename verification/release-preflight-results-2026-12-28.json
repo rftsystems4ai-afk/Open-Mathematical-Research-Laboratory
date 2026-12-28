@@ -53,5 +53,15 @@
     "svgXml": "passed"
   },
   "localBrowserHarness": "unavailable: Chromium wrapper could not find browser binary",
-  "releaseDecision": "development preview only; material outstanding gates in RELEASE-READINESS.md"
+  "releaseDecision": "development preview only; material outstanding gates in RELEASE-READINESS.md",
+  "correctedLive": {
+    "revision": "73957f518b765fca49093cd58e7a4cfbcec56d28",
+    "workspaces": 34,
+    "visibleDefaultsWithHeadingPreviewPrivacyLink": 34,
+    "displayedDefaultErrors": 0,
+    "horizontalOverflow": 0,
+    "privacyHostDisclosure": "confirmed",
+    "offlineControlSequence": "removed; reload confirmed disabled; explicitly enabled; active; default Universal 601/601 finite",
+    "actualDisconnectedOrPhysicalDevice": "not tested"
+  }
 }

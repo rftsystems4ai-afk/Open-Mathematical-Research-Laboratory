@@ -32,3 +32,7 @@
 The laboratory's own [mathematical integrity gates](MATHEMATICAL-INTEGRITY.md) remain in force.
 
 Run `python tests/release-preflight.py`, `OMRL_FULL=1 node --test tests/*.test.mjs`, the independent reference scripts in `tests/`, and `node tests/model-fit-nist.mjs nist-data` after obtaining original data from NIST. See [reproduction documentation](verification/README.md) and [calculation methods](methods.html). The public browser view and technical tests are complementary. A passing test is evidence for its tested scope, never an endorsement.
+
+## Corrected preview live confirmation
+
+At revision `73957f518b765fca49093cd58e7a4cfbcec56d28` (v81), re-opened all 34 workspace routes in desktop Chrome: each had its heading, preview status, privacy link, no displayed default error and no horizontal document overflow. Opened the privacy notice and confirmed GitHub IP logging disclosure and contact link. On the cloud test browser, turned offline access off, reloaded to confirm it remained disabled, enabled it explicitly again, observed service-worker activation and then reopened Universal Explorer (601/601 finite initial samples). This verifies the control sequence, not physically disconnected operation or a device installation. The new offline opt-in test and cache/dependency/educational pilot tests passed on the corrected source.
