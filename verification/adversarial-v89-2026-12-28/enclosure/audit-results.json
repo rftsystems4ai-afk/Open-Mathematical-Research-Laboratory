@@ -1,0 +1,91 @@
+{
+  "seed": 892812,
+  "python": "3.12.16",
+  "counts": {
+    "cases": 3199,
+    "numeric_returns": 2828,
+    "assertions": 11681,
+    "passed_assertions": 11681,
+    "withheld": 371,
+    "sampled_exact_points": 19440
+  },
+  "groups": {
+    "float-extreme": {
+      "cases": 625,
+      "numeric_returns": 623,
+      "withheld": 2
+    },
+    "float-midpoint": {
+      "cases": 675,
+      "numeric_returns": 675
+    },
+    "independent-composition": {
+      "cases": 420,
+      "numeric_returns": 420
+    },
+    "cancellation": {
+      "cases": 270,
+      "numeric_returns": 270
+    },
+    "dependency-widening": {
+      "cases": 270,
+      "numeric_returns": 270
+    },
+    "degenerate-composition": {
+      "cases": 330,
+      "numeric_returns": 330
+    },
+    "sample-containment": {
+      "cases": 240,
+      "numeric_returns": 240
+    },
+    "known-singularity": {
+      "cases": 240,
+      "withheld": 240
+    },
+    "expected-dependency-withhold": {
+      "cases": 80,
+      "withheld": 80
+    },
+    "unsupported/malformed": {
+      "cases": 33,
+      "withheld": 33
+    },
+    "bad-bindings": {
+      "cases": 16,
+      "withheld": 16
+    }
+  },
+  "failures": [],
+  "conservative_withheld_extreme": [
+    {
+      "index": 101,
+      "tag": "float-extreme",
+      "input": {
+        "expression": "x",
+        "bindings": {
+          "x": [
+            "-3.61355156582419008E-324",
+            "-2.096239187112437E-324"
+          ]
+        }
+      },
+      "reason": "Enclosure withheld: Numerical overflow or underflow"
+    },
+    {
+      "index": 126,
+      "tag": "float-extreme",
+      "input": {
+        "expression": "x",
+        "bindings": {
+          "x": [
+            "-3.7138773905253169E-325",
+            "8.69058564381541442E-324"
+          ]
+        }
+      },
+      "reason": "Enclosure withheld: Numerical overflow or underflow"
+    }
+  ],
+  "notes": "Exact Fraction equality/containment (no numeric tolerance); tight floats checked by nextafter. Finite sampled containment is additional regression evidence, not proof. Withholds counted separately from numeric passes; expected dependency/domain withholds not represented as successful numeric enclosures."
+}

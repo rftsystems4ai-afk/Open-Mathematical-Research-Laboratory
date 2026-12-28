@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "pages": 49,
+    "controls": 1528,
+    "visuals": 54,
+    "tabindex": 9
+  },
+  "findings": [],
+  "limits": "Static markup only; custom dynamic controls, contrast, accessible tree, focus, physical keyboards, screen readers, and responsive layout not tested. Review findings are not definitive failures."
+}

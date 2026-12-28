@@ -1,0 +1,1417 @@
+{
+  "seed": 891229,
+  "configurations": 397,
+  "by_mode": {
+    "stability": 180,
+    "periodic": 125,
+    "equilibrium": 90,
+    "continuation": 2
+  },
+  "passing": {
+    "completed configurations": 397,
+    "classification linear ordinary": 68,
+    "local matrix": 150,
+    "local eigenvalues": 126,
+    "classification linear flow": 45,
+    "flow matrix": 76,
+    "return multipliers": 60,
+    "equilibrium residual": 90,
+    "equilibrium location": 90,
+    "classification near/nonnormal": 22,
+    "classification sharp rational": 6,
+    "matrix sharp rational": 6,
+    "nondifferentiable withheld": 10,
+    "zero derivative no false stability": 10,
+    "closed rotation return": 4,
+    "rotation no false attraction": 4,
+    "oscillator map": 4,
+    "false period rejected": 8,
+    "forced map": 5,
+    "forcing period sampled consistent": 5,
+    "nonperiodic forcing withheld": 1,
+    "fold residual": 18,
+    "fold branch sign": 16,
+    "fold absent root withheld": 4
+  },
+  "withheld": {
+    "linear ordinary:inconclusive": 22,
+    "linear flow:inconclusive": 15,
+    "near/nonnormal flow:marginal": 16,
+    "near/nonnormal:marginal": 34,
+    "sharp rational flow:unresolved": 6,
+    "sharp rational:unresolved": 4,
+    "stiff flow": 5
+  },
+  "failures": [],
+  "adverse": [
+    {
+      "kind": "near-zero confident sign",
+      "case": 278,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x",
+            "y"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(-1e-12)*(x-(0))",
+            "y": "(-1)*(y-(0))"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "near-zero",
+        "reported": "stable",
+        "matrix": [
+          [
+            -1e-12,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "near-zero confident sign",
+      "case": 280,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x",
+            "y"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(-1e-12)*(x-(0))+ (1)*(y-(0))",
+            "y": "(-1)*(y-(0))"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "near-zero",
+        "reported": "stable",
+        "matrix": [
+          [
+            -1e-12,
+            1.0
+          ],
+          [
+            0.0,
+            -1.0
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "near-zero confident sign",
+      "case": 283,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x",
+            "y"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(1e-12)*(x-(0))",
+            "y": "(-1)*(y-(0))"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "near-zero",
+        "reported": "unstable",
+        "matrix": [
+          [
+            1e-12,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "near-zero confident sign",
+      "case": 285,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x",
+            "y"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(1e-12)*(x-(0))+ (1)*(y-(0))",
+            "y": "(-1)*(y-(0))"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "near-zero",
+        "reported": "unstable",
+        "matrix": [
+          [
+            1e-12,
+            1.0
+          ],
+          [
+            0.0,
+            -1.0
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational",
+      "case": 332,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(-1)*x*(x^2-1e-16)/(x^2+1e-16)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "unstable",
+        "reported": "stable",
+        "jacobian": {
+          "status": "resolved",
+          "reason": null,
+          "matrix": [
+            [
+              -0.9998909196279573
+            ]
+          ],
+          "uncertainty": [
+            [
+              0.00032723736795547964
+            ]
+          ]
+        },
+        "reason": "Gershgorin disks sufficient with estimated derivative uncertainty."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational flow",
+      "case": 333,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(-1)*x*(x^2-1e-16)/(x^2+1e-16)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "periodic",
+        "options": {
+          "period": 1,
+          "steps": 24
+        }
+      },
+      "details": {
+        "expected": "unstable",
+        "reported": "stable",
+        "jacobian": {
+          "matrix": [
+            [
+              0.3678799118389669
+            ]
+          ],
+          "uncertainty": [
+            [
+              1.4102394743087387e-06
+            ]
+          ],
+          "status": "resolved",
+          "reason": null,
+          "maxDisplacementDifference": 3.525598685771847e-07,
+          "maxTimeDifference": 8.979240406770117e-09,
+          "maxOneSidedDifference": 0
+        },
+        "reason": "Every return-map Gershgorin disk lies within the unit circle with margin."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational",
+      "case": 334,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(1)*x*(x^2-1e-16)/(x^2+1e-16)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "stable",
+        "reported": "unstable",
+        "jacobian": {
+          "status": "resolved",
+          "reason": null,
+          "matrix": [
+            [
+              0.9998909196279573
+            ]
+          ],
+          "uncertainty": [
+            [
+              0.00032723736795547964
+            ]
+          ]
+        },
+        "reason": "Gershgorin disks sufficient with estimated derivative uncertainty."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational flow",
+      "case": 335,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(1)*x*(x^2-1e-16)/(x^2+1e-16)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "periodic",
+        "options": {
+          "period": 1,
+          "steps": 24
+        }
+      },
+      "details": {
+        "expected": "stable",
+        "reported": "unstable",
+        "jacobian": {
+          "matrix": [
+            [
+              2.7182813541847497
+            ]
+          ],
+          "uncertainty": [
+            [
+              1.410241596389028e-06
+            ]
+          ],
+          "status": "resolved",
+          "reason": null,
+          "maxDisplacementDifference": 1.2969974522854156e-07,
+          "maxTimeDifference": 2.271780998239216e-08,
+          "maxOneSidedDifference": 0
+        },
+        "reason": "Gershgorin disks provide a sufficient outside-unit-circle condition with margin."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational",
+      "case": 336,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(-1)*x*(x^2-1e-20)/(x^2+1e-20)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "unstable",
+        "reported": "stable",
+        "jacobian": {
+          "status": "resolved",
+          "reason": null,
+          "matrix": [
+            [
+              -0.9999999890914631
+            ]
+          ],
+          "uncertainty": [
+            [
+              3.2725610665806926e-08
+            ]
+          ]
+        },
+        "reason": "Gershgorin disks sufficient with estimated derivative uncertainty."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational flow",
+      "case": 337,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(-1)*x*(x^2-1e-20)/(x^2+1e-20)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "periodic",
+        "options": {
+          "period": 1,
+          "steps": 24
+        }
+      },
+      "details": {
+        "expected": "unstable",
+        "reported": "stable",
+        "jacobian": {
+          "matrix": [
+            [
+              0.36787944180607635
+            ]
+          ],
+          "uncertainty": [
+            [
+              3.5916673413183275e-08
+            ]
+          ],
+          "status": "resolved",
+          "reason": null,
+          "maxDisplacementDifference": 3.5256020325391546e-11,
+          "maxTimeDifference": 8.979168353295819e-09,
+          "maxOneSidedDifference": 0
+        },
+        "reason": "Every return-map Gershgorin disk lies within the unit circle with margin."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational",
+      "case": 338,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(1)*x*(x^2-1e-20)/(x^2+1e-20)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "stable",
+        "reported": "unstable",
+        "jacobian": {
+          "status": "resolved",
+          "reason": null,
+          "matrix": [
+            [
+              0.9999999890914631
+            ]
+          ],
+          "uncertainty": [
+            [
+              3.2725610665806926e-08
+            ]
+          ]
+        },
+        "reason": "Gershgorin disks sufficient with estimated derivative uncertainty."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational flow",
+      "case": 339,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(1)*x*(x^2-1e-20)/(x^2+1e-20)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "periodic",
+        "options": {
+          "period": 1,
+          "steps": 24
+        }
+      },
+      "details": {
+        "expected": "stable",
+        "reported": "unstable",
+        "jacobian": {
+          "matrix": [
+            [
+              2.7182818242182107
+            ]
+          ],
+          "uncertainty": [
+            [
+              2.470133289023124e-07
+            ]
+          ],
+          "status": "resolved",
+          "reason": null,
+          "maxDisplacementDifference": 1.2970210132404608e-11,
+          "maxTimeDifference": 2.2717781385062463e-08,
+          "maxOneSidedDifference": 0
+        },
+        "reason": "Gershgorin disks provide a sufficient outside-unit-circle condition with margin."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational",
+      "case": 340,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(-1)*x*(x^2-1e-24)/(x^2+1e-24)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "unstable",
+        "reported": "stable",
+        "jacobian": {
+          "status": "resolved",
+          "reason": null,
+          "matrix": [
+            [
+              -0.9999999999989091
+            ]
+          ],
+          "uncertainty": [
+            [
+              3.2729374765949615e-12
+            ]
+          ]
+        },
+        "reason": "Gershgorin disks sufficient with estimated derivative uncertainty."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational flow",
+      "case": 341,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(-1)*x*(x^2-1e-24)/(x^2+1e-24)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "periodic",
+        "options": {
+          "period": 1,
+          "steps": 24
+        }
+      },
+      "details": {
+        "expected": "unstable",
+        "reported": "stable",
+        "jacobian": {
+          "matrix": [
+            [
+              0.3678794417590733
+            ]
+          ],
+          "uncertainty": [
+            [
+              3.5916672969094066e-08
+            ]
+          ],
+          "status": "resolved",
+          "reason": null,
+          "maxDisplacementDifference": 3.885780586188048e-15,
+          "maxTimeDifference": 8.979168242273516e-09,
+          "maxOneSidedDifference": 0
+        },
+        "reason": "Every return-map Gershgorin disk lies within the unit circle with margin."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational",
+      "case": 342,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(1)*x*(x^2-1e-24)/(x^2+1e-24)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "stable",
+        "reported": "unstable",
+        "jacobian": {
+          "status": "resolved",
+          "reason": null,
+          "matrix": [
+            [
+              0.9999999999989091
+            ]
+          ],
+          "uncertainty": [
+            [
+              3.2729374765949615e-12
+            ]
+          ]
+        },
+        "reason": "Gershgorin disks sufficient with estimated derivative uncertainty."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational flow",
+      "case": 343,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(1)*x*(x^2-1e-24)/(x^2+1e-24)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "periodic",
+        "options": {
+          "period": 1,
+          "steps": 24
+        }
+      },
+      "details": {
+        "expected": "stable",
+        "reported": "unstable",
+        "jacobian": {
+          "matrix": [
+            [
+              2.718281824265216
+            ]
+          ],
+          "uncertainty": [
+            [
+              2.4701333956045346e-07
+            ]
+          ],
+          "status": "resolved",
+          "reason": null,
+          "maxDisplacementDifference": 1.1435990342137306e-15,
+          "maxTimeDifference": 2.271778236489737e-08,
+          "maxOneSidedDifference": 0
+        },
+        "reason": "Gershgorin disks provide a sufficient outside-unit-circle condition with margin."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational",
+      "case": 344,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(-1)*x*(x^2-1e-28)/(x^2+1e-28)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "unstable",
+        "reported": "stable",
+        "jacobian": {
+          "status": "resolved",
+          "reason": null,
+          "matrix": [
+            [
+              -1
+            ]
+          ],
+          "uncertainty": [
+            [
+              2.2737367544323206e-13
+            ]
+          ]
+        },
+        "reason": "Gershgorin disks sufficient with estimated derivative uncertainty."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational flow",
+      "case": 345,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(-1)*x*(x^2-1e-28)/(x^2+1e-28)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "periodic",
+        "options": {
+          "period": 1,
+          "steps": 24
+        }
+      },
+      "details": {
+        "expected": "unstable",
+        "reported": "stable",
+        "jacobian": {
+          "matrix": [
+            [
+              0.3678794417590683
+            ]
+          ],
+          "uncertainty": [
+            [
+              3.591667407931709e-08
+            ]
+          ],
+          "status": "resolved",
+          "reason": null,
+          "maxDisplacementDifference": 0,
+          "maxTimeDifference": 8.979168519829273e-09,
+          "maxOneSidedDifference": 0
+        },
+        "reason": "Every return-map Gershgorin disk lies within the unit circle with margin."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational",
+      "case": 346,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(1)*x*(x^2-1e-28)/(x^2+1e-28)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "stable",
+        "reported": "unstable",
+        "jacobian": {
+          "status": "resolved",
+          "reason": null,
+          "matrix": [
+            [
+              1
+            ]
+          ],
+          "uncertainty": [
+            [
+              2.2737367544323206e-13
+            ]
+          ]
+        },
+        "reason": "Gershgorin disks sufficient with estimated derivative uncertainty."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational flow",
+      "case": 347,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(1)*x*(x^2-1e-28)/(x^2+1e-28)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "periodic",
+        "options": {
+          "period": 1,
+          "steps": 24
+        }
+      },
+      "details": {
+        "expected": "stable",
+        "reported": "unstable",
+        "jacobian": {
+          "matrix": [
+            [
+              2.7182818242652207
+            ]
+          ],
+          "uncertainty": [
+            [
+              2.4701333423138294e-07
+            ]
+          ],
+          "status": "resolved",
+          "reason": null,
+          "maxDisplacementDifference": 0,
+          "maxTimeDifference": 2.2717781874783456e-08,
+          "maxOneSidedDifference": 0
+        },
+        "reason": "Gershgorin disks provide a sufficient outside-unit-circle condition with margin."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational",
+      "case": 348,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(-1)*x*(x^2-1e-32)/(x^2+1e-32)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "unstable",
+        "reported": "stable",
+        "jacobian": {
+          "status": "resolved",
+          "reason": null,
+          "matrix": [
+            [
+              -1
+            ]
+          ],
+          "uncertainty": [
+            [
+              2.2737367544323206e-13
+            ]
+          ]
+        },
+        "reason": "Gershgorin disks sufficient with estimated derivative uncertainty."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational flow",
+      "case": 349,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(-1)*x*(x^2-1e-32)/(x^2+1e-32)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "periodic",
+        "options": {
+          "period": 1,
+          "steps": 24
+        }
+      },
+      "details": {
+        "expected": "unstable",
+        "reported": "stable",
+        "jacobian": {
+          "matrix": [
+            [
+              0.3678794417590683
+            ]
+          ],
+          "uncertainty": [
+            [
+              3.591667407931709e-08
+            ]
+          ],
+          "status": "resolved",
+          "reason": null,
+          "maxDisplacementDifference": 0,
+          "maxTimeDifference": 8.979168519829273e-09,
+          "maxOneSidedDifference": 0
+        },
+        "reason": "Every return-map Gershgorin disk lies within the unit circle with margin."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational",
+      "case": 350,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(1)*x*(x^2-1e-32)/(x^2+1e-32)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "stable",
+        "reported": "unstable",
+        "jacobian": {
+          "status": "resolved",
+          "reason": null,
+          "matrix": [
+            [
+              1
+            ]
+          ],
+          "uncertainty": [
+            [
+              2.2737367544323206e-13
+            ]
+          ]
+        },
+        "reason": "Gershgorin disks sufficient with estimated derivative uncertainty."
+      }
+    },
+    {
+      "kind": "wrong local sign sharp rational flow",
+      "case": 351,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(1)*x*(x^2-1e-32)/(x^2+1e-32)"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "periodic",
+        "options": {
+          "period": 1,
+          "steps": 24
+        }
+      },
+      "details": {
+        "expected": "stable",
+        "reported": "unstable",
+        "jacobian": {
+          "matrix": [
+            [
+              2.7182818242652207
+            ]
+          ],
+          "uncertainty": [
+            [
+              2.4701333423138294e-07
+            ]
+          ],
+          "status": "resolved",
+          "reason": null,
+          "maxDisplacementDifference": 0,
+          "maxTimeDifference": 2.2717781874783456e-08,
+          "maxOneSidedDifference": 0
+        },
+        "reason": "Gershgorin disks provide a sufficient outside-unit-circle condition with margin."
+      }
+    },
+    {
+      "kind": "fold approximate root nonzero derivative classification",
+      "case": 395,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              1
+            ]
+          ],
+          "edges": [],
+          "parameters": {
+            "a": 1
+          },
+          "nodeRates": {
+            "x": "a-x^2"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "continuation",
+        "options": {
+          "parameter": "a",
+          "values": [
+            1,
+            0.5,
+            0.1,
+            0.01,
+            0,
+            -0.01,
+            -0.1,
+            0.01,
+            0.1,
+            0.5,
+            1
+          ],
+          "tolerance": 1e-12,
+          "maxIterations": 80
+        }
+      },
+      "details": {
+        "value": 0,
+        "equilibrium": {
+          "status": "converged",
+          "state": [
+            7.62939453124167e-07
+          ],
+          "residual": 5.82076609133403e-13,
+          "iterations": 17,
+          "reason": "Absolute residual tolerance met; this is a numerical candidate, not an existence or uniqueness proof.",
+          "jacobian": null,
+          "tolerance": 1e-12
+        },
+        "stability": {
+          "status": "stable",
+          "state": [
+            7.62939453124167e-07
+          ],
+          "equilibriumResidual": 5.82076609133403e-13,
+          "jacobian": {
+            "status": "resolved",
+            "reason": null,
+            "matrix": [
+              [
+                -1.5258789062483342e-06
+              ]
+            ],
+            "uncertainty": [
+              [
+                1.7456517767459927e-18
+              ]
+            ]
+          },
+          "eigenvalues": [
+            [
+              -1.5258789062483342e-06,
+              0
+            ]
+          ],
+          "gershgorin": {
+            "disks": [
+              {
+                "center": -1.5258789062483342e-06,
+                "radius": 1.7456517767459927e-18,
+                "lower": -1.52587890625008e-06,
+                "upper": -1.5258789062465884e-06
+              }
+            ],
+            "sufficient": "stable"
+          },
+          "hurwitz": {
+            "status": "stable",
+            "reason": "Estimated interval for scalar derivative.",
+            "coefficients": [
+              [
+                0.9999999999988417,
+                1.0000000000011582
+              ]
+            ]
+          },
+          "reason": "Gershgorin disks sufficient with estimated derivative uncertainty.",
+          "classification": "Numerical local-linear diagnostic; not a nonlinear stability proof.",
+          "estimatedNewtonCorrection": 3.8146972656208344e-07
+        }
+      }
+    },
+    {
+      "kind": "fold approximate root nonzero derivative classification",
+      "case": 396,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              -1
+            ]
+          ],
+          "edges": [],
+          "parameters": {
+            "a": 1
+          },
+          "nodeRates": {
+            "x": "a-x^2"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "continuation",
+        "options": {
+          "parameter": "a",
+          "values": [
+            1,
+            0.5,
+            0.1,
+            0.01,
+            0,
+            -0.01,
+            -0.1,
+            0.01,
+            0.1,
+            0.5,
+            1
+          ],
+          "tolerance": 1e-12,
+          "maxIterations": 80
+        }
+      },
+      "details": {
+        "value": 0,
+        "equilibrium": {
+          "status": "converged",
+          "state": [
+            -7.62939453124167e-07
+          ],
+          "residual": 5.82076609133403e-13,
+          "iterations": 17,
+          "reason": "Absolute residual tolerance met; this is a numerical candidate, not an existence or uniqueness proof.",
+          "jacobian": null,
+          "tolerance": 1e-12
+        },
+        "stability": {
+          "status": "unstable",
+          "state": [
+            -7.62939453124167e-07
+          ],
+          "equilibriumResidual": 5.82076609133403e-13,
+          "jacobian": {
+            "status": "resolved",
+            "reason": null,
+            "matrix": [
+              [
+                1.5258789062483342e-06
+              ]
+            ],
+            "uncertainty": [
+              [
+                1.7456517767459927e-18
+              ]
+            ]
+          },
+          "eigenvalues": [
+            [
+              1.5258789062483342e-06,
+              0
+            ]
+          ],
+          "gershgorin": {
+            "disks": [
+              {
+                "center": 1.5258789062483342e-06,
+                "radius": 1.7456517767459927e-18,
+                "lower": 1.5258789062465884e-06,
+                "upper": 1.52587890625008e-06
+              }
+            ],
+            "sufficient": "unstable"
+          },
+          "hurwitz": {
+            "status": "unstable",
+            "reason": "Estimated interval for scalar derivative.",
+            "coefficients": [
+              [
+                -1.0000000000011582,
+                -0.9999999999988417
+              ]
+            ]
+          },
+          "reason": "Gershgorin disks sufficient with estimated derivative uncertainty.",
+          "classification": "Numerical local-linear diagnostic; not a nonlinear stability proof.",
+          "estimatedNewtonCorrection": 3.8146972656208344e-07
+        }
+      }
+    }
+  ],
+  "maximum_absolute_errors": {
+    "local matrix": 4.440892098500626e-16,
+    "local eigenvalues": 9.103828801926284e-15,
+    "flow matrix": 2.3059629428168193e-08,
+    "return multipliers": 6.757048254257825e-10,
+    "equilibrium location": 1.0560339845644418e-08,
+    "sharp rational": 2.0,
+    "sharp rational flow": 2.350402386699977,
+    "oscillator map": 2.460316672615649e-08,
+    "forced map": 1.0001886818766792e-10
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "node": "v24.24.0"
+  }
+}

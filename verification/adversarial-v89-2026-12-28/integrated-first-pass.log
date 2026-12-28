@@ -1,0 +1,181 @@
+587 slider positions checked. All five previews passed interaction, rejection, CSV and restore cases.
+✔ tests/batch.test.mjs (3513.375939ms)
+✔ tests/boundaries.test.mjs (230.079162ms)
+✔ non-grid optimum, holdout and replay (163.123455ms)
+✔ boundary, multiple solutions and flat/nonidentifiable (60.278947ms)
+✔ undefined candidates and holdout handled; never fit holdout to make it valid (78.209214ms)
+✔ input and work limits (1.666304ms)
+PASS comparison: common grid, multiple functions, intersections, discontinuities, tangency caveat, equality, parameters, undefined samples, invalid settings, CSV.
+PASS portable legacy and enhanced comparison state roundtrip.
+✔ tests/comparison.test.mjs (1056.621132ms)
+Archived browser experiment preserved PRNG inputs, classifications and numerical values; max absolute difference 1.6132928326584306e-16. New robust arithmetic/diagnostic fields deliberately supersede byte-identical v89 replay.
+✔ tests/coupled-live-replay.test.mjs (2249.799541ms)
+Headless limits, opt-in isolation, 256-node/1024-edge model, sparse 12000-step run, refinement, storage and work guards passed.
+✔ tests/coupled-system-headless.test.mjs (2057.008945ms)
+✔ Coupled system actual handlers, worker result rendering, cancellation and portable settings (2980.803629ms)
+Coupled system deterministic unit checks passed: exact flux sign, scope, ordering, time-dependence, refinement, safety, limits; 27 malformed specs rejected.
+✔ tests/coupled-system.test.mjs (1059.531337ms)
+PASS narrow rational derivative scale reversal, optional exact derivative cross-check, fold location sensitivity and ordinary linear controls.
+✔ tests/derivative-scale-regression.test.mjs (945.329775ms)
+PASS educational pilot: native levels and links, exact maths, invalid input, portable envelope and integrity, cache asset references.
+✔ tests/education-pilot.test.mjs (566.796318ms)
+PASS all five filters, all-level reset, native open state, invalid and incomplete fallback
+✔ tests/education.test.mjs (173.062777ms)
+✔ Reconstruction UI, synthetic multi-variable evidence, invalidation, CSV and guarded restore (202.085206ms)
+✔ recovers exact synthetic multivariable equation, all subsets and held-out points (10.87515ms)
+✔ changing held-out targets cannot change fitted coefficients or training scores (9.049455ms)
+✔ explicit interleaved row roles fit only marked training rows (3.461193ms)
+✔ rank deficiency reported, no arbitrary coefficient solution (3.057384ms)
+✔ near-collinear full-rank terms withheld by condition indicator (1.337679ms)
+✔ invalid training term affects only containing subsets; undefined holdout score not silently dropped (0.975673ms)
+✔ zero targets and extreme feature scales handled with scale-aware QR (1.190606ms)
+✔ insufficient rows for more coefficients are withheld; invalid inputs rejected (3.529856ms)
+✔ maximum library yields documented candidate cap, no hidden sorting or selection (59.926926ms)
+23 exact arithmetic checks passed
+✔ tests/exact-audit.test.mjs (309.734414ms)
+27 regression checks passed
+✔ tests/expression.test.mjs (126.338765ms)
+1068 slider positions checked for A34–A40
+✔ tests/fields.test.mjs (3240.206103ms)
+4349 slider positions, event boundaries, chart values, CSV and restore checks passed
+✔ tests/finite.test.mjs (3949.079236ms)
+PASS roots, extrema, Simpson estimates, tangent guards, poles, corners, limits.
+PASS compatible enhanced portable roundtrip and invalid analysis rejection.
+✔ tests/function-analysis.test.mjs (633.298002ms)
+Six page modules executed with DOM doubles
+✔ tests/handlers.test.mjs (6281.727668ms)
+207 offline paths and local dependencies checked
+✔ tests/integrity.test.mjs (213.560081ms)
+Projection, pointer, animation, 12-parameter binding, save/restore and plane integral checks passed
+✔ tests/interactions.test.mjs (12666.103423ms)
+9 exact and conservative linear adversarial regression gates passed
+✔ tests/linear-adversarial-regression.test.mjs (134.720487ms)
+✔ exact line and every fifth holdout; fit does not use holdout y (10.189275ms)
+✔ custom bases with nonlinear x dependence and independent coefficients (26.500667ms)
+✔ quadratic and cubic scaled input; narrow translated x (1.238479ms)
+✔ reject singular/ill-conditioned designs and undefined bases; do not bridge poles (14.54704ms)
+✔ CSV bounds, decimal conversion, constant y and duplicates (2.134762ms)
+✔ bounded 1000 input rows, extremes and portable state (39.138497ms)
+✔ Studio DOM double: freeze, download, reveal, restore, stale data cleared (68.169522ms)
+✔ Frozen synthetic demo: lowest training error differs from best challenge; no mutation or refit (10.196916ms)
+✔ Fixed formula, custom and bounded candidates; undefined values and errors are preserved (57.827338ms)
+✔ Exact coordinate matching, inclusive error tolerance, rejected bad/out-of-range input (2.496768ms)
+✔ Checksum and replay: changed frozen point, changed tolerance, and new-file rejection (24.07025ms)
+✔ Restore uses exact coordinate identity and scale-relative comparison; resealed changes rejected (3.566652ms)
+1771561 ordered triples checked, including 85633 degenerate
+2714 slider positions checked across seven models
+✔ tests/models.test.mjs (9646.036812ms)
+PASS: legacy workbook/draft migration, three modes, hidden fields, multiple attachments, sealed round trip, merge/conflict, invalid schema & checksum, old experiments, text export.
+✔ tests/notebook.test.mjs (172.522948ms)
+Offline registration is explicit, existing installation preserved, only OMRL cache keys removed.
+✔ tests/offline-optin.test.mjs (123.841021ms)
+Simulated installation, two interruption modes and offline routing passed
+✔ tests/offline.test.mjs (159.320032ms)
+PASS linear and logarithmic sampling, scenario values, RMS, sensitivities, pole/corner withholding, validation and exports.
+PASS enhanced portable state and unresolved-grid guard.
+✔ tests/parameter-sweep.test.mjs (854.003073ms)
+22 parser audit cases passed
+✔ tests/parser-audit.test.mjs (131.318365ms)
+13 domain cases passed
+✔ tests/parser-domain.test.mjs (133.418242ms)
+13 underflow checks passed
+✔ tests/parser-underflow.test.mjs (158.557917ms)
+{ count: 1030301, repeated: 488, priorErrors: 88 }
+✔ tests/polynomial.test.mjs (1068.113945ms)
+✔ Exact enclosure page: home restore, exact strings, examples, unavailable results, checksum and asynchronous restore safety (45.844646ms)
+PASS rational interval endpoints, exact decimal strings, directed rounding, powers, sign, dependencies, poles, overflow/underflow, unsupported syntax and invalid bindings.
+✔ tests/rational-enclosure.test.mjs (94.791597ms)
+Exact derivative/graph assembly: 200 synthetic configurations, 87399 exact entries; sharp rational derivative +1; unsupported/nonsmooth withholding verified.
+✔ tests/rational-jacobian.test.mjs (465.428389ms)
+PASS exact rational cancellation and mixed-domain checks, integral/plot/sweep gap propagation, benign controls.
+✔ tests/rational-screen-regression.test.mjs (244.921076ms)
+Headless examples, seeded replay, heldout equation fit and error envelope passed
+✔ tests/research-cli.test.mjs (1620.312879ms)
+344 scaled derivative and integral checks passed
+✔ tests/scaling.test.mjs (1180.996455ms)
+Polynomial and linear sweeps {
+  a: 101,
+  b: 101,
+  c: 101,
+  'matrix 0': 2001,
+  'matrix 1': 2001,
+  'matrix 2': 2001,
+  'matrix 3': 2001,
+  'progress AB': 101,
+  'progress BA': 101,
+  az3: 361,
+  el3: 171,
+  elimination: 10
+}
+Calculus sweeps passed
+Universal sweep passed
+All slider sweeps passed {
+  a: 101,
+  b: 101,
+  c: 101,
+  'matrix 0': 2001,
+  'matrix 1': 2001,
+  'matrix 2': 2001,
+  'matrix 3': 2001,
+  'progress AB': 101,
+  'progress BA': 101,
+  az3: 361,
+  el3: 171,
+  elimination: 10,
+  'calculus x': 1001,
+  'calculus a': 1001,
+  'calculus b': 1001,
+  'universal p': 2001,
+  'surface p': 401,
+  'slice x': 201,
+  'slice y': 201,
+  az: 361,
+  el: 81,
+  zoom: 35
+} total 15335
+✔ tests/sliders.test.mjs (159889.479441ms)
+813 slider positions and 1362 operation cells checked for A41–A47
+✔ tests/spaces.test.mjs (3382.533454ms)
+✔ Notebook stale tab does not overwrite another tab record or draft (26.311392ms)
+✔ Studio latest file selection wins and stale read rejection cannot alter newer state (64.472794ms)
+file://REPO/tests/system-periodic.test.mjs:19
+test(()=>{const r=analysePeriodicOrbit(scalar(0,'abs(u)'),{period:1,steps:80});assert.equal(r.status,'unresolved');assert.equal(r.flowMapJacobian.status,'unresolved');assert.equal(r.multipliers,null)});
+                                                                                                                                                  ^
+
+TypeError: Cannot read properties of null (reading 'status')
+    at file://REPO/tests/system-periodic.test.mjs:19:147
+    at test (file://REPO/tests/system-periodic.test.mjs:7:30)
+    at file://REPO/tests/system-periodic.test.mjs:19:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.24.0
+✖ tests/system-periodic.test.mjs (3211.548636ms)
+PASS: 4096 independent PRNG comparisons, 32 analytic refined two-node diffusion trials, independent edge draws, replay, classification, failures, signed weights, invalid settings and work bounds.
+✔ tests/system-perturbation.test.mjs (3249.308164ms)
+34 system equilibrium and stability checks passed
+✔ tests/system-stability.test.mjs (241.130277ms)
+CLI lexical number/duplicate-key guards prevent silent rounding; quoted exact decimals preserved.
+✔ tests/v90-cli-input.test.mjs (1512.609618ms)
+26 targeted candidate regression and profile/limit gates passed
+✔ tests/v90-graph-regression.test.mjs (330.876712ms)
+Sparse variable, term, row, component and role arrays rejected.
+✔ tests/v90-reconstruction-input.test.mjs (202.657719ms)
+✔ coupled portable exact schema, previous release migration, invalid ranges fail before mutating graph (134.872234ms)
+✔ homepage overlapping file selections are last-selected-wins in both orders and stale rejection is ignored (11.559749ms)
+✔ notebook pending cancellation before awaited verification forbids persistence (17.624039ms)
+ℹ tests 73
+ℹ suites 0
+ℹ pass 72
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 165357.541392
+
+✖ failing tests:
+
+test at tests/system-periodic.test.mjs:1:1
+✖ tests/system-periodic.test.mjs (3211.548636ms)
+  'test failed'

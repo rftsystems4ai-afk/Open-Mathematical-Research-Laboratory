@@ -4,6 +4,10 @@ import {compile} from '../parser/expression.mjs';
 import {sum} from '../parser/sampling.mjs';
 export const RECONSTRUCTION_LIMITS=Object.freeze({rows:500,variables:8,terms:8,maxTerms:4,candidates:162,condition:1e7});
 const L=RECONSTRUCTION_LIMITS;
+// Array iteration methods skip holes; require all expected elements to exist.
+// Otherwise malformed direct-JavaScript input could yield missing targets or
+// fewer actual training observations than the validated row count.
+const dense=a=>{for(let i=0;i<a.length;i++)if(!Object.hasOwn(a,i))return false;return true;};
 const valid=v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<=1e100&&(v===0||Math.abs(v)>=1e-100);
 const reserved=new Set(['pi','e','sin','cos','tan','exp','log','sqrt','cbrt','abs','asin','acos','atan','sinh','cosh','tanh','constructor','prototype','Infinity','NaN']);
 const dot=(a,b)=>sum(a.map((v,i)=>v*b[i]));
@@ -16,16 +20,16 @@ const limits=Object.freeze([
  'Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score.'
 ]);
 export function validateReconstruction(input){
- if(!input||!Array.isArray(input.variables)||input.variables.length<1||input.variables.length>L.variables||input.variables.some(v=>typeof v!=='string'||!/^[A-Za-z][A-Za-z0-9_]{0,31}$/.test(v)||reserved.has(v)||/^(infinity|nan)$/i.test(v))||new Set(input.variables).size!==input.variables.length)throw Error('Choose 1–8 distinct valid predictor variable names; constants and functions are reserved.');
+ if(!input||!Array.isArray(input.variables)||input.variables.length<1||input.variables.length>L.variables||!dense(input.variables)||input.variables.some(v=>typeof v!=='string'||!/^[A-Za-z][A-Za-z0-9_]{0,31}$/.test(v)||reserved.has(v)||/^(infinity|nan)$/i.test(v))||new Set(input.variables).size!==input.variables.length)throw Error('Choose 1–8 distinct valid predictor variable names; constants and functions are reserved.');
  const variables=[...input.variables];
- if(!Array.isArray(input.terms)||input.terms.length<1||input.terms.length>L.terms||input.terms.some(t=>typeof t!=='string'||!t.trim()||t.length>256))throw Error('Enter 1–8 candidate expressions of up to 256 characters.');
+ if(!Array.isArray(input.terms)||input.terms.length<1||input.terms.length>L.terms||!dense(input.terms)||input.terms.some(t=>typeof t!=='string'||!t.trim()||t.length>256))throw Error('Enter 1–8 candidate expressions of up to 256 characters.');
  const terms=input.terms.map(t=>t.trim());if(new Set(terms).size!==terms.length)throw Error('Duplicate candidate terms.');
  // Validate identifier references globally; syntax or undefined domain are recorded per term/subset below.
- if(!Array.isArray(input.rows)||input.rows.length<3||input.rows.length>L.rows||input.rows.some(r=>!Array.isArray(r)||r.length!==variables.length+1||!r.every(valid)))throw Error('Provide 3–500 rows of finite predictor values followed by one target value (nonzero magnitude 10^-100 to 10^100).');
+ if(!Array.isArray(input.rows)||input.rows.length<3||input.rows.length>L.rows||!dense(input.rows)||input.rows.some(r=>!Array.isArray(r)||r.length!==variables.length+1||!dense(r)||!r.every(valid)))throw Error('Provide 3–500 rows of finite predictor values followed by one target value (nonzero magnitude 10^-100 to 10^100).');
  const rows=input.rows.map(r=>[...r]);let roles,trainCount;
  if(input.roles!==undefined){
   if(input.trainCount!==undefined)throw Error('Use either explicit row roles or trainCount, not both.');
-  if(!Array.isArray(input.roles)||input.roles.length!==rows.length||input.roles.some(r=>r!=='training'&&r!=='holdout'))throw Error('Each row must be marked training or holdout.');
+  if(!Array.isArray(input.roles)||input.roles.length!==rows.length||!dense(input.roles)||input.roles.some(r=>r!=='training'&&r!=='holdout'))throw Error('Each row must be marked training or holdout.');
   roles=[...input.roles];trainCount=roles.filter(r=>r==='training').length;
  }else{
   trainCount=input.trainCount;if(!Number.isInteger(trainCount)||trainCount<2||trainCount>=rows.length)throw Error('Supply a training row count of at least 2 and reserve at least one held-out row.');

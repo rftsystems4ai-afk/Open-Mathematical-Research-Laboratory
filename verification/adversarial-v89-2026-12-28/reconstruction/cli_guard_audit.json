@@ -1,0 +1,5130 @@
+[
+  {
+    "name": "underflow_target",
+    "request": "{\"type\":\"reconstruction\",\"spec\":{\"variables\":[\"x\"],\"terms\":[\"1\",\"x\"],\"rows\":[[0,1e-999],[1,5],[2,8],[3,11]],\"trainCount\":3,\"maxTerms\":2}}",
+    "expectedSuccess": false,
+    "baseline": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.333333333333334
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 3.2998316455372216,
+                "mae": 2.888888888888889,
+                "maxAbs": 4.333333333333334
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6.666666666666666,
+                "mae": 6.666666666666666,
+                "maxAbs": 6.666666666666666
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 0,
+                  "predicted": 4.333333333333334,
+                  "residual": -4.333333333333334
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.333333333333334,
+                  "residual": 0.6666666666666661
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 4.333333333333334,
+                  "residual": 3.666666666666666
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 4.333333333333334,
+                  "residual": 6.666666666666666
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.199999999999999
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 0.5163977794943223,
+                "mae": 0.39999999999999974,
+                "maxAbs": 0.8000000000000007
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.5999999999999979,
+                "mae": 1.5999999999999979,
+                "maxAbs": 1.5999999999999979
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 0,
+                  "predicted": 0,
+                  "residual": 0
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.199999999999999,
+                  "residual": 0.8000000000000007
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8.399999999999999,
+                  "residual": -0.3999999999999986
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 12.599999999999998,
+                  "residual": -1.5999999999999979
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.674234614174767,
+              "coefficients": [
+                0.3333333333333342,
+                3.9999999999999996
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 0.47140452079103173,
+                "mae": 0.4444444444444447,
+                "maxAbs": 0.6666666666666661
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.3333333333333321,
+                "mae": 1.3333333333333321,
+                "maxAbs": 1.3333333333333321
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 0,
+                  "predicted": 0.3333333333333342,
+                  "residual": -0.3333333333333342
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.333333333333334,
+                  "residual": 0.6666666666666661
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8.333333333333334,
+                  "residual": -0.3333333333333339
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 12.333333333333332,
+                  "residual": -1.3333333333333321
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "status": 1,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": false,
+        "error": "JSON number cannot be represented without losing digits or range: 1e-999. Use a supported finite number."
+      }
+    }
+  },
+  {
+    "name": "integer_rounding",
+    "request": "{\"type\":\"reconstruction\",\"spec\":{\"variables\":[\"x\"],\"terms\":[\"1\",\"x\"],\"rows\":[[0,2],[9007199254740993,5],[2,8],[3,11]],\"trainCount\":3,\"maxTerms\":2}}",
+    "expectedSuccess": false,
+    "baseline": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                9007199254740992,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.449489742783178,
+                "mae": 2,
+                "maxAbs": 3
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6,
+                "mae": 6,
+                "maxAbs": 6
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 5,
+                  "residual": -3
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 5,
+                  "residual": 3
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 5,
+                  "residual": 6
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5.551115123125785e-16
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 4.760952285695232,
+                "mae": 3.3333333333333335,
+                "maxAbs": 7.999999999999999
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 10.999999999999998,
+                "mae": 10.999999999999998,
+                "maxAbs": 10.999999999999998
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5.000000000000002,
+                  "residual": -1.7763568394002505e-15
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 1.110223024625157e-15,
+                  "residual": 7.999999999999999
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 1.6653345369377354e-15,
+                  "residual": 10.999999999999998
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 2.828427124746187,
+              "coefficients": [
+                4.999999999999999,
+                3.321152133443237e-31
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.4494897427831783,
+                "mae": 2.0000000000000004,
+                "maxAbs": 3.000000000000001
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6.000000000000001,
+                "mae": 6.000000000000001,
+                "maxAbs": 6.000000000000001
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 4.999999999999999,
+                  "residual": -2.999999999999999
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5.000000000000002,
+                  "residual": -1.7763568394002505e-15
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 4.999999999999999,
+                  "residual": 3.000000000000001
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 4.999999999999999,
+                  "residual": 6.000000000000001
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "status": 1,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": false,
+        "error": "JSON number cannot be represented without losing digits or range: 9007199254740993. Use a supported finite number."
+      }
+    }
+  },
+  {
+    "name": "fraction_rounding",
+    "request": "{\"type\":\"reconstruction\",\"spec\":{\"variables\":[\"x\"],\"terms\":[\"1\",\"x\"],\"rows\":[[0,2],[1.00000000000000001,5],[2,8],[3,11]],\"trainCount\":3,\"maxTerms\":2}}",
+    "expectedSuccess": false,
+    "baseline": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.449489742783178,
+                "mae": 2,
+                "maxAbs": 3
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6,
+                "mae": 6,
+                "maxAbs": 6
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 5,
+                  "residual": -3
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 5,
+                  "residual": 3
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 5,
+                  "residual": 6
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.199999999999999
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 1.2649110640673518,
+                "mae": 1.0666666666666664,
+                "maxAbs": 2
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.5999999999999979,
+                "mae": 1.5999999999999979,
+                "maxAbs": 1.5999999999999979
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.199999999999999,
+                  "residual": 0.8000000000000007
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8.399999999999999,
+                  "residual": -0.3999999999999986
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 12.599999999999998,
+                  "residual": -1.5999999999999979
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.674234614174767,
+              "coefficients": [
+                1.9999999999999996,
+                3.0000000000000004
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.5639502485114184e-16,
+                "mae": 1.4802973661668753e-16,
+                "maxAbs": 4.440892098500626e-16
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.7763568394002505e-15,
+                "mae": 1.7763568394002505e-15,
+                "maxAbs": 1.7763568394002505e-15
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 1.9999999999999996,
+                  "residual": 4.440892098500626e-16
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8,
+                  "residual": 0
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 11.000000000000002,
+                  "residual": -1.7763568394002505e-15
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "status": 1,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": false,
+        "error": "JSON number cannot be represented without losing digits or range: 1.00000000000000001. Use a supported finite number."
+      }
+    }
+  },
+  {
+    "name": "negative_underflow",
+    "request": "{\"type\":\"reconstruction\",\"spec\":{\"variables\":[\"x\"],\"terms\":[\"1\",\"x\"],\"rows\":[[0,2],[1,-1e-999],[2,8],[3,11]],\"trainCount\":3,\"maxTerms\":2}}",
+    "expectedSuccess": false,
+    "baseline": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                3.3333333333333335
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 3.3993463423951895,
+                "mae": 3.1111111111111107,
+                "maxAbs": 4.666666666666666
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 7.666666666666666,
+                "mae": 7.666666666666666,
+                "maxAbs": 7.666666666666666
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 3.3333333333333335,
+                  "residual": -1.3333333333333335
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 0,
+                  "predicted": 3.3333333333333335,
+                  "residual": -3.3333333333333335
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 3.3333333333333335,
+                  "residual": 4.666666666666666
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 3.3333333333333335,
+                  "residual": 7.666666666666666
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                3.1999999999999993
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.3664319132398464,
+                "mae": 2.266666666666667,
+                "maxAbs": 3.1999999999999993
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.4000000000000021,
+                "mae": 1.4000000000000021,
+                "maxAbs": 1.4000000000000021
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 0,
+                  "predicted": 3.1999999999999993,
+                  "residual": -3.1999999999999993
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 6.399999999999999,
+                  "residual": 1.6000000000000014
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 9.599999999999998,
+                  "residual": 1.4000000000000021
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.674234614174767,
+              "coefficients": [
+                0.33333333333333265,
+                3.000000000000001
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.3570226039551585,
+                "mae": 2.222222222222222,
+                "maxAbs": 3.3333333333333335
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.6666666666666643,
+                "mae": 1.6666666666666643,
+                "maxAbs": 1.6666666666666643
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0.33333333333333265,
+                  "residual": 1.6666666666666674
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 0,
+                  "predicted": 3.3333333333333335,
+                  "residual": -3.3333333333333335
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 6.333333333333335,
+                  "residual": 1.6666666666666652
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 9.333333333333336,
+                  "residual": 1.6666666666666643
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "status": 1,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": false,
+        "error": "JSON number cannot be represented without losing digits or range: -1e-999. Use a supported finite number."
+      }
+    }
+  },
+  {
+    "name": "overflow",
+    "request": "{\"type\":\"reconstruction\",\"spec\":{\"variables\":[\"x\"],\"terms\":[\"1\",\"x\"],\"rows\":[[0,2],[1,1e999],[2,8],[3,11]],\"trainCount\":3,\"maxTerms\":2}}",
+    "expectedSuccess": false,
+    "baseline": {
+      "status": 1,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": false,
+        "error": "Provide 3\u2013500 rows of finite predictor values followed by one target value (nonzero magnitude 10^-100 to 10^100)."
+      }
+    },
+    "candidate": {
+      "status": 1,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": false,
+        "error": "JSON number cannot be represented without losing digits or range: 1e999. Use a supported finite number."
+      }
+    }
+  },
+  {
+    "name": "duplicate_outer_key",
+    "request": "{\"type\":\"enclosure\",\"type\":\"reconstruction\",\"spec\":{\"variables\":[\"x\"],\"terms\":[\"1\",\"x\"],\"rows\":[[0,2],[1,5],[2,8],[3,11]],\"trainCount\":3,\"maxTerms\":2}}",
+    "expectedSuccess": false,
+    "baseline": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.449489742783178,
+                "mae": 2,
+                "maxAbs": 3
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6,
+                "mae": 6,
+                "maxAbs": 6
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 5,
+                  "residual": -3
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 5,
+                  "residual": 3
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 5,
+                  "residual": 6
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.199999999999999
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 1.2649110640673518,
+                "mae": 1.0666666666666664,
+                "maxAbs": 2
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.5999999999999979,
+                "mae": 1.5999999999999979,
+                "maxAbs": 1.5999999999999979
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.199999999999999,
+                  "residual": 0.8000000000000007
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8.399999999999999,
+                  "residual": -0.3999999999999986
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 12.599999999999998,
+                  "residual": -1.5999999999999979
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.674234614174767,
+              "coefficients": [
+                1.9999999999999996,
+                3.0000000000000004
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.5639502485114184e-16,
+                "mae": 1.4802973661668753e-16,
+                "maxAbs": 4.440892098500626e-16
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.7763568394002505e-15,
+                "mae": 1.7763568394002505e-15,
+                "maxAbs": 1.7763568394002505e-15
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 1.9999999999999996,
+                  "residual": 4.440892098500626e-16
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8,
+                  "residual": 0
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 11.000000000000002,
+                  "residual": -1.7763568394002505e-15
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "status": 1,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": false,
+        "error": "Duplicate JSON object key: type"
+      }
+    }
+  },
+  {
+    "name": "duplicate_inner_key",
+    "request": "{\"type\":\"reconstruction\",\"spec\":{\"variables\":[\"x\"],\"terms\":[\"1\",\"x\"],\"rows\":[[0,2],[1,5],[2,8],[3,11]],\"trainCount\":2,\"trainCount\":3,\"maxTerms\":2}}",
+    "expectedSuccess": false,
+    "baseline": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.449489742783178,
+                "mae": 2,
+                "maxAbs": 3
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6,
+                "mae": 6,
+                "maxAbs": 6
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 5,
+                  "residual": -3
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 5,
+                  "residual": 3
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 5,
+                  "residual": 6
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.199999999999999
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 1.2649110640673518,
+                "mae": 1.0666666666666664,
+                "maxAbs": 2
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.5999999999999979,
+                "mae": 1.5999999999999979,
+                "maxAbs": 1.5999999999999979
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.199999999999999,
+                  "residual": 0.8000000000000007
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8.399999999999999,
+                  "residual": -0.3999999999999986
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 12.599999999999998,
+                  "residual": -1.5999999999999979
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.674234614174767,
+              "coefficients": [
+                1.9999999999999996,
+                3.0000000000000004
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.5639502485114184e-16,
+                "mae": 1.4802973661668753e-16,
+                "maxAbs": 4.440892098500626e-16
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.7763568394002505e-15,
+                "mae": 1.7763568394002505e-15,
+                "maxAbs": 1.7763568394002505e-15
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 1.9999999999999996,
+                  "residual": 4.440892098500626e-16
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8,
+                  "residual": 0
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 11.000000000000002,
+                  "residual": -1.7763568394002505e-15
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "status": 1,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": false,
+        "error": "Duplicate JSON object key: trainCount"
+      }
+    }
+  },
+  {
+    "name": "escaped_duplicate_key",
+    "request": "{\"type\":\"reconstruction\",\"spec\":{\"variables\":[\"x\"],\"terms\":[\"1\",\"x\"],\"rows\":[[0,2],[1,5],[2,8],[3,11]],\"trainCount\":2,\"train\\u0043ount\":3,\"maxTerms\":2}}",
+    "expectedSuccess": false,
+    "baseline": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.449489742783178,
+                "mae": 2,
+                "maxAbs": 3
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6,
+                "mae": 6,
+                "maxAbs": 6
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 5,
+                  "residual": -3
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 5,
+                  "residual": 3
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 5,
+                  "residual": 6
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.199999999999999
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 1.2649110640673518,
+                "mae": 1.0666666666666664,
+                "maxAbs": 2
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.5999999999999979,
+                "mae": 1.5999999999999979,
+                "maxAbs": 1.5999999999999979
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.199999999999999,
+                  "residual": 0.8000000000000007
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8.399999999999999,
+                  "residual": -0.3999999999999986
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 12.599999999999998,
+                  "residual": -1.5999999999999979
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.674234614174767,
+              "coefficients": [
+                1.9999999999999996,
+                3.0000000000000004
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.5639502485114184e-16,
+                "mae": 1.4802973661668753e-16,
+                "maxAbs": 4.440892098500626e-16
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.7763568394002505e-15,
+                "mae": 1.7763568394002505e-15,
+                "maxAbs": 1.7763568394002505e-15
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 1.9999999999999996,
+                  "residual": 4.440892098500626e-16
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8,
+                  "residual": 0
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 11.000000000000002,
+                  "residual": -1.7763568394002505e-15
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "status": 1,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": false,
+        "error": "Duplicate JSON object key: trainCount"
+      }
+    }
+  },
+  {
+    "name": "valid_reconstruction",
+    "request": "{\"type\":\"reconstruction\",\"spec\":{\"variables\":[\"x\"],\"terms\":[\"1\",\"x\"],\"rows\":[[0,2],[1,5],[2,8],[3,11]],\"trainCount\":3,\"maxTerms\":2}}",
+    "expectedSuccess": true,
+    "baseline": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.449489742783178,
+                "mae": 2,
+                "maxAbs": 3
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6,
+                "mae": 6,
+                "maxAbs": 6
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 5,
+                  "residual": -3
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 5,
+                  "residual": 3
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 5,
+                  "residual": 6
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.199999999999999
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 1.2649110640673518,
+                "mae": 1.0666666666666664,
+                "maxAbs": 2
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.5999999999999979,
+                "mae": 1.5999999999999979,
+                "maxAbs": 1.5999999999999979
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.199999999999999,
+                  "residual": 0.8000000000000007
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8.399999999999999,
+                  "residual": -0.3999999999999986
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 12.599999999999998,
+                  "residual": -1.5999999999999979
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.674234614174767,
+              "coefficients": [
+                1.9999999999999996,
+                3.0000000000000004
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.5639502485114184e-16,
+                "mae": 1.4802973661668753e-16,
+                "maxAbs": 4.440892098500626e-16
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.7763568394002505e-15,
+                "mae": 1.7763568394002505e-15,
+                "maxAbs": 1.7763568394002505e-15
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 1.9999999999999996,
+                  "residual": 4.440892098500626e-16
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8,
+                  "residual": 0
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 11.000000000000002,
+                  "residual": -1.7763568394002505e-15
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.449489742783178,
+                "mae": 2,
+                "maxAbs": 3
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6,
+                "mae": 6,
+                "maxAbs": 6
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 5,
+                  "residual": -3
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 5,
+                  "residual": 3
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 5,
+                  "residual": 6
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.199999999999999
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 1.2649110640673518,
+                "mae": 1.0666666666666664,
+                "maxAbs": 2
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.5999999999999979,
+                "mae": 1.5999999999999979,
+                "maxAbs": 1.5999999999999979
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.199999999999999,
+                  "residual": 0.8000000000000007
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8.399999999999999,
+                  "residual": -0.3999999999999986
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 12.599999999999998,
+                  "residual": -1.5999999999999979
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.674234614174767,
+              "coefficients": [
+                1.9999999999999996,
+                3.0000000000000004
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.5639502485114184e-16,
+                "mae": 1.4802973661668753e-16,
+                "maxAbs": 4.440892098500626e-16
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.7763568394002505e-15,
+                "mae": 1.7763568394002505e-15,
+                "maxAbs": 1.7763568394002505e-15
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 1.9999999999999996,
+                  "residual": 4.440892098500626e-16
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8,
+                  "residual": 0
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 11.000000000000002,
+                  "residual": -1.7763568394002505e-15
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "valid_decimal_spellings",
+    "request": "{\"type\":\"reconstruction\",\"spec\":{\"variables\":[\"x\"],\"terms\":[\"1\",\"x\"],\"rows\":[[-0.0,2.000e+0],[1e0,5.0],[2,8],[3,11]],\"trainCount\":3,\"maxTerms\":2}}",
+    "expectedSuccess": true,
+    "baseline": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.449489742783178,
+                "mae": 2,
+                "maxAbs": 3
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6,
+                "mae": 6,
+                "maxAbs": 6
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 5,
+                  "residual": -3
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 5,
+                  "residual": 3
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 5,
+                  "residual": 6
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.199999999999999
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 1.2649110640673518,
+                "mae": 1.0666666666666664,
+                "maxAbs": 2
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.5999999999999979,
+                "mae": 1.5999999999999979,
+                "maxAbs": 1.5999999999999979
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.199999999999999,
+                  "residual": 0.8000000000000007
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8.399999999999999,
+                  "residual": -0.3999999999999986
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 12.599999999999998,
+                  "residual": -1.5999999999999979
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.674234614174767,
+              "coefficients": [
+                1.9999999999999996,
+                3.0000000000000004
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.5639502485114184e-16,
+                "mae": 1.4802973661668753e-16,
+                "maxAbs": 4.440892098500626e-16
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.7763568394002505e-15,
+                "mae": 1.7763568394002505e-15,
+                "maxAbs": 1.7763568394002505e-15
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 1.9999999999999996,
+                  "residual": 4.440892098500626e-16
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8,
+                  "residual": 0
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 11.000000000000002,
+                  "residual": -1.7763568394002505e-15
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.449489742783178,
+                "mae": 2,
+                "maxAbs": 3
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6,
+                "mae": 6,
+                "maxAbs": 6
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 5,
+                  "residual": -3
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 5,
+                  "residual": 3
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 5,
+                  "residual": 6
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.199999999999999
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 1.2649110640673518,
+                "mae": 1.0666666666666664,
+                "maxAbs": 2
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.5999999999999979,
+                "mae": 1.5999999999999979,
+                "maxAbs": 1.5999999999999979
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.199999999999999,
+                  "residual": 0.8000000000000007
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8.399999999999999,
+                  "residual": -0.3999999999999986
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 12.599999999999998,
+                  "residual": -1.5999999999999979
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.674234614174767,
+              "coefficients": [
+                1.9999999999999996,
+                3.0000000000000004
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.5639502485114184e-16,
+                "mae": 1.4802973661668753e-16,
+                "maxAbs": 4.440892098500626e-16
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.7763568394002505e-15,
+                "mae": 1.7763568394002505e-15,
+                "maxAbs": 1.7763568394002505e-15
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 1.9999999999999996,
+                  "residual": 4.440892098500626e-16
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8,
+                  "residual": 0
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 11.000000000000002,
+                  "residual": -1.7763568394002505e-15
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "valid_precise_number",
+    "request": "{\"type\":\"reconstruction\",\"spec\":{\"variables\":[\"x\"],\"terms\":[\"1\",\"x\"],\"rows\":[[0,2],[1.2345678901234567,5],[2,8],[3,11]],\"trainCount\":3,\"maxTerms\":2}}",
+    "expectedSuccess": true,
+    "baseline": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1.2345678901234567,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.449489742783178,
+                "mae": 2,
+                "maxAbs": 3
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6,
+                "mae": 6,
+                "maxAbs": 6
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 5,
+                  "residual": -3
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 5,
+                  "residual": 3
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 5,
+                  "residual": 6
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.013795396699679
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 1.1550987088197708,
+                "mae": 0.6907626263695308,
+                "maxAbs": 2
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.041386190099038,
+                "mae": 1.041386190099038,
+                "maxAbs": 1.041386190099038
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.955302914290766,
+                  "residual": 0.0446970857092337
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8.027590793399359,
+                  "residual": -0.02759079339935866
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 12.041386190099038,
+                  "residual": -1.041386190099038
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.735892774371175,
+              "coefficients": [
+                1.8236878921407964,
+                2.9459688735158718
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 0.3287282357331911,
+                "mae": 0.30712431245777544,
+                "maxAbs": 0.46068646868666274
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 0.33840548731158826,
+                "mae": 0.33840548731158826,
+                "maxAbs": 0.33840548731158826
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 1.8236878921407964,
+                  "residual": 0.1763121078592036
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5.460686468686663,
+                  "residual": -0.46068646868666274
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 7.71562563917254,
+                  "residual": 0.28437436082746004
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 10.661594512688412,
+                  "residual": 0.33840548731158826
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1.2345678901234567,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.449489742783178,
+                "mae": 2,
+                "maxAbs": 3
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6,
+                "mae": 6,
+                "maxAbs": 6
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 5,
+                  "residual": -3
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 5,
+                  "residual": 3
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 5,
+                  "residual": 6
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.013795396699679
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 1.1550987088197708,
+                "mae": 0.6907626263695308,
+                "maxAbs": 2
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.041386190099038,
+                "mae": 1.041386190099038,
+                "maxAbs": 1.041386190099038
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.955302914290766,
+                  "residual": 0.0446970857092337
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8.027590793399359,
+                  "residual": -0.02759079339935866
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 12.041386190099038,
+                  "residual": -1.041386190099038
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.735892774371175,
+              "coefficients": [
+                1.8236878921407964,
+                2.9459688735158718
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 0.3287282357331911,
+                "mae": 0.30712431245777544,
+                "maxAbs": 0.46068646868666274
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 0.33840548731158826,
+                "mae": 0.33840548731158826,
+                "maxAbs": 0.33840548731158826
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 1.8236878921407964,
+                  "residual": 0.1763121078592036
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5.460686468686663,
+                  "residual": -0.46068646868666274
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 7.71562563917254,
+                  "residual": 0.28437436082746004
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 10.661594512688412,
+                  "residual": 0.33840548731158826
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "valid_small_number",
+    "request": "{\"type\":\"reconstruction\",\"spec\":{\"variables\":[\"x\"],\"terms\":[\"1\",\"x\"],\"rows\":[[0,2],[1,5e-100],[2,8],[3,11]],\"trainCount\":3,\"maxTerms\":2}}",
+    "expectedSuccess": true,
+    "baseline": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5e-100
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                3.3333333333333335
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 3.3993463423951895,
+                "mae": 3.1111111111111107,
+                "maxAbs": 4.666666666666666
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 7.666666666666666,
+                "mae": 7.666666666666666,
+                "maxAbs": 7.666666666666666
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 3.3333333333333335,
+                  "residual": -1.3333333333333335
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5e-100,
+                  "predicted": 3.3333333333333335,
+                  "residual": -3.3333333333333335
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 3.3333333333333335,
+                  "residual": 4.666666666666666
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 3.3333333333333335,
+                  "residual": 7.666666666666666
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                3.1999999999999993
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.3664319132398464,
+                "mae": 2.266666666666667,
+                "maxAbs": 3.1999999999999993
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.4000000000000021,
+                "mae": 1.4000000000000021,
+                "maxAbs": 1.4000000000000021
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5e-100,
+                  "predicted": 3.1999999999999993,
+                  "residual": -3.1999999999999993
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 6.399999999999999,
+                  "residual": 1.6000000000000014
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 9.599999999999998,
+                  "residual": 1.4000000000000021
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.674234614174767,
+              "coefficients": [
+                0.33333333333333265,
+                3.000000000000001
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.3570226039551585,
+                "mae": 2.222222222222222,
+                "maxAbs": 3.3333333333333335
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.6666666666666643,
+                "mae": 1.6666666666666643,
+                "maxAbs": 1.6666666666666643
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0.33333333333333265,
+                  "residual": 1.6666666666666674
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5e-100,
+                  "predicted": 3.3333333333333335,
+                  "residual": -3.3333333333333335
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 6.333333333333335,
+                  "residual": 1.6666666666666652
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 9.333333333333336,
+                  "residual": 1.6666666666666643
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5e-100
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                3.3333333333333335
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 3.3993463423951895,
+                "mae": 3.1111111111111107,
+                "maxAbs": 4.666666666666666
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 7.666666666666666,
+                "mae": 7.666666666666666,
+                "maxAbs": 7.666666666666666
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 3.3333333333333335,
+                  "residual": -1.3333333333333335
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5e-100,
+                  "predicted": 3.3333333333333335,
+                  "residual": -3.3333333333333335
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 3.3333333333333335,
+                  "residual": 4.666666666666666
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 3.3333333333333335,
+                  "residual": 7.666666666666666
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                3.1999999999999993
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.3664319132398464,
+                "mae": 2.266666666666667,
+                "maxAbs": 3.1999999999999993
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.4000000000000021,
+                "mae": 1.4000000000000021,
+                "maxAbs": 1.4000000000000021
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5e-100,
+                  "predicted": 3.1999999999999993,
+                  "residual": -3.1999999999999993
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 6.399999999999999,
+                  "residual": 1.6000000000000014
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 9.599999999999998,
+                  "residual": 1.4000000000000021
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.674234614174767,
+              "coefficients": [
+                0.33333333333333265,
+                3.000000000000001
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.3570226039551585,
+                "mae": 2.222222222222222,
+                "maxAbs": 3.3333333333333335
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.6666666666666643,
+                "mae": 1.6666666666666643,
+                "maxAbs": 1.6666666666666643
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0.33333333333333265,
+                  "residual": 1.6666666666666674
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5e-100,
+                  "predicted": 3.3333333333333335,
+                  "residual": -3.3333333333333335
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 6.333333333333335,
+                  "residual": 1.6666666666666652
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 9.333333333333336,
+                  "residual": 1.6666666666666643
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "valid_exponent_number",
+    "request": "{\"type\":\"reconstruction\",\"spec\":{\"variables\":[\"x\"],\"terms\":[\"1\",\"x\"],\"rows\":[[0,2],[1e100,5],[2,8],[3,11]],\"trainCount\":3,\"maxTerms\":2}}",
+    "expectedSuccess": true,
+    "baseline": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1e+100,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.449489742783178,
+                "mae": 2,
+                "maxAbs": 3
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6,
+                "mae": 6,
+                "maxAbs": 6
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 5,
+                  "residual": -3
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 5,
+                  "residual": 3
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 5,
+                  "residual": 6
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.999999999999999e-100
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 4.760952285695233,
+                "mae": 3.3333333333333335,
+                "maxAbs": 8
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 11,
+                "mae": 11,
+                "maxAbs": 11
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.999999999999999,
+                  "residual": 8.881784197001252e-16
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 9.999999999999998e-100,
+                  "residual": 8
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 1.4999999999999998e-99,
+                  "residual": 11
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 2.8284271247461867,
+              "coefficients": [
+                4.999999999999999,
+                1.9036359377147238e-115
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.4494897427831783,
+                "mae": 2.0000000000000004,
+                "maxAbs": 3.000000000000001
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6.000000000000001,
+                "mae": 6.000000000000001,
+                "maxAbs": 6.000000000000001
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 4.999999999999999,
+                  "residual": -2.999999999999999
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5.000000000000001,
+                  "residual": -8.881784197001252e-16
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 4.999999999999999,
+                  "residual": 3.000000000000001
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 4.999999999999999,
+                  "residual": 6.000000000000001
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1e+100,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.449489742783178,
+                "mae": 2,
+                "maxAbs": 3
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6,
+                "mae": 6,
+                "maxAbs": 6
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 5,
+                  "residual": -3
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 5,
+                  "residual": 3
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 5,
+                  "residual": 6
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.999999999999999e-100
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 4.760952285695233,
+                "mae": 3.3333333333333335,
+                "maxAbs": 8
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 11,
+                "mae": 11,
+                "maxAbs": 11
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.999999999999999,
+                  "residual": 8.881784197001252e-16
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 9.999999999999998e-100,
+                  "residual": 8
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 1.4999999999999998e-99,
+                  "residual": 11
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 2.8284271247461867,
+              "coefficients": [
+                4.999999999999999,
+                1.9036359377147238e-115
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.4494897427831783,
+                "mae": 2.0000000000000004,
+                "maxAbs": 3.000000000000001
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6.000000000000001,
+                "mae": 6.000000000000001,
+                "maxAbs": 6.000000000000001
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 4.999999999999999,
+                  "residual": -2.999999999999999
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5.000000000000001,
+                  "residual": -8.881784197001252e-16
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 4.999999999999999,
+                  "residual": 3.000000000000001
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 4.999999999999999,
+                  "residual": 6.000000000000001
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "exact_decimal_enclosure",
+    "request": "{\"type\":\"enclosure\",\"spec\":{\"expression\":\"x\",\"bindings\":{\"x\":[\"9007199254740993\",\"9007199254740993\"]}}}",
+    "expectedSuccess": true,
+    "baseline": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "enclosure",
+        "result": {
+          "ok": true,
+          "exactLower": "9007199254740993",
+          "exactUpper": "9007199254740993",
+          "lower": 9007199254740992,
+          "upper": 9007199254740994,
+          "sign": "strictly-positive",
+          "box": {
+            "x": [
+              "9007199254740993",
+              "9007199254740993"
+            ]
+          },
+          "expression": "x",
+          "variables": [
+            "x"
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "enclosure",
+        "result": {
+          "ok": true,
+          "exactLower": "9007199254740993",
+          "exactUpper": "9007199254740993",
+          "lower": 9007199254740992,
+          "upper": 9007199254740994,
+          "sign": "strictly-positive",
+          "box": {
+            "x": [
+              "9007199254740993",
+              "9007199254740993"
+            ]
+          },
+          "expression": "x",
+          "variables": [
+            "x"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "nested_strings_contain_numeric_tokens",
+    "request": "{\"type\":\"enclosure\",\"spec\":{\"expression\":\"x+1e-999\",\"bindings\":{\"x\":[\"1\",\"2\"]}}}",
+    "expectedSuccess": true,
+    "baseline": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "enclosure",
+        "result": {
+          "ok": false,
+          "expression": "x+1e-999",
+          "reason": "Expression withheld: Numerical overflow or underflow"
+        }
+      }
+    },
+    "candidate": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "enclosure",
+        "result": {
+          "ok": false,
+          "expression": "x+1e-999",
+          "reason": "Expression withheld: Numerical overflow or underflow"
+        }
+      }
+    }
+  },
+  {
+    "name": "malformed_json",
+    "request": "{\"type\":\"reconstruction\",\"spec\":{\"variables\":[\"x\"],\"terms\":[\"1\",\"x\"],\"rows\":[[0,2],[1,5],[2,8],[3,11]],\"trainCount\":3,\"maxTerms\":2}",
+    "expectedSuccess": false,
+    "baseline": {
+      "status": 1,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": false,
+        "error": "Expected ',' or '}' after property value in JSON at position 131 (line 1 column 132)"
+      }
+    },
+    "candidate": {
+      "status": 1,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": false,
+        "error": "Expected ',' or '}' after property value in JSON at position 131 (line 1 column 132)"
+      }
+    }
+  },
+  {
+    "name": "nested_distinct_key_names",
+    "request": "{\"type\":\"enclosure\",\"spec\":{\"expression\":\"x+y\",\"bindings\":{\"x\":[\"1\",\"2\"],\"y\":[\"1\",\"2\"]}}}",
+    "expectedSuccess": true,
+    "baseline": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "enclosure",
+        "result": {
+          "ok": true,
+          "exactLower": "2",
+          "exactUpper": "4",
+          "lower": 2,
+          "upper": 4,
+          "sign": "strictly-positive",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "y": [
+              "1",
+              "2"
+            ]
+          },
+          "expression": "x+y",
+          "variables": [
+            "x",
+            "y"
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "enclosure",
+        "result": {
+          "ok": true,
+          "exactLower": "2",
+          "exactUpper": "4",
+          "lower": 2,
+          "upper": 4,
+          "sign": "strictly-positive",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "y": [
+              "1",
+              "2"
+            ]
+          },
+          "expression": "x+y",
+          "variables": [
+            "x",
+            "y"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "escaped_valid_string_key",
+    "request": "{\"type\":\"reconstruction\",\"spe\\u0063\":{\"variables\":[\"x\"],\"terms\":[\"1\",\"x\"],\"rows\":[[0,2],[1,5],[2,8],[3,11]],\"trainCount\":3,\"maxTerms\":2}}",
+    "expectedSuccess": true,
+    "baseline": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.449489742783178,
+                "mae": 2,
+                "maxAbs": 3
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6,
+                "mae": 6,
+                "maxAbs": 6
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 5,
+                  "residual": -3
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 5,
+                  "residual": 3
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 5,
+                  "residual": 6
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.199999999999999
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 1.2649110640673518,
+                "mae": 1.0666666666666664,
+                "maxAbs": 2
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.5999999999999979,
+                "mae": 1.5999999999999979,
+                "maxAbs": 1.5999999999999979
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.199999999999999,
+                  "residual": 0.8000000000000007
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8.399999999999999,
+                  "residual": -0.3999999999999986
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 12.599999999999998,
+                  "residual": -1.5999999999999979
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.674234614174767,
+              "coefficients": [
+                1.9999999999999996,
+                3.0000000000000004
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.5639502485114184e-16,
+                "mae": 1.4802973661668753e-16,
+                "maxAbs": 4.440892098500626e-16
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.7763568394002505e-15,
+                "mae": 1.7763568394002505e-15,
+                "maxAbs": 1.7763568394002505e-15
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 1.9999999999999996,
+                  "residual": 4.440892098500626e-16
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8,
+                  "residual": 0
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 11.000000000000002,
+                  "residual": -1.7763568394002505e-15
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.449489742783178,
+                "mae": 2,
+                "maxAbs": 3
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6,
+                "mae": 6,
+                "maxAbs": 6
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 5,
+                  "residual": -3
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 5,
+                  "residual": 3
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 5,
+                  "residual": 6
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.199999999999999
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 1.2649110640673518,
+                "mae": 1.0666666666666664,
+                "maxAbs": 2
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.5999999999999979,
+                "mae": 1.5999999999999979,
+                "maxAbs": 1.5999999999999979
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.199999999999999,
+                  "residual": 0.8000000000000007
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8.399999999999999,
+                  "residual": -0.3999999999999986
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 12.599999999999998,
+                  "residual": -1.5999999999999979
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.674234614174767,
+              "coefficients": [
+                1.9999999999999996,
+                3.0000000000000004
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.5639502485114184e-16,
+                "mae": 1.4802973661668753e-16,
+                "maxAbs": 4.440892098500626e-16
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.7763568394002505e-15,
+                "mae": 1.7763568394002505e-15,
+                "maxAbs": 1.7763568394002505e-15
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 1.9999999999999996,
+                  "residual": 4.440892098500626e-16
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8,
+                  "residual": 0
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 11.000000000000002,
+                  "residual": -1.7763568394002505e-15
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "valid_escaped_string_token",
+    "request": "{\"type\":\"reconstruction\",\"spec\":{\"variables\":[\"\\u0078\"],\"terms\":[\"1\",\"\\u0078\"],\"rows\":[[0,2],[1,5],[2,8],[3,11]],\"trainCount\":3,\"maxTerms\":2}}",
+    "expectedSuccess": true,
+    "baseline": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.449489742783178,
+                "mae": 2,
+                "maxAbs": 3
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6,
+                "mae": 6,
+                "maxAbs": 6
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 5,
+                  "residual": -3
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 5,
+                  "residual": 3
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 5,
+                  "residual": 6
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.199999999999999
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 1.2649110640673518,
+                "mae": 1.0666666666666664,
+                "maxAbs": 2
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.5999999999999979,
+                "mae": 1.5999999999999979,
+                "maxAbs": 1.5999999999999979
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.199999999999999,
+                  "residual": 0.8000000000000007
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8.399999999999999,
+                  "residual": -0.3999999999999986
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 12.599999999999998,
+                  "residual": -1.5999999999999979
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.674234614174767,
+              "coefficients": [
+                1.9999999999999996,
+                3.0000000000000004
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.5639502485114184e-16,
+                "mae": 1.4802973661668753e-16,
+                "maxAbs": 4.440892098500626e-16
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.7763568394002505e-15,
+                "mae": 1.7763568394002505e-15,
+                "maxAbs": 1.7763568394002505e-15
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 1.9999999999999996,
+                  "residual": 4.440892098500626e-16
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8,
+                  "residual": 0
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 11.000000000000002,
+                  "residual": -1.7763568394002505e-15
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "status": 0,
+      "payload": {
+        "format": "omrl-headless-result",
+        "version": 1,
+        "ok": true,
+        "type": "reconstruction",
+        "result": {
+          "spec": {
+            "variables": [
+              "x"
+            ],
+            "terms": [
+              "1",
+              "x"
+            ],
+            "rows": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                11
+              ]
+            ],
+            "roles": [
+              "training",
+              "training",
+              "training",
+              "holdout"
+            ],
+            "maxTerms": 2
+          },
+          "candidates": [
+            {
+              "termIndices": [
+                0
+              ],
+              "terms": [
+                "1"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                5
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.449489742783178,
+                "mae": 2,
+                "maxAbs": 3
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 6,
+                "mae": 6,
+                "maxAbs": 6
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 5,
+                  "residual": -3
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 5,
+                  "residual": 3
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 5,
+                  "residual": 6
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                1
+              ],
+              "terms": [
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 1,
+              "condition": 1,
+              "coefficients": [
+                4.199999999999999
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 1.2649110640673518,
+                "mae": 1.0666666666666664,
+                "maxAbs": 2
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.5999999999999979,
+                "mae": 1.5999999999999979,
+                "maxAbs": 1.5999999999999979
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 0,
+                  "residual": 2
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 4.199999999999999,
+                  "residual": 0.8000000000000007
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8.399999999999999,
+                  "residual": -0.3999999999999986
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 12.599999999999998,
+                  "residual": -1.5999999999999979
+                }
+              ]
+            },
+            {
+              "termIndices": [
+                0,
+                1
+              ],
+              "terms": [
+                "1",
+                "x"
+              ],
+              "status": "fitted",
+              "rank": 2,
+              "condition": 3.674234614174767,
+              "coefficients": [
+                1.9999999999999996,
+                3.0000000000000004
+              ],
+              "training": {
+                "n": 3,
+                "rmse": 2.5639502485114184e-16,
+                "mae": 1.4802973661668753e-16,
+                "maxAbs": 4.440892098500626e-16
+              },
+              "holdout": {
+                "n": 1,
+                "rmse": 1.7763568394002505e-15,
+                "mae": 1.7763568394002505e-15,
+                "maxAbs": 1.7763568394002505e-15
+              },
+              "holdoutUnresolved": 0,
+              "rows": [
+                {
+                  "index": 1,
+                  "role": "training",
+                  "target": 2,
+                  "predicted": 1.9999999999999996,
+                  "residual": 4.440892098500626e-16
+                },
+                {
+                  "index": 2,
+                  "role": "training",
+                  "target": 5,
+                  "predicted": 5,
+                  "residual": 0
+                },
+                {
+                  "index": 3,
+                  "role": "training",
+                  "target": 8,
+                  "predicted": 8,
+                  "residual": 0
+                },
+                {
+                  "index": 4,
+                  "role": "holdout",
+                  "target": 11,
+                  "predicted": 11.000000000000002,
+                  "residual": -1.7763568394002505e-15
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Candidate expressions are supplied, not derived. Only coefficients are fitted; nonlinear coefficient interactions are outside this model.",
+            "Rank and condition checks concern the scaled training design, not physical identifiability. Correlated terms, omitted variables, noise and limited sampling can yield different compatible equations.",
+            "Holdout observations do not affect fitting. Repeatedly choosing models using this holdout makes it exploratory; use fresh independent observations for confirmation.",
+            "No causal inference, symbolic proof, error bars, derivative estimation or physical validation. Supply independently justified target/derivative observations.",
+            "Numeric domain and size limits apply; undefined training terms invalidate containing subsets. Undefined holdout terms withhold their complete holdout score."
+          ]
+        }
+      }
+    }
+  }
+]

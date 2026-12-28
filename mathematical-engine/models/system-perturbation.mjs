@@ -1,7 +1,7 @@
 // Bounded independent perturbation experiments for prepared dynamical systems.
 // These finite-time numerical comparisons are NOT stability proofs.
 // Mulberry32 PRNG, unsigned 32-bit state. Open uniforms remove exact endpoint draws.
-import {integrate,SYSTEM_LIMITS} from './coupled-system.mjs?v=89';
+import {integrate,SYSTEM_LIMITS} from './coupled-system.mjs?v=90';
 
 export const CAMPAIGN_LIMITS=Object.freeze({trials:128,steps:SYSTEM_LIMITS.steps,stageEvaluations:2000000,scalarStageEvaluations:16000000,expressionWork:30000000});
 const finite=Number.isFinite;
@@ -88,9 +88,14 @@ function plan(system,s,random){
  const initial=system.initial.map((x,i)=>x+s.initialAbsolute*initialDraws[i]);
  const weightDeltas=weights.map((x,i)=>x-system.weights[i]),initialDeltas=initial.map((x,i)=>x-system.initial[i]);
  const valid=[weights,initial,weightDeltas,initialDeltas].every(vector)&&(!s.positiveWeights||weights.every(w=>w>0));
+ // An independently requested nonzero perturbation that rounds away does
+ // not test the requested direction. Zero relative weights intentionally
+ // stay zero, and zero radii intentionally leave that family unchanged.
+ const unresolvedWeightIndices=weightDeltas.flatMap((d,i)=>s.weightRelative>0&&system.weights[i]!==0&&weightDraws[i]!==0&&d===0?[i]:[]);
+ const unresolvedInitialIndices=initialDeltas.flatMap((d,i)=>s.initialAbsolute>0&&initialDraws[i]!==0&&d===0?[i]:[]);
  // JSON-safe evidence even for overflowed draws; no silent nonfinite values.
  const safe=a=>a.map(x=>finite(x)?x:null);
- return {weightDraws,initialDraws,weights:safe(weights),initial:safe(initial),weightDeltas:safe(weightDeltas),initialDeltas:safe(initialDeltas),valid};
+ return {weightDraws,initialDraws,weights:safe(weights),initial:safe(initial),weightDeltas:safe(weightDeltas),initialDeltas:safe(initialDeltas),unresolvedWeightIndices,unresolvedInitialIndices,valid};
 }
 export function runPerturbationCampaign(system,options){
  const settings=validate(system,options),random=campaignUniform(settings.seed);
@@ -98,7 +103,9 @@ export function runPerturbationCampaign(system,options){
  const runs=[],summary={withinThreshold:0,exceedsThreshold:0,withheld:0,failed:0};
  for(let index=0;index<settings.trials;index++){
   const {valid,...perturbation}=plan(system,settings,random);
-  const r=valid?solve(system,settings,perturbation.initial,perturbation.weights):{status:'failed',error:'Perturbation overflow, underflow to a nonpositive weight, or unrepresentable increment.',coarseFinal:null,fineFinal:null,final:null,refinementDifference:null};
+  const unresolved=perturbation.unresolvedWeightIndices.length||perturbation.unresolvedInitialIndices.length;
+  const r=valid&&!unresolved?solve(system,settings,perturbation.initial,perturbation.weights):
+   {status:valid?'withheld':'failed',error:valid?'A requested nonzero perturbation rounded away at working precision; this trial did not test all requested directions.':'Perturbation overflow, underflow to a nonpositive weight, or unrepresentable increment.',coarseFinal:null,fineFinal:null,final:null,refinementDifference:null};
   const record={index,...perturbation,...r,finalDistance:null,maxComponentDeviation:null,withinThreshold:null};
   if(r.final&&baseline.final){
    const d=distance(r.final,baseline.final);

@@ -1,7 +1,8 @@
 // General numerical periodic-return diagnostic for a prepared coupled system.
 // Closure, derivative refinement and spectral margins are numerical evidence only.
-import {integrate,SYSTEM_LIMITS} from './coupled-system.mjs?v=89';
+import {integrate,SYSTEM_LIMITS} from './coupled-system.mjs?v=90';
 import {spectral3} from '../linear/decomposition.mjs';
+import {numericalJacobian} from './system-stability.mjs?v=90';
 export const PERIODIC_LIMITS=Object.freeze({dimension:16,steps:Math.floor(SYSTEM_LIMITS.steps/2),stageEvaluations:600000,expressionWork:30000000});
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
 const vec=v=>Array.isArray(v)&&Array.from(v).every(finite);
@@ -30,7 +31,9 @@ function verifyInput(system,options){
   const spec=system.spec;
   const cost=(map,count)=>Object.values(map??{}).reduce((sum,x)=>sum+(typeof x==='string'&&x.trim()!=='0'?Math.max(1,x.length):0),0)*count;
   const perCall=Math.max(1,cost(spec.nodeRates,spec.nodes.length)+cost(spec.edgeRates,spec.edges.length)+cost(spec.fluxes,spec.edges.length));
-  const stageEvaluations=(6*n+1)*3*steps*4;
+  // Baseline + original spatial/time refinement + five extra paired displacement levels at the fine grid.
+  const generatorCrossCheck=system.autonomous&&typeof system.exactJacobian==='function'?26*n+1:0;
+  const stageEvaluations=((6*n+1)*3+40*n)*steps*4+generatorCrossCheck;
   const expressionWork=stageEvaluations*perCall;
   if(stageEvaluations>PERIODIC_LIMITS.stageEvaluations||expressionWork>PERIODIC_LIMITS.expressionWork)
     throw Error('Periodic-map refinement exceeds the work limit; reduce dimensions, steps or formula complexity.');
@@ -69,7 +72,8 @@ function closureInfo(s,coarse,fine){
 function numericalMapJacobian(system,s,coarse,fine){
   const n=s.initial.length,J=Array.from({length:n},()=>Array(n).fill(0)),U=J.map(r=>r.slice());
   let maxDisplacementDifference=0,maxTimeDifference=0,maxOneSidedDifference=0;
-  const failure=reason=>({status:'unresolved',reason,matrix:null,uncertainty:null,maxDisplacementDifference,maxTimeDifference,maxOneSidedDifference});
+  const scaleProbes={checked:0,unresolved:0,maxRelativeDifference:0};
+  const failure=reason=>({status:'unresolved',reason,matrix:null,uncertainty:null,maxDisplacementDifference,maxTimeDifference,maxOneSidedDifference,scaleProbes});
   for(let j=0;j<n;j++){
     const base=1e-4*Math.max(1,Math.abs(s.initial[j])),samples=[[],[]];
     for(let k=0;k<3;k++){
@@ -111,8 +115,61 @@ function numericalMapJacobian(system,s,coarse,fine){
       if(!finite(uncertainty))return failure('Flow-map derivative uncertainty outside numerical range.');
       J[i][j]=b.estimate;U[i][j]=uncertainty;
     }
+    for(const k of [8,16,24,32,40]){
+      const probe=[];
+      for(const q of [k,k+1]){
+        const h=base/2**q,p=s.initial.slice(),m=s.initial.slice();p[j]+=h;m[j]-=h;
+        const hp=p[j]-s.initial[j],hm=s.initial[j]-m[j];
+        if(!(hp>0&&hm>0&&finite(hp)&&finite(hm)))break;
+        if(4*Number.EPSILON*Math.abs(s.initial[j])/Math.min(hp,hm)>s.derivativeTolerance/32)break;
+        // If baseline cancellation alone makes every component uninformative,
+        // do not spend extra integrations at this displacement.
+        const minNoise=128*Number.EPSILON*Math.max(norm(fine.final),Number.MIN_VALUE)/Math.min(hp,hm);
+        if(J.every(row=>minNoise>s.derivativeTolerance*Math.max(1,Math.abs(row[j]))/16))break;
+        try{probe.push({hp,hm,fp:map(system,s,p,2*s.steps).final,fm:map(system,s,m,2*s.steps).final})}
+        catch(e){
+          if(/cancellation|lost to precision|numerical underflow/i.test(errText(e)))break;
+          return failure('Small-scale flow-map derivative probe: '+errText(e));
+        }
+      }
+      if(probe.length!==2){scaleProbes.unresolved+=n;continue}
+      for(let i=0;i<n;i++){
+        const [a,b]=probe.map(({hp,hm,fp,fm})=>{
+          const l=(fine.final[i]-fm[i])/hm,r=(fp[i]-fine.final[i])/hp,c=(r*hm+l*hp)/(hp+hm);
+          const noise=128*Number.EPSILON*Math.max(norm(fine.final),norm(fp),norm(fm),Number.MIN_VALUE)/Math.min(hp,hm);
+          return {l,r,c,noise};
+        });
+        const d=b.c+(b.c-a.c)/3,left=2*b.l-a.l,right=2*b.r-a.r;
+        const noise=Math.max(a.noise,b.noise),scale=Math.max(1,Math.abs(J[i][j]),Math.abs(d)),target=s.derivativeTolerance*scale;
+        if(![d,left,right,noise,target].every(finite)||noise>target/16){scaleProbes.unresolved++;continue}
+        scaleProbes.checked++;
+        const delta=Math.abs(d-J[i][j]),mismatch=Math.abs(left-right);
+        scaleProbes.maxRelativeDifference=Math.max(scaleProbes.maxRelativeDifference,delta/scale,mismatch/scale);
+        if(delta>target+U[i][j]+8*noise||mismatch>target+U[i][j]+8*noise)
+          return failure('Flow-map derivative estimates disagree at smaller displacements (row '+(i+1)+', column '+(j+1)+').');
+        U[i][j]=Math.max(U[i][j],4*delta,2*mismatch,16*noise);
+      }
+    }
   }
-  return {matrix:J,uncertainty:U,status:'resolved',reason:null,maxDisplacementDifference,maxTimeDifference,maxOneSidedDifference};
+  // At an exactly stationary autonomous scalar state the derivative of the
+  // true flow is exp(T f'(x*)). Use an exact rational derivative when available
+  // as a numerical cross-check, without claiming exp() is exact interval arithmetic.
+  let exactCrossCheck={status:'unavailable'};
+  if(n===1&&system.autonomous&&typeof system.exactJacobian==='function'&&system.rhs(0,s.initial,s.override).every(v=>v===0)){
+    const e=system.exactJacobian(0,s.initial,s.override);
+    if(!e?.ok){
+      if(e?.unsupported)exactCrossCheck={status:'unsupported',reason:e.reason};
+      else return failure('Exact derivative cross-check withheld: '+(e?.reason??'unresolved derivative'));
+    }else{
+      const a=Math.exp(s.period*e.lower?.[0]?.[0]),b=Math.exp(s.period*e.upper?.[0]?.[0]);
+      if(!finite(a)||!finite(b)||a>b||a===0)return failure('Analytical scalar return derivative outside numerical range.');
+      const delta=Math.max(0,a-J[0][0],J[0][0]-b);
+      exactCrossCheck={status:'consistent',expected:[a,b],difference:delta};
+      if(delta>U[0][0]+s.derivativeTolerance*Math.max(1,Math.abs(a),Math.abs(b),Math.abs(J[0][0])))return failure('Flow-map derivative disagrees with the analytical scalar exponential derivative.');
+      U[0][0]=Math.max(U[0][0],Math.abs(J[0][0]-a),Math.abs(J[0][0]-b));
+    }
+  }
+  return {matrix:J,uncertainty:U,status:'resolved',reason:null,maxDisplacementDifference,maxTimeDifference,maxOneSidedDifference,scaleProbes,exactCrossCheck};
 }
 function gershgorin(J,U,margin){
   const disks=J.map((row,i)=>{
@@ -169,6 +226,15 @@ export function analysePeriodicOrbit(system,options={}){
     if(!out.closure.passed){out.reason='The candidate does not meet the closure and step-halving tolerances; multipliers withheld.';return out}
     out.timePeriodicity=checkTimePeriodicity(system,s,fine);
     if(out.timePeriodicity.status==='sampled-inconsistent'){out.reason='Sampled forcing period is inconsistent; periodic multipliers withheld.';return out}
+    if(system.autonomous&&typeof system.exactJacobian==='function'&&system.rhs(0,s.initial,s.override).every(v=>v===0)){
+      // A stationary autonomous orbit is an equilibrium. Before interpreting
+      // the return-map estimate, use all available exact rational partials
+      // to cross-check the local generator at the specified state. This is
+      // especially important for features narrower than any displacement ladder.
+      const check=numericalJacobian(system,{state:s.initial,...s.override});
+      out.equilibriumJacobianCheck=check;
+      if(check.status!=='resolved'){out.reason='Stationary generator derivative cross-check withheld: '+check.reason;return out}
+    }
     const J=numericalMapJacobian(system,s,coarse,fine);out.flowMapJacobian=J;
     if(J.status!=='resolved'){out.reason=J.reason;return out}
     const {matrix,uncertainty}=J,margin=Math.max(s.derivativeTolerance,1e-7);

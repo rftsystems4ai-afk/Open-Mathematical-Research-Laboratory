@@ -1,5 +1,5 @@
 // Numerical analysis of a supported real expression. Candidates are not proofs.
-import {compile} from '../parser/expression.mjs?v=87';
+import {compile} from '../parser/expression.mjs?v=90';
 import {slope,sum} from '../parser/sampling.mjs';
 import {calculateComparison,validateComparison} from './comparison.mjs';
 export const ANALYSIS_INTERVALS=Object.freeze([100,200,600]);

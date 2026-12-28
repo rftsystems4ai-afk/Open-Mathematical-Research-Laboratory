@@ -1,0 +1,9 @@
+{
+  "mode": "candidate",
+  "seed": 291228,
+  "cases": 305,
+  "pass": 305,
+  "wrong": 0,
+  "withheld": 0,
+  "failures": []
+}

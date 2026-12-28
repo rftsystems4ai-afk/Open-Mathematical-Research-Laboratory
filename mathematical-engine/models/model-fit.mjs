@@ -1,5 +1,5 @@
 // Bounded, unweighted least squares. No external runtime or arbitrary code execution.
-import {compile} from '../parser/expression.mjs?v=87';
+import {compile} from '../parser/expression.mjs?v=90';
 import {sum} from '../parser/sampling.mjs';
 import {grid} from '../parser/coordinates.mjs';
 import {boundedSettings,boundedSearch} from './bounded-fit.mjs?v=87';

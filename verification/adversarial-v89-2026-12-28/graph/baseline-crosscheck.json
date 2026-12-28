@@ -1,0 +1,7765 @@
+{
+  "mode": "baseline",
+  "seed": 291227,
+  "cases": 196,
+  "summary": {
+    "general_graph": {
+      "pass_count": 100,
+      "wrong": 0,
+      "withheld": 0,
+      "max_discrete_error": 3.3306690738754696e-16,
+      "max_continuum_error": 5.7659943310577055e-05
+    },
+    "cancellation": {
+      "pass_count": 14,
+      "wrong": 46,
+      "withheld": 0,
+      "max_discrete_error": 1.1972621413014757e+50,
+      "max_continuum_error": 1.1972621413014757e+50
+    },
+    "campaign": {
+      "pass_count": 22,
+      "wrong": 0,
+      "withheld": 0,
+      "max_discrete_error": 3.139849491518021e-16,
+      "max_continuum_error": 0.00039102282975578273
+    },
+    "subnormal": {
+      "pass_count": 8,
+      "wrong": 6,
+      "withheld": 0,
+      "max_discrete_error": 1.0,
+      "max_continuum_error": 0.0
+    }
+  },
+  "failures": [
+    {
+      "index": 100,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 7.307508186654515e+46,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 1.0,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -5e+62,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+63,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": 1e+63,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": 5e+62,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": 0.25,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          9.134385233318143e+46,
+          -1,
+          5e+62,
+          1e+63,
+          -1e+63,
+          -5e+62,
+          -0.25
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                9.134385233318143e+46,
+                -1,
+                5e+62,
+                1e+63,
+                -1e+63,
+                -5e+62,
+                -0.25
+              ]
+            ],
+            "final": [
+              9.134385233318143e+46,
+              -1,
+              5e+62,
+              1e+63,
+              -1e+63,
+              -5e+62,
+              -0.25
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                9.134385233318143e+46,
+                -1,
+                5e+62,
+                1e+63,
+                -1e+63,
+                -5e+62,
+                -0.25
+              ]
+            ],
+            "final": [
+              9.134385233318143e+46,
+              -1,
+              5e+62,
+              1e+63,
+              -1e+63,
+              -5e+62,
+              -0.25
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 101,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 1e+80,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -3.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+80,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -1e+80,
+          3,
+          1e+80
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -9.999999999999999e+79,
+                3,
+                9.999999999999999e+79
+              ]
+            ],
+            "final": [
+              0,
+              -9.999999999999999e+79,
+              3,
+              9.999999999999999e+79
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -9.999999999999999e+79,
+                3,
+                9.999999999999999e+79
+              ]
+            ],
+            "final": [
+              0,
+              -9.999999999999999e+79,
+              3,
+              9.999999999999999e+79
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 102,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 1.0,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -1e+94,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 1e+94,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -1,
+          1e+94,
+          -1e+94
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1,
+                1e+94,
+                -1e+94
+              ]
+            ],
+            "final": [
+              0,
+              -1,
+              1e+94,
+              -1e+94
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1,
+                1e+94,
+                -1e+94
+              ]
+            ],
+            "final": [
+              0,
+              -1,
+              1e+94,
+              -1e+94
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 103,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 0.2,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -5e+45,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 1.25,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 1e+46,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": 5e+45,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": -1e+46,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": 5.0,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          5,
+          5e+45,
+          -1.25,
+          -1e+46,
+          -5e+45,
+          1e+46,
+          -5
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                5,
+                5e+45,
+                -1.25,
+                -1e+46,
+                -5e+45,
+                1e+46,
+                -5
+              ]
+            ],
+            "final": [
+              5,
+              5e+45,
+              -1.25,
+              -1e+46,
+              -5e+45,
+              1e+46,
+              -5
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                5,
+                5e+45,
+                -1.25,
+                -1e+46,
+                -5e+45,
+                1e+46,
+                -5
+              ]
+            ],
+            "final": [
+              5,
+              5e+45,
+              -1.25,
+              -1e+46,
+              -5e+45,
+              1e+46,
+              -5
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 104,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 1e+77,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -7.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+77,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -1e+77,
+          7,
+          1e+77
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1e+77,
+                7,
+                1e+77
+              ]
+            ],
+            "final": [
+              0,
+              -1e+77,
+              7,
+              1e+77
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1e+77,
+                7,
+                1e+77
+              ]
+            ],
+            "final": [
+              0,
+              -1e+77,
+              7,
+              1e+77
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 105,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -1e+85,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 5.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 1e+85,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          1e+85,
+          -5,
+          -1e+85
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1e+85,
+                -5,
+                -1e+85
+              ]
+            ],
+            "final": [
+              0,
+              1e+85,
+              -5,
+              -1e+85
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1e+85,
+                -5,
+                -1e+85
+              ]
+            ],
+            "final": [
+              0,
+              1e+85,
+              -5,
+              -1e+85
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 106,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 0.2,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 5e+92,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -5e+92,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+93,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": 0.5,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": 1e+93,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": 2.0,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          2,
+          -5e+92,
+          5e+92,
+          1e+93,
+          -0.5,
+          -1e+93,
+          -2
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                -5e+92,
+                5e+92,
+                1e+93,
+                -0.5,
+                -1e+93,
+                -2
+              ]
+            ],
+            "final": [
+              2,
+              -5e+92,
+              5e+92,
+              1e+93,
+              -0.5,
+              -1e+93,
+              -2
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                -5e+92,
+                5e+92,
+                1e+93,
+                -0.5,
+                -1e+93,
+                -2
+              ]
+            ],
+            "final": [
+              2,
+              -5e+92,
+              5e+92,
+              1e+93,
+              -0.5,
+              -1e+93,
+              -2
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 107,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -7.0,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -1e+34,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 1e+34,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          7,
+          1e+34,
+          -1e+34
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7.000000000000001,
+                1e+34,
+                -1e+34
+              ]
+            ],
+            "final": [
+              0,
+              7.000000000000001,
+              1e+34,
+              -1e+34
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7.000000000000001,
+                1e+34,
+                -1e+34
+              ]
+            ],
+            "final": [
+              0,
+              7.000000000000001,
+              1e+34,
+              -1e+34
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 109,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 2.3229942915136065e+40,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 1e+57,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -0.75,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -3.0,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": 5e+56,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": -1e+57,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": -5e+56,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          8.711228593176025e+40,
+          -1e+57,
+          0.75,
+          3,
+          -5e+56,
+          1e+57,
+          5e+56
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                8.711228593176024e+40,
+                -1e+57,
+                0.75,
+                3,
+                -5e+56,
+                1e+57,
+                5e+56
+              ]
+            ],
+            "final": [
+              8.711228593176024e+40,
+              -1e+57,
+              0.75,
+              3,
+              -5e+56,
+              1e+57,
+              5e+56
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                8.711228593176024e+40,
+                -1e+57,
+                0.75,
+                3,
+                -5e+56,
+                1e+57,
+                5e+56
+              ]
+            ],
+            "final": [
+              8.711228593176024e+40,
+              -1e+57,
+              0.75,
+              3,
+              -5e+56,
+              1e+57,
+              5e+56
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 110,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 2.0,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 1e+37,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+37,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -2,
+          -1e+37,
+          1e+37
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -2,
+                -1e+37,
+                1e+37
+              ]
+            ],
+            "final": [
+              0,
+              -2,
+              -1e+37,
+              1e+37
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -2,
+                -1e+37,
+                1e+37
+              ]
+            ],
+            "final": [
+              0,
+              -2,
+              -1e+37,
+              1e+37
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 112,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 5e+66,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -1.75,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -5e+66,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": 1e+67,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": -7.0,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": -1e+67,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -5e+66,
+          1.75,
+          5e+66,
+          -1e+67,
+          7,
+          1e+67
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -5e+66,
+                1.75,
+                5e+66,
+                -1e+67,
+                7,
+                1e+67
+              ]
+            ],
+            "final": [
+              0,
+              -5e+66,
+              1.75,
+              5e+66,
+              -1e+67,
+              7,
+              1e+67
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -5e+66,
+                1.75,
+                5e+66,
+                -1e+67,
+                7,
+                1e+67
+              ]
+            ],
+            "final": [
+              0,
+              -5e+66,
+              1.75,
+              5e+66,
+              -1e+67,
+              7,
+              1e+67
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 114,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -1e+47,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -3.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 1e+47,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          1e+47,
+          3,
+          -1e+47
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1e+47,
+                3,
+                -1e+47
+              ]
+            ],
+            "final": [
+              0,
+              1e+47,
+              3,
+              -1e+47
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1e+47,
+                3,
+                -1e+47
+              ]
+            ],
+            "final": [
+              0,
+              1e+47,
+              3,
+              -1e+47
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 115,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -1e+27,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 5e+26,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -5e+26,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": -7.0,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": -1.75,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": 1e+27,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          1e+27,
+          -5e+26,
+          5e+26,
+          7,
+          1.75,
+          -1e+27
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1e+27,
+                -5e+26,
+                5e+26,
+                7.000000000000001,
+                1.7500000000000002,
+                -1e+27
+              ]
+            ],
+            "final": [
+              0,
+              1e+27,
+              -5e+26,
+              5e+26,
+              7.000000000000001,
+              1.7500000000000002,
+              -1e+27
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1e+27,
+                -5e+26,
+                5e+26,
+                7.000000000000001,
+                1.7500000000000002,
+                -1e+27
+              ]
+            ],
+            "final": [
+              0,
+              1e+27,
+              -5e+26,
+              5e+26,
+              7.000000000000001,
+              1.7500000000000002,
+              -1e+27
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 118,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 1.25,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -1e+26,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -5e+25,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": 5e+25,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": 5.0,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": 1e+26,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -1.25,
+          1e+26,
+          5e+25,
+          -5e+25,
+          -5,
+          -1e+26
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1.25,
+                1e+26,
+                5e+25,
+                -5e+25,
+                -5,
+                -1e+26
+              ]
+            ],
+            "final": [
+              0,
+              -1.25,
+              1e+26,
+              5e+25,
+              -5e+25,
+              -5,
+              -1e+26
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1.25,
+                1e+26,
+                5e+25,
+                -5e+25,
+                -5,
+                -1e+26
+              ]
+            ],
+            "final": [
+              0,
+              -1.25,
+              1e+26,
+              5e+25,
+              -5e+25,
+              -5,
+              -1e+26
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 119,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -7.0,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 1e+41,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+41,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          7,
+          -1e+41,
+          1e+41
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7.000000000000001,
+                -1e+41,
+                1e+41
+              ]
+            ],
+            "final": [
+              0,
+              7.000000000000001,
+              -1e+41,
+              1e+41
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7.000000000000001,
+                -1e+41,
+                1e+41
+              ]
+            ],
+            "final": [
+              0,
+              7.000000000000001,
+              -1e+41,
+              1e+41
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 120,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 5.0,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -1e+46,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 1e+46,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -5,
+          1e+46,
+          -1e+46
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -5,
+                1e+46,
+                -1e+46
+              ]
+            ],
+            "final": [
+              0,
+              -5,
+              1e+46,
+              -1e+46
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -5,
+                1e+46,
+                -1e+46
+              ]
+            ],
+            "final": [
+              0,
+              -5,
+              1e+46,
+              -1e+46
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 121,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 0.5,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -1e+25,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 2.0,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": 1e+25,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": 5e+24,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": -5e+24,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -0.5,
+          1e+25,
+          -2,
+          -1e+25,
+          -5e+24,
+          5e+24
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -0.49999999999999994,
+                1e+25,
+                -1.9999999999999998,
+                -1e+25,
+                -5e+24,
+                5e+24
+              ]
+            ],
+            "final": [
+              0,
+              -0.49999999999999994,
+              1e+25,
+              -1.9999999999999998,
+              -1e+25,
+              -5e+24,
+              5e+24
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -0.49999999999999994,
+                1e+25,
+                -1.9999999999999998,
+                -1e+25,
+                -5e+24,
+                5e+24
+              ]
+            ],
+            "final": [
+              0,
+              -0.49999999999999994,
+              1e+25,
+              -1.9999999999999998,
+              -1e+25,
+              -5e+24,
+              5e+24
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 123,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -3.0,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 1e+71,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+71,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          3,
+          -1e+71,
+          1e+71
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                -1e+71,
+                1e+71
+              ]
+            ],
+            "final": [
+              0,
+              3,
+              -1e+71,
+              1e+71
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                -1e+71,
+                1e+71
+              ]
+            ],
+            "final": [
+              0,
+              3,
+              -1e+71,
+              1e+71
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 124,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 5e+28,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 1.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -5e+28,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": 1e+29,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": 0.25,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": -1e+29,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -5e+28,
+          -1,
+          5e+28,
+          -1e+29,
+          -0.25,
+          1e+29
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -5e+28,
+                -1,
+                5e+28,
+                -1e+29,
+                -0.25,
+                1e+29
+              ]
+            ],
+            "final": [
+              0,
+              -5e+28,
+              -1,
+              5e+28,
+              -1e+29,
+              -0.25,
+              1e+29
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -5e+28,
+                -1,
+                5e+28,
+                -1e+29,
+                -0.25,
+                1e+29
+              ]
+            ],
+            "final": [
+              0,
+              -5e+28,
+              -1,
+              5e+28,
+              -1e+29,
+              -0.25,
+              1e+29
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 126,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -1e+74,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 5.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 1e+74,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          1e+74,
+          -5,
+          -1e+74
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1e+74,
+                -5,
+                -1e+74
+              ]
+            ],
+            "final": [
+              0,
+              1e+74,
+              -5,
+              -1e+74
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1e+74,
+                -5,
+                -1e+74
+              ]
+            ],
+            "final": [
+              0,
+              1e+74,
+              -5,
+              -1e+74
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 127,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -5e+69,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -1e+70,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 0.25,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": 1.0,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": 5e+69,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": 1e+70,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          5e+69,
+          1e+70,
+          -0.25,
+          -1,
+          -5e+69,
+          -1e+70
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                5e+69,
+                1e+70,
+                -0.24999999999999997,
+                -0.9999999999999999,
+                -5e+69,
+                -1e+70
+              ]
+            ],
+            "final": [
+              0,
+              5e+69,
+              1e+70,
+              -0.24999999999999997,
+              -0.9999999999999999,
+              -5e+69,
+              -1e+70
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                5e+69,
+                1e+70,
+                -0.24999999999999997,
+                -0.9999999999999999,
+                -5e+69,
+                -1e+70
+              ]
+            ],
+            "final": [
+              0,
+              5e+69,
+              1e+70,
+              -0.24999999999999997,
+              -0.9999999999999999,
+              -5e+69,
+              -1e+70
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 128,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 5.0,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 1e+36,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+36,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -5,
+          -1e+36,
+          1e+36
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -5,
+                -1e+36,
+                1e+36
+              ]
+            ],
+            "final": [
+              0,
+              -5,
+              -1e+36,
+              1e+36
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -5,
+                -1e+36,
+                1e+36
+              ]
+            ],
+            "final": [
+              0,
+              -5,
+              -1e+36,
+              1e+36
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 129,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 5.0,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -1e+43,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 1e+43,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -5,
+          1e+43,
+          -1e+43
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -5,
+                1.0000000000000001e+43,
+                -1.0000000000000001e+43
+              ]
+            ],
+            "final": [
+              0,
+              -5,
+              1.0000000000000001e+43,
+              -1.0000000000000001e+43
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -5,
+                1.0000000000000001e+43,
+                -1.0000000000000001e+43
+              ]
+            ],
+            "final": [
+              0,
+              -5,
+              1.0000000000000001e+43,
+              -1.0000000000000001e+43
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 130,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.1972621413014757e+50,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 1e+67,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 5e+66,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+67,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": -5e+66,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": 1.25,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": 5.0,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          -7.482888383134223e+50,
+          -1e+67,
+          -5e+66,
+          1e+67,
+          5e+66,
+          -1.25,
+          -5
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                -7.482888383134223e+50,
+                -1e+67,
+                -5e+66,
+                1e+67,
+                5e+66,
+                -1.25,
+                -5
+              ]
+            ],
+            "final": [
+              -7.482888383134223e+50,
+              -1e+67,
+              -5e+66,
+              1e+67,
+              5e+66,
+              -1.25,
+              -5
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                -7.482888383134223e+50,
+                -1e+67,
+                -5e+66,
+                1e+67,
+                5e+66,
+                -1.25,
+                -5
+              ]
+            ],
+            "final": [
+              -7.482888383134223e+50,
+              -1e+67,
+              -5e+66,
+              1e+67,
+              5e+66,
+              -1.25,
+              -5
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 131,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -3.0,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -1e+61,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 1e+61,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          3,
+          1e+61,
+          -1e+61
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                1e+61,
+                -1e+61
+              ]
+            ],
+            "final": [
+              0,
+              3,
+              1e+61,
+              -1e+61
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                1e+61,
+                -1e+61
+              ]
+            ],
+            "final": [
+              0,
+              3,
+              1e+61,
+              -1e+61
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 132,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 1e+50,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -7.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+50,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -1e+50,
+          7,
+          1e+50
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1e+50,
+                7,
+                1e+50
+              ]
+            ],
+            "final": [
+              0,
+              -1e+50,
+              7,
+              1e+50
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1e+50,
+                7,
+                1e+50
+              ]
+            ],
+            "final": [
+              0,
+              -1e+50,
+              7,
+              1e+50
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 133,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 1e+68,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 2.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -5e+67,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": -1e+68,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": 0.5,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": 5e+67,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -1e+68,
+          -2,
+          5e+67,
+          1e+68,
+          -0.5,
+          -5e+67
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -9.999999999999998e+67,
+                -1.9999999999999998,
+                4.999999999999999e+67,
+                9.999999999999998e+67,
+                -0.49999999999999994,
+                -4.999999999999999e+67
+              ]
+            ],
+            "final": [
+              0,
+              -9.999999999999998e+67,
+              -1.9999999999999998,
+              4.999999999999999e+67,
+              9.999999999999998e+67,
+              -0.49999999999999994,
+              -4.999999999999999e+67
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -9.999999999999998e+67,
+                -1.9999999999999998,
+                4.999999999999999e+67,
+                9.999999999999998e+67,
+                -0.49999999999999994,
+                -4.999999999999999e+67
+              ]
+            ],
+            "final": [
+              0,
+              -9.999999999999998e+67,
+              -1.9999999999999998,
+              4.999999999999999e+67,
+              9.999999999999998e+67,
+              -0.49999999999999994,
+              -4.999999999999999e+67
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 135,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 5.0,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -1e+81,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 1e+81,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -5,
+          1e+81,
+          -1e+81
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -5,
+                1e+81,
+                -1e+81
+              ]
+            ],
+            "final": [
+              0,
+              -5,
+              1e+81,
+              -1e+81
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -5,
+                1e+81,
+                -1e+81
+              ]
+            ],
+            "final": [
+              0,
+              -5,
+              1e+81,
+              -1e+81
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 136,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -1e+56,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 2.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 0.5,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": 1e+56,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": -5e+55,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": 5e+55,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          1e+56,
+          -2,
+          -0.5,
+          -1e+56,
+          5e+55,
+          -5e+55
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1e+56,
+                -2,
+                -0.5,
+                -1e+56,
+                5e+55,
+                -5e+55
+              ]
+            ],
+            "final": [
+              0,
+              1e+56,
+              -2,
+              -0.5,
+              -1e+56,
+              5e+55,
+              -5e+55
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1e+56,
+                -2,
+                -0.5,
+                -1e+56,
+                5e+55,
+                -5e+55
+              ]
+            ],
+            "final": [
+              0,
+              1e+56,
+              -2,
+              -0.5,
+              -1e+56,
+              5e+55,
+              -5e+55
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 137,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 1e+32,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 5.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+32,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -1e+32,
+          -5,
+          1e+32
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1e+32,
+                -5,
+                1e+32
+              ]
+            ],
+            "final": [
+              0,
+              -1e+32,
+              -5,
+              1e+32
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1e+32,
+                -5,
+                1e+32
+              ]
+            ],
+            "final": [
+              0,
+              -1e+32,
+              -5,
+              1e+32
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 139,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 0.5,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -5e+33,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 1e+34,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": 2.0,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": -1e+34,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": 5e+33,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -0.5,
+          5e+33,
+          -1e+34,
+          -2,
+          1e+34,
+          -5e+33
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -0.49999999999999994,
+                5e+33,
+                -1e+34,
+                -1.9999999999999998,
+                1e+34,
+                -5e+33
+              ]
+            ],
+            "final": [
+              0,
+              -0.49999999999999994,
+              5e+33,
+              -1e+34,
+              -1.9999999999999998,
+              1e+34,
+              -5e+33
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -0.49999999999999994,
+                5e+33,
+                -1e+34,
+                -1.9999999999999998,
+                1e+34,
+                -5e+33
+              ]
+            ],
+            "final": [
+              0,
+              -0.49999999999999994,
+              5e+33,
+              -1e+34,
+              -1.9999999999999998,
+              1e+34,
+              -5e+33
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 141,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -1e+45,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 5.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 1e+45,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          1e+45,
+          -5,
+          -1e+45
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1e+45,
+                -5,
+                -1e+45
+              ]
+            ],
+            "final": [
+              0,
+              1e+45,
+              -5,
+              -1e+45
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1e+45,
+                -5,
+                -1e+45
+              ]
+            ],
+            "final": [
+              0,
+              1e+45,
+              -5,
+              -1e+45
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 142,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 0.2,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -0.75,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -1e+20,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -5e+19,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": 5e+19,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": 1e+20,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": -3.0,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          -3,
+          0.75,
+          100000000000000000000,
+          50000000000000000000,
+          -50000000000000000000,
+          -100000000000000000000,
+          3
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                -3,
+                0.75,
+                100000000000000000000,
+                50000000000000000000,
+                -50000000000000000000,
+                -100000000000000000000,
+                3
+              ]
+            ],
+            "final": [
+              -3,
+              0.75,
+              100000000000000000000,
+              50000000000000000000,
+              -50000000000000000000,
+              -100000000000000000000,
+              3
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                -3,
+                0.75,
+                100000000000000000000,
+                50000000000000000000,
+                -50000000000000000000,
+                -100000000000000000000,
+                3
+              ]
+            ],
+            "final": [
+              -3,
+              0.75,
+              100000000000000000000,
+              50000000000000000000,
+              -50000000000000000000,
+              -100000000000000000000,
+              3
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 143,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -1e+64,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 5.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 1e+64,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          1e+64,
+          -5,
+          -1e+64
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1e+64,
+                -5,
+                -1e+64
+              ]
+            ],
+            "final": [
+              0,
+              1e+64,
+              -5,
+              -1e+64
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1e+64,
+                -5,
+                -1e+64
+              ]
+            ],
+            "final": [
+              0,
+              1e+64,
+              -5,
+              -1e+64
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 145,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 1e+37,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 2.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+37,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": 0.5,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": 5e+36,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": -5e+36,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -1e+37,
+          -2,
+          1e+37,
+          -0.5,
+          -5e+36,
+          5e+36
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1e+37,
+                -1.9999999999999998,
+                1e+37,
+                -0.49999999999999994,
+                -5e+36,
+                5e+36
+              ]
+            ],
+            "final": [
+              0,
+              -1e+37,
+              -1.9999999999999998,
+              1e+37,
+              -0.49999999999999994,
+              -5e+36,
+              5e+36
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1e+37,
+                -1.9999999999999998,
+                1e+37,
+                -0.49999999999999994,
+                -5e+36,
+                5e+36
+              ]
+            ],
+            "final": [
+              0,
+              -1e+37,
+              -1.9999999999999998,
+              1e+37,
+              -0.49999999999999994,
+              -5e+36,
+              5e+36
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 146,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 1e+57,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 5.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+57,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -1e+57,
+          -5,
+          1e+57
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1e+57,
+                -5,
+                1e+57
+              ]
+            ],
+            "final": [
+              0,
+              -1e+57,
+              -5,
+              1e+57
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1e+57,
+                -5,
+                1e+57
+              ]
+            ],
+            "final": [
+              0,
+              -1e+57,
+              -5,
+              1e+57
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 147,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -3.0,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 1e+74,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+74,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          3,
+          -1e+74,
+          1e+74
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                -1e+74,
+                1e+74
+              ]
+            ],
+            "final": [
+              0,
+              3,
+              -1e+74,
+              1e+74
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                -1e+74,
+                1e+74
+              ]
+            ],
+            "final": [
+              0,
+              3,
+              -1e+74,
+              1e+74
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 148,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 0.8,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 5e+72,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -5e+72,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 2.0,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": -1e+73,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": 1e+73,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": 0.5,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0.5,
+          -5e+72,
+          5e+72,
+          -2,
+          1e+73,
+          -1e+73,
+          -0.5
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0.5,
+                -5e+72,
+                5e+72,
+                -2,
+                1e+73,
+                -1e+73,
+                -0.5
+              ]
+            ],
+            "final": [
+              0.5,
+              -5e+72,
+              5e+72,
+              -2,
+              1e+73,
+              -1e+73,
+              -0.5
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0.5,
+                -5e+72,
+                5e+72,
+                -2,
+                1e+73,
+                -1e+73,
+                -0.5
+              ]
+            ],
+            "final": [
+              0.5,
+              -5e+72,
+              5e+72,
+              -2,
+              1e+73,
+              -1e+73,
+              -0.5
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 149,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 1e+77,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": -7.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+77,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -1e+77,
+          7,
+          1e+77
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1e+77,
+                7.000000000000001,
+                1e+77
+              ]
+            ],
+            "final": [
+              0,
+              -1e+77,
+              7.000000000000001,
+              1e+77
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1e+77,
+                7.000000000000001,
+                1e+77
+              ]
+            ],
+            "final": [
+              0,
+              -1e+77,
+              7.000000000000001,
+              1e+77
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 151,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 0.8,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -5e+29,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 1e+30,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 5e+29,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": 2.0,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": -1e+30,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": 0.5,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0.5,
+          5e+29,
+          -1e+30,
+          -5e+29,
+          -2,
+          1e+30,
+          -0.5
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0.49999999999999994,
+                5e+29,
+                -1e+30,
+                -5e+29,
+                -1.9999999999999998,
+                1e+30,
+                -0.49999999999999994
+              ]
+            ],
+            "final": [
+              0.49999999999999994,
+              5e+29,
+              -1e+30,
+              -5e+29,
+              -1.9999999999999998,
+              1e+30,
+              -0.49999999999999994
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0.49999999999999994,
+                5e+29,
+                -1e+30,
+                -5e+29,
+                -1.9999999999999998,
+                1e+30,
+                -0.49999999999999994
+              ]
+            ],
+            "final": [
+              0.49999999999999994,
+              5e+29,
+              -1e+30,
+              -5e+29,
+              -1.9999999999999998,
+              1e+30,
+              -0.49999999999999994
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 152,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -7.0,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 1e+57,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+57,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          7,
+          -1e+57,
+          1e+57
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                -1e+57,
+                1e+57
+              ]
+            ],
+            "final": [
+              0,
+              7,
+              -1e+57,
+              1e+57
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                -1e+57,
+                1e+57
+              ]
+            ],
+            "final": [
+              0,
+              7,
+              -1e+57,
+              1e+57
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 153,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 1e+78,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 5.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+78,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -1e+78,
+          -5,
+          1e+78
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1e+78,
+                -5,
+                1e+78
+              ]
+            ],
+            "final": [
+              0,
+              -1e+78,
+              -5,
+              1e+78
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -1e+78,
+                -5,
+                1e+78
+              ]
+            ],
+            "final": [
+              0,
+              -1e+78,
+              -5,
+              1e+78
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 154,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": 0.25,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 1.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 5e+21,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": -5e+21,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": -1e+22,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": 1e+22,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          -0.25,
+          -1,
+          -5e+21,
+          5e+21,
+          1e+22,
+          -1e+22
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -0.25,
+                -1,
+                -5e+21,
+                5e+21,
+                1e+22,
+                -1e+22
+              ]
+            ],
+            "final": [
+              0,
+              -0.25,
+              -1,
+              -5e+21,
+              5e+21,
+              1e+22,
+              -1e+22
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -0.25,
+                -1,
+                -5e+21,
+                5e+21,
+                1e+22,
+                -1e+22
+              ]
+            ],
+            "final": [
+              0,
+              -0.25,
+              -1,
+              -5e+21,
+              5e+21,
+              1e+22,
+              -1e+22
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 155,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -1e+60,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 5.0,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": 1e+60,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          1e+60,
+          -5,
+          -1e+60
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1e+60,
+                -5,
+                -1e+60
+              ]
+            ],
+            "final": [
+              0,
+              1e+60,
+              -5,
+              -1e+60
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1e+60,
+                -5,
+                -1e+60
+              ]
+            ],
+            "final": [
+              0,
+              1e+60,
+              -5,
+              -1e+60
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 157,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -7.0,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 5e+43,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -5e+43,
+              "state": []
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "weight": -1.75,
+              "state": []
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "weight": -1e+44,
+              "state": []
+            },
+            {
+              "from": 6,
+              "to": 0,
+              "weight": 1e+44,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          7,
+          -5e+43,
+          5e+43,
+          1.75,
+          1e+44,
+          -1e+44
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7.000000000000001,
+                -5e+43,
+                5e+43,
+                1.7500000000000002,
+                1e+44,
+                -1e+44
+              ]
+            ],
+            "final": [
+              0,
+              7.000000000000001,
+              -5e+43,
+              5e+43,
+              1.7500000000000002,
+              1e+44,
+              -1e+44
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7.000000000000001,
+                -5e+43,
+                5e+43,
+                1.7500000000000002,
+                1e+44,
+                -1e+44
+              ]
+            ],
+            "final": [
+              0,
+              7.000000000000001,
+              -5e+43,
+              5e+43,
+              1.7500000000000002,
+              1e+44,
+              -1e+44
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 159,
+      "kind": "cancellation",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "cancellation",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 0,
+              "weight": -3.0,
+              "state": []
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "weight": 1e+57,
+              "state": []
+            },
+            {
+              "from": 3,
+              "to": 0,
+              "weight": -1e+57,
+              "state": []
+            }
+          ],
+          "parameters": {},
+          "nodeRates": {},
+          "edgeRates": {},
+          "fluxes": {
+            "u": "w"
+          }
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          0,
+          3,
+          -1e+57,
+          1e+57
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                -1e+57,
+                1e+57
+              ]
+            ],
+            "final": [
+              0,
+              3,
+              -1e+57,
+              1e+57
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1
+            ],
+            "states": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                -1e+57,
+                1e+57
+              ]
+            ],
+            "final": [
+              0,
+              3,
+              -1e+57,
+              1e+57
+            ]
+          },
+          "difference": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 182,
+      "kind": "subnormal",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "subnormal",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "u": "5e-324"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1000000,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          5e-324
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1000000
+            ],
+            "states": [
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ],
+            "final": [
+              0
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1000000
+            ],
+            "states": [
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ],
+            "final": [
+              0
+            ]
+          },
+          "difference": [
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 183,
+      "kind": "subnormal",
+      "status": "wrong",
+      "error": 1.0,
+      "case": {
+        "kind": "subnormal",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "u": "5e-324"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1000000,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          5e-324
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1000000
+            ],
+            "states": [
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ],
+            "final": [
+              0
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1000000
+            ],
+            "states": [
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ],
+            "final": [
+              0
+            ]
+          },
+          "difference": [
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 186,
+      "kind": "subnormal",
+      "status": "wrong",
+      "error": 0.3333333333333333,
+      "case": {
+        "kind": "subnormal",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "u": "1.5e-323"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1000,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          1.5e-323
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1000
+            ],
+            "states": [
+              [
+                0
+              ],
+              [
+                1.9763e-320
+              ]
+            ],
+            "final": [
+              1.9763e-320
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1000
+            ],
+            "states": [
+              [
+                0
+              ],
+              [
+                1.9763e-320
+              ]
+            ],
+            "final": [
+              1.9763e-320
+            ]
+          },
+          "difference": [
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 187,
+      "kind": "subnormal",
+      "status": "wrong",
+      "error": 0.3333333333333333,
+      "case": {
+        "kind": "subnormal",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "u": "1.5e-323"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 100000,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          1.5e-323
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              100000
+            ],
+            "states": [
+              [
+                0
+              ],
+              [
+                9.8813e-319
+              ]
+            ],
+            "final": [
+              9.8813e-319
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              100000
+            ],
+            "states": [
+              [
+                0
+              ],
+              [
+                9.8813e-319
+              ]
+            ],
+            "final": [
+              9.8813e-319
+            ]
+          },
+          "difference": [
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 194,
+      "kind": "subnormal",
+      "status": "wrong",
+      "error": 4.9406564584124806e-14,
+      "case": {
+        "kind": "subnormal",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "u": "1e-310"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1000,
+          "steps": 1,
+          "method": "heun",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          1e-310
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1000
+            ],
+            "states": [
+              [
+                0
+              ],
+              [
+                1.0000000000000464e-307
+              ]
+            ],
+            "final": [
+              1.0000000000000464e-307
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1000
+            ],
+            "states": [
+              [
+                0
+              ],
+              [
+                1.0000000000000464e-307
+              ]
+            ],
+            "final": [
+              1.0000000000000464e-307
+            ]
+          },
+          "difference": [
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    },
+    {
+      "index": 195,
+      "kind": "subnormal",
+      "status": "wrong",
+      "error": 4.937810640292435e-14,
+      "case": {
+        "kind": "subnormal",
+        "spec": {
+          "nodeFields": [
+            "u"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "u": "1e-310"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "profile": "browser",
+        "options": {
+          "duration": 1000000,
+          "steps": 1,
+          "method": "rk4",
+          "sampleEvery": 1
+        },
+        "rhsTime": 0
+      },
+      "result": {
+        "rhs": [
+          1e-310
+        ],
+        "refinement": {
+          "coarse": {
+            "times": [
+              0,
+              1000000
+            ],
+            "states": [
+              [
+                0
+              ],
+              [
+                9.999999999999476e-305
+              ]
+            ],
+            "final": [
+              9.999999999999476e-305
+            ]
+          },
+          "fine": {
+            "times": [
+              0,
+              1000000
+            ],
+            "states": [
+              [
+                0
+              ],
+              [
+                9.999999999999476e-305
+              ]
+            ],
+            "final": [
+              9.999999999999476e-305
+            ]
+          },
+          "difference": [
+            0
+          ],
+          "maxAbs": 0,
+          "rms": 0,
+          "coarseSteps": 1,
+          "fineSteps": 2
+        }
+      }
+    }
+  ]
+}

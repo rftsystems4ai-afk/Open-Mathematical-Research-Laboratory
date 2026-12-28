@@ -1,4 +1,4 @@
-import {exampleSystem,prepareSystem} from '../mathematical-engine/models/coupled-system.mjs?v=89';
+import {exampleSystem,prepareSystem,SYSTEM_LIMITS} from '../mathematical-engine/models/coupled-system.mjs?v=90';
 import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=89';
 import {representable} from '../mathematical-engine/parser/arithmetic.mjs';
 const $=id=>document.getElementById(id), text=(id,s)=>$(id).textContent=s;
@@ -29,13 +29,30 @@ function writeSpec(spec){
 function settings(){
  return Object.fromEntries(inputs.slice(8).map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));
 }
-function writeSettings(s){
+// Accept the exact previous release control schema and migrate the four new
+// periodic controls to explicit defaults. Never borrow current tab values.
+const PERIODIC_DEFAULTS={period:'6.283185307179586',periodSteps:'200',closureTolerance:'0.000001',derivativeTolerance:'0.0001'};
+function validateSettings(s){
  if(!s||typeof s!=='object'||Array.isArray(s))throw Error('Invalid settings');
- for(const [id,value] of Object.entries(s))if(inputs.slice(8).includes(id)){
-  const e=$(id);if(e.type==='checkbox'){if(typeof value!=='boolean')throw Error('Invalid checkbox setting: '+id)}
-  else if(typeof value!=='string'||value.length>80)throw Error('Invalid control setting: '+id);
+ const all=inputs.slice(8), legacy=all.filter(k=>!Object.hasOwn(PERIODIC_DEFAULTS,k)), keys=Object.keys(s);
+ const exact=set=>keys.length===set.length&&set.every(k=>Object.hasOwn(s,k));
+ const old=exact(legacy);
+ if(!old&&!exact(all))throw Error('Missing or unknown portable control settings');
+ const normalized=old?{...s,...PERIODIC_DEFAULTS}:{...s};
+ const ranges={duration:[SYSTEM_LIMITS.minDuration,SYSTEM_LIMITS.maxDuration],steps:[1,2000,true],eqTolerance:[1e-14,1],eqIterations:[1,100,true],contMin:[-1e100,1e100],contMax:[-1e100,1e100],contCount:[2,31,true],seed:[0,4294967295,true],trials:[1,100,true],weightRelative:[0,1],initialAbsolute:[0,1e100],threshold:[0,1e100],refinementTolerance:[0,1e100],period:[SYSTEM_LIMITS.minDuration,SYSTEM_LIMITS.maxDuration],periodSteps:[4,1000,true],closureTolerance:[1e-12,1e-2],derivativeTolerance:[1e-8,1e-2]};
+ for(const id of all){
+  const value=normalized[id];
+  if(id==='positiveWeights'||id==='pertRefine'){if(typeof value!=='boolean')throw Error('Invalid checkbox setting: '+id);continue}
+  if(typeof value!=='string'||value.length>80)throw Error('Invalid control setting: '+id);
+  if(id==='method'){if(!['rk4','heun'].includes(value))throw Error('Unsupported integration method');continue}
+  if(id==='contParam'){if(value!==''&&!/^[A-Za-z][A-Za-z0-9_]{0,39}$/.test(value.trim()))throw Error('Invalid continuation parameter name');continue}
+  const n=number(value,id),[lo,hi,int]=ranges[id];
+  if(n<lo||n>hi||(int&&!Number.isSafeInteger(n)))throw Error('Control outside supported range: '+id);
  }
- for(const [id,value] of Object.entries(s))if(inputs.slice(8).includes(id)){
+ return {values:normalized,legacy:old};
+}
+function writeSettings(s){
+ for(const [id,value] of Object.entries(s)){
   const e=$(id);if(e.type==='checkbox')e.checked=value;else e.value=value;
  }
 }
@@ -56,7 +73,7 @@ function optionsFor(action){
 function setBusy(b){$('cancelRun').disabled=!b;for(const id of ['simulate','refine','equilibrium','continuation','periodic','perturb'])$(id).disabled=b}
 function clearResult(msg){
  if(activeWorker){activeWorker.terminate();activeWorker=null}
- output=series=csvRows=null;revision++;setBusy(false);
+ output=series=csvRows=null;revision++;setBusy(false);$('network').replaceChildren();$('trajectory').replaceChildren();$('series').replaceChildren();text('graph-caption','Run a numeric investigation to view the validated graph.');text('system-description','No validated system yet.');text('series-caption','');
  $('graph-area').hidden=$('table-area').hidden=true;$('summary').replaceChildren();$('table-area').replaceChildren();text('raw','');
  for(const id of ['exportCSV','exportResult','exportGraph'])$(id).disabled=true;text('status',msg);
 }
@@ -137,7 +154,7 @@ function run(action){
  clearResult('Validating input…');
  try {
   const spec=readSpec(),options=optionsFor(action),token=revision;
-  activeWorker=new Worker(new URL('./coupled-system-worker.mjs?v=89',import.meta.url),{type:'module'});setBusy(true);text('status','Computing locally. You can cancel without losing settings.');
+  activeWorker=new Worker(new URL('./coupled-system-worker.mjs?v=90',import.meta.url),{type:'module'});setBusy(true);text('status','Computing locally. You can cancel without losing settings.');
   activeWorker.onmessage=e=>{if(token!==revision)return;activeWorker?.terminate();activeWorker=null;setBusy(false);if(!e.data.ok){text('status','Calculation withheld: '+e.data.error);return}try{render(e.data.output)}catch(err){clearResult('Could not display result: '+err.message)}};
   activeWorker.onerror=e=>{if(token!==revision)return;clearResult('Calculation worker stopped: '+(e.message||'module unavailable'));};
   activeWorker.postMessage({spec,action,options})
@@ -148,7 +165,7 @@ function download(name,body,mime){
 }
 function csvCell(value){let s=value==null?'':String(value);if(typeof value==='string'&&/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
 async function save(){
- try{const spec=prepareSystem(readSpec()).spec,data=await seal({format:'omrl-experiment',version:1,module:'coupled-system.html',state:{spec,settings:settings()}});download('omrl-coupled-settings.json',data,'application/json');text('fileStatus','Settings exported with local checksum. Results can be downloaded separately.')}
+ try{const spec=prepareSystem(readSpec()).spec,controls=validateSettings(settings()).values,data=await seal({format:'omrl-experiment',version:1,module:'coupled-system.html',state:{spec,settings:controls}});download('omrl-coupled-settings.json',data,'application/json');text('fileStatus','Settings exported with local checksum. Results can be downloaded separately.')}
  catch(e){text('fileStatus','Settings not saved: '+e.message)}
 }
 async function restore(raw,token){
@@ -156,9 +173,10 @@ async function restore(raw,token){
   const {work,integrity}=await unseal(raw);if(token!==fileRevision)return;
   if(work.kind!=='experiment'||work.payload.module!=='coupled-system.html')throw Error('Not a coupled-system settings file');
   const {spec,settings:s}=work.payload.state,validated=prepareSystem(spec).spec;
-  // Validate settings before changing the form. Results are never restored as verified numbers.
-  writeSettings(s);writeSpec(validated);if(typeof s.contParam==='string')$('contParam').value=s.contParam;
-  clearResult('Settings restored. Run a fresh calculation.');text('fileStatus',integrity==='checksum-matched'?'Checksum matched; validated system settings restored.':'Legacy file: source checksum unverified; validated settings restored.');
+  // Validate all portable controls before changing the form. Action-specific constraints are still checked on calculation.
+  const controls=validateSettings(s);
+  writeSpec(validated);writeSettings(controls.values);
+  clearResult('Settings restored. Run a fresh calculation.');text('fileStatus',(integrity==='checksum-matched'?'Checksum matched; validated system and scalar controls restored.':'Legacy file: source checksum unverified; validated system and scalar controls restored.')+(controls.legacy?' Older control schema: periodic controls reset to documented defaults.':'')+' Action-specific constraints are checked when calculating.');
   $('pending').hidden=true;try{sessionStorage.removeItem('omrl-pending-upload')}catch{}
  }catch(e){if(token===fileRevision)text('fileStatus','File not restored: '+e.message)}
 }
@@ -174,4 +192,4 @@ $('saveWork').addEventListener('click',save);$('uploadWork').addEventListener('c
 $('workFile').addEventListener('change',async()=>{const token=++fileRevision,file=$('workFile').files[0];$('workFile').value='';if(!file)return;try{if(file.size>5000000)throw Error('File exceeds 5 MB');await restore(await file.text(),token)}catch(e){if(token===fileRevision)text('fileStatus','File not restored: '+e.message)}});
 $('restorePending').addEventListener('click',()=>{const token=++fileRevision;try{const raw=sessionStorage.getItem('omrl-pending-upload');if(!raw)throw Error('No file waiting');restore(raw,token)}catch(e){text('fileStatus',e.message)}});
 $('cancelPending').addEventListener('click',()=>{fileRevision++;$('pending').hidden=true;try{sessionStorage.removeItem('omrl-pending-upload')}catch{}});
-writeSpec(exampleSystem('diffusion'));try{$('pending').hidden=!sessionStorage.getItem('omrl-pending-upload')}catch{}
+writeSpec(exampleSystem('diffusion'));try{$('pending').hidden=new URLSearchParams(location.search).get('restore')!=='1'||!sessionStorage.getItem('omrl-pending-upload')}catch{}

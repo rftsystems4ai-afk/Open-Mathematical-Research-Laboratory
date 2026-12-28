@@ -1,0 +1,2846 @@
+{
+  "seed": 1330465849,
+  "source": "e162d779704485b1b227e1d393e015ad459c7177",
+  "counts": {
+    "pass": 688,
+    "fail": 6
+  },
+  "records": [
+    {
+      "name": "worker interrupted install does not activate",
+      "status": "pass"
+    },
+    {
+      "name": "worker complete install all actual cached paths exist",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache rational-enclosure.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/rational-enclosure-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/rational-enclosure.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/system-periodic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/rational-enclosure-view.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/rational-enclosure.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/system-periodic.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/coupled-system.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/coupled-system-workflow.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/system-perturbation.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/parser/expression.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/coupled-system-view.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/coupled-system-worker.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/equation-reconstruction-view.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/storage/integrity.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/storage/portable.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/storage/notebook.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/model-studio-view.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/notebook-view.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache ADVANCED-RESEARCH.md",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache coupled-system.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache equation-reconstruction.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/coupled-system.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/coupled-system-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/coupled-system-worker.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/equation-reconstruction-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/coupled-system.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/coupled-system-workflow.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/system-stability.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/system-perturbation.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/equation-reconstruction.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/coupled-system-view.mjs?v=88",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/coupled-system-worker.mjs?v=88",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/equation-reconstruction-view.mjs?v=88",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/coupled-system.mjs?v=88",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/coupled-system-workflow.mjs?v=88",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/system-stability.mjs?v=88",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/system-perturbation.mjs?v=88",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/equation-reconstruction.mjs?v=88",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/storage/integrity.mjs?v=88",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/storage/notebook.mjs?v=88",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/storage/portable.mjs?v=88",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/model-studio-view.mjs?v=88",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/notebook-view.mjs?v=88",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/parser/exact-range.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/linear/decomposition.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/bounded-fit.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/comparison.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/function-analysis.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/model-fit.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/model-studio.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/parameter-sweep.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/parser/expression.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/storage/integrity.mjs?v=85",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/storage/notebook.mjs?v=85",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/storage/portable.mjs?v=85",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/comparison-view.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/function-analysis-view.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/model-fit-view.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/model-studio-view.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/notebook-view.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/parameter-sweep-view.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache verification/model-studio-live-replay-2026-12-28.json",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache model-studio.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/model-studio.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/model-studio-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/model-studio.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache MODEL-STUDIO.md",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache verification/model-studio-results-2026-12-28.json",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache verification/model-studio-preflight-2026-12-28.json",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache RELEASE-READINESS.md",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache verification/release-preflight-results-2026-12-28.json",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache privacy.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache NOTICE.md",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/bounded-fit.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache verification/bounded-fit-results-2026-12-28.json",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache verification/model-fit-live-replay-2026-12-28.json",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/model-fit.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/model-fit-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/model-fit.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache verification/model-fit-results-2026-12-28.json",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache verification/model-fit-nist-2026-12-28.json",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache verification/parameter-sweep-live-replay-2026-12-28.json",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/parameter-sweep.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/parameter-sweep-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/parameter-sweep.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache verification/parameter-sweep-results-2026-12-28.json",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/function-analysis.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/function-analysis-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/function-analysis.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache verification/function-analysis-results-2026-12-28.json",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/comparison.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/comparison-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/comparison.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache verification/comparison-results-2026-12-28.json",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/notebook.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/notebook-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/storage/notebook.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache methods.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache verification/reference-results-2026-12-28.json",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/education.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/education.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache symmetry.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache residues.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache heat.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache descent.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache spectrum.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache monte.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache projection.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/study-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/algebra.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/evolution.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/transforms.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache integers.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache topology.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache optimisation.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache vector.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache complex.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache quadrature.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache curvature.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/plane-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/structures.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/analysis.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/planes.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache geometry.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache ode.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache phase.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache chaos.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache fourier.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache distributions.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache testing.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/dynamics.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/fourier.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/geometry.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/grid.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/models/statistics.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache graph.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache logic.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache sets.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache markov.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache roots.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/polynomial/bisection.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/discrete/networks.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/discrete/logic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/discrete/sets.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/discrete/process.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache counting.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache binomial.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache conditional.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/discrete/finite.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/parser/coordinates.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/linear/projection.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/parser/screen.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/parser/sampling.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/parser/exact.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/polynomial/quadratic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache disciplines/pure.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache disciplines/applied.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache disciplines/discrete.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache disciplines/probability-statistics.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache disciplines/advanced.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache disciplines/computational.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache ",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache index.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache discovery.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache universal.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache explorer.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache surface.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache calculus.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache linear.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/linear/matrix2.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/linear/matrix3.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/linear/elimination.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/linear/decomposition.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache laboratory.html",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/parser/expression.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/storage/portable.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/storage/integrity.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache mathematical-engine/storage/filename.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache manifest.webmanifest",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache icon.svg",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache CONSTITUTION.md",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache LICENSE",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache COMPARISON.md",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache FUNCTION-ANALYSIS.md",
+      "status": "pass"
+    },
+    {
+      "name": "offline exact cache PARAMETER-SWEEP.md",
+      "status": "pass"
+    },
+    {
+      "name": "offline navigation restore coupled-system",
+      "status": "pass"
+    },
+    {
+      "name": "offline navigation restore equation-reconstruction",
+      "status": "pass"
+    },
+    {
+      "name": "offline navigation restore rational-enclosure",
+      "status": "pass"
+    },
+    {
+      "name": "offline navigation restore laboratory",
+      "status": "pass"
+    },
+    {
+      "name": "offline navigation restore model-studio",
+      "status": "pass"
+    },
+    {
+      "name": "offline navigation restore linear",
+      "status": "pass"
+    },
+    {
+      "name": "unknown cache version shared-components/rational-enclosure-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "unknown cache version mathematical-engine/storage/integrity.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "unknown cache version shared-components/coupled-system-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "unknown cache version mathematical-engine/parser/expression.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "worker excludes sibling scope and POST",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency rational-enclosure.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency rational-enclosure.html -> shared-components/model-studio.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency rational-enclosure.html -> shared-components/rational-enclosure-view.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/rational-enclosure-view.mjs -> mathematical-engine/models/rational-enclosure.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/rational-enclosure-view.mjs -> mathematical-engine/storage/integrity.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/rational-enclosure.mjs -> mathematical-engine/parser/expression.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/system-periodic.mjs -> mathematical-engine/models/coupled-system.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/system-periodic.mjs -> mathematical-engine/linear/decomposition.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/coupled-system.mjs -> mathematical-engine/parser/expression.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/coupled-system-workflow.mjs -> mathematical-engine/models/coupled-system.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/coupled-system-workflow.mjs -> mathematical-engine/models/system-stability.mjs?v=88",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/coupled-system-workflow.mjs -> mathematical-engine/models/system-periodic.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/coupled-system-workflow.mjs -> mathematical-engine/models/system-perturbation.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/system-perturbation.mjs -> mathematical-engine/models/coupled-system.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/parser/expression.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/parser/expression.mjs -> mathematical-engine/parser/screen.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/parser/expression.mjs -> mathematical-engine/parser/exact-range.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/coupled-system-view.mjs -> mathematical-engine/models/coupled-system.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/coupled-system-view.mjs -> mathematical-engine/storage/integrity.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/coupled-system-view.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/coupled-system-view.mjs -> shared-components/coupled-system-worker.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/coupled-system-worker.mjs -> mathematical-engine/models/coupled-system-workflow.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/equation-reconstruction-view.mjs -> mathematical-engine/models/equation-reconstruction.mjs?v=88",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/equation-reconstruction-view.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/equation-reconstruction-view.mjs -> mathematical-engine/storage/integrity.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/storage/integrity.mjs -> mathematical-engine/storage/portable.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/storage/notebook.mjs -> mathematical-engine/storage/portable.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/storage/notebook.mjs -> mathematical-engine/storage/integrity.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/model-studio-view.mjs -> mathematical-engine/models/model-studio.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/model-studio-view.mjs -> mathematical-engine/storage/integrity.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/model-studio-view.mjs -> mathematical-engine/parser/coordinates.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/notebook-view.mjs -> mathematical-engine/storage/portable.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/notebook-view.mjs -> mathematical-engine/storage/integrity.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/notebook-view.mjs -> mathematical-engine/storage/notebook.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency coupled-system.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency coupled-system.html -> shared-components/model-studio.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency coupled-system.html -> shared-components/coupled-system.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency coupled-system.html -> shared-components/coupled-system-view.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency equation-reconstruction.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency equation-reconstruction.html -> shared-components/model-studio.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency equation-reconstruction.html -> shared-components/equation-reconstruction-view.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/system-stability.mjs -> mathematical-engine/linear/decomposition.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/equation-reconstruction.mjs -> mathematical-engine/parser/expression.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/equation-reconstruction.mjs -> mathematical-engine/parser/sampling.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/parser/exact-range.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/linear/decomposition.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/linear/decomposition.mjs -> mathematical-engine/linear/elimination.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/bounded-fit.mjs -> mathematical-engine/parser/expression.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/bounded-fit.mjs -> mathematical-engine/parser/coordinates.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/bounded-fit.mjs -> mathematical-engine/parser/sampling.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/comparison.mjs -> mathematical-engine/parser/expression.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/comparison.mjs -> mathematical-engine/parser/coordinates.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/function-analysis.mjs -> mathematical-engine/parser/expression.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/function-analysis.mjs -> mathematical-engine/parser/sampling.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/function-analysis.mjs -> mathematical-engine/models/comparison.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/model-fit.mjs -> mathematical-engine/parser/expression.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/model-fit.mjs -> mathematical-engine/parser/sampling.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/model-fit.mjs -> mathematical-engine/parser/coordinates.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/model-fit.mjs -> mathematical-engine/models/bounded-fit.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/model-fit.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/model-studio.mjs -> mathematical-engine/parser/expression.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/model-studio.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/model-studio.mjs -> mathematical-engine/parser/sampling.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/model-studio.mjs -> mathematical-engine/models/model-fit.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/parameter-sweep.mjs -> mathematical-engine/parser/expression.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/parameter-sweep.mjs -> mathematical-engine/parser/coordinates.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/parameter-sweep.mjs -> mathematical-engine/parser/sampling.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/comparison-view.mjs -> mathematical-engine/models/comparison.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/comparison-view.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/comparison-view.mjs -> mathematical-engine/parser/coordinates.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/function-analysis-view.mjs -> mathematical-engine/models/function-analysis.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/function-analysis-view.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/function-analysis-view.mjs -> mathematical-engine/parser/coordinates.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/model-fit-view.mjs -> mathematical-engine/models/bounded-fit.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/model-fit-view.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/model-fit-view.mjs -> mathematical-engine/parser/coordinates.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/model-fit-view.mjs -> mathematical-engine/models/model-fit.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/parameter-sweep-view.mjs -> mathematical-engine/models/parameter-sweep.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/parameter-sweep-view.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/parameter-sweep-view.mjs -> mathematical-engine/parser/coordinates.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency model-studio.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency model-studio.html -> shared-components/model-studio.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency model-studio.html -> shared-components/model-studio-view.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency privacy.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency methods.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency symmetry.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency symmetry.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency symmetry.html -> mathematical-engine/models/algebra.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency symmetry.html -> shared-components/study-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency symmetry.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency symmetry.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency symmetry.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency symmetry.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency residues.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency residues.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency residues.html -> mathematical-engine/models/algebra.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency residues.html -> shared-components/study-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency residues.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency residues.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency residues.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency residues.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency heat.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency heat.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency heat.html -> mathematical-engine/models/evolution.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency heat.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency heat.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency heat.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency heat.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency descent.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency descent.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency descent.html -> mathematical-engine/models/evolution.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency descent.html -> shared-components/study-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency descent.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency descent.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency descent.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency descent.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency spectrum.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency spectrum.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency spectrum.html -> mathematical-engine/models/transforms.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency spectrum.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency spectrum.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency spectrum.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency spectrum.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency monte.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency monte.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency monte.html -> mathematical-engine/models/evolution.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency monte.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency monte.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency monte.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency monte.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency projection.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency projection.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency projection.html -> mathematical-engine/models/transforms.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency projection.html -> shared-components/study-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency projection.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency projection.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency projection.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency projection.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/study-view.mjs -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/algebra.mjs -> mathematical-engine/models/grid.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/evolution.mjs -> mathematical-engine/models/grid.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/evolution.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/transforms.mjs -> mathematical-engine/models/grid.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/transforms.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency integers.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency integers.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency integers.html -> mathematical-engine/models/structures.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency integers.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency integers.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency integers.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency integers.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency topology.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency topology.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency topology.html -> mathematical-engine/models/structures.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency topology.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency topology.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency topology.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency topology.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency optimisation.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency optimisation.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency optimisation.html -> mathematical-engine/models/analysis.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency optimisation.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency optimisation.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency optimisation.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency optimisation.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency vector.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency vector.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency vector.html -> mathematical-engine/models/planes.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency vector.html -> shared-components/plane-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency vector.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency vector.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency vector.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency vector.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency complex.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency complex.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency complex.html -> mathematical-engine/models/planes.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency complex.html -> shared-components/plane-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency complex.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency complex.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency complex.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency complex.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency quadrature.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency quadrature.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency quadrature.html -> mathematical-engine/models/analysis.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency quadrature.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency quadrature.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency quadrature.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency quadrature.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency curvature.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency curvature.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency curvature.html -> mathematical-engine/models/planes.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency curvature.html -> shared-components/plane-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency curvature.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency curvature.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency curvature.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency curvature.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/plane-view.mjs -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/plane-view.mjs -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/structures.mjs -> mathematical-engine/models/grid.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/analysis.mjs -> mathematical-engine/models/grid.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/analysis.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/planes.mjs -> mathematical-engine/models/grid.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency geometry.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency geometry.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency geometry.html -> mathematical-engine/models/geometry.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency geometry.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency geometry.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency geometry.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency geometry.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency ode.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency ode.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency ode.html -> mathematical-engine/models/dynamics.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency ode.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency ode.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency ode.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency ode.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency phase.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency phase.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency phase.html -> mathematical-engine/models/dynamics.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency phase.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency phase.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency phase.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency phase.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency chaos.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency chaos.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency chaos.html -> mathematical-engine/models/dynamics.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency chaos.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency chaos.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency chaos.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency chaos.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency fourier.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency fourier.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency fourier.html -> mathematical-engine/models/fourier.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency fourier.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency fourier.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency fourier.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency fourier.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency distributions.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency distributions.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency distributions.html -> mathematical-engine/models/statistics.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency distributions.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency distributions.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency distributions.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency distributions.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency testing.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency testing.html -> shared-components/model-view.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency testing.html -> mathematical-engine/models/statistics.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency testing.html -> mathematical-engine/discrete/finite.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency testing.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency testing.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency testing.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency testing.html -> shared-components/models.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/model-view.mjs -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/dynamics.mjs -> mathematical-engine/models/grid.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/fourier.mjs -> mathematical-engine/models/grid.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/geometry.mjs -> mathematical-engine/models/grid.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/statistics.mjs -> mathematical-engine/models/grid.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/models/statistics.mjs -> mathematical-engine/discrete/finite.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency graph.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency graph.html -> mathematical-engine/discrete/networks.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency graph.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency graph.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency graph.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency logic.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency logic.html -> mathematical-engine/discrete/logic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency logic.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency logic.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency logic.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency sets.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency sets.html -> mathematical-engine/discrete/sets.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency sets.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency sets.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency sets.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency markov.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency markov.html -> mathematical-engine/discrete/process.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency markov.html -> mathematical-engine/discrete/finite.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency markov.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency markov.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency markov.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency roots.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency roots.html -> mathematical-engine/polynomial/bisection.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency roots.html -> shared-components/education.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency roots.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency roots.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency roots.html -> shared-components/lab.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency roots.html -> shared-components/education.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/polynomial/bisection.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/discrete/process.mjs -> mathematical-engine/discrete/finite.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency counting.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency counting.html -> mathematical-engine/discrete/finite.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency counting.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency counting.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency binomial.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency binomial.html -> mathematical-engine/discrete/finite.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency binomial.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency binomial.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency conditional.html -> shared-components/experiment.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency conditional.html -> mathematical-engine/discrete/finite.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency conditional.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency conditional.html -> shared-components/finite.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/experiment.mjs -> mathematical-engine/models/grid.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/experiment.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/experiment.mjs -> mathematical-engine/storage/integrity.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency shared-components/experiment.mjs -> mathematical-engine/storage/filename.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/discrete/finite.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/parser/coordinates.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/parser/sampling.mjs -> mathematical-engine/parser/coordinates.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/parser/exact.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/polynomial/quadratic.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency disciplines/pure.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency disciplines/applied.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency disciplines/discrete.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency disciplines/probability-statistics.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency disciplines/advanced.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency disciplines/computational.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency index.html -> mathematical-engine/storage/portable.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency index.html -> mathematical-engine/storage/integrity.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency index.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> shared-components/model-fit-view.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> mathematical-engine/models/model-fit.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> shared-components/parameter-sweep-view.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> mathematical-engine/models/parameter-sweep.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> shared-components/function-analysis-view.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> mathematical-engine/models/function-analysis.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> shared-components/comparison-view.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> mathematical-engine/models/comparison.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> mathematical-engine/parser/coordinates.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> mathematical-engine/parser/sampling.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> mathematical-engine/storage/portable.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> mathematical-engine/storage/notebook.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> mathematical-engine/storage/integrity.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> mathematical-engine/parser/expression.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> shared-components/comparison.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> shared-components/function-analysis.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> shared-components/parameter-sweep.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency universal.html -> shared-components/model-fit.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency explorer.html -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency explorer.html -> mathematical-engine/parser/coordinates.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency explorer.html -> mathematical-engine/polynomial/quadratic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency explorer.html -> mathematical-engine/storage/portable.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency explorer.html -> mathematical-engine/storage/filename.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency explorer.html -> mathematical-engine/storage/integrity.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency surface.html -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency surface.html -> mathematical-engine/linear/projection.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency surface.html -> mathematical-engine/parser/coordinates.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency surface.html -> mathematical-engine/parser/sampling.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency surface.html -> mathematical-engine/storage/portable.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency surface.html -> mathematical-engine/storage/filename.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency surface.html -> mathematical-engine/storage/integrity.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency surface.html -> mathematical-engine/parser/expression.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency calculus.html -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency calculus.html -> mathematical-engine/parser/coordinates.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency calculus.html -> mathematical-engine/parser/sampling.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency calculus.html -> mathematical-engine/storage/integrity.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency calculus.html -> mathematical-engine/storage/filename.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency calculus.html -> mathematical-engine/parser/expression.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency linear.html -> mathematical-engine/linear/projection.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency linear.html -> mathematical-engine/parser/coordinates.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency linear.html -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency linear.html -> mathematical-engine/linear/matrix2.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency linear.html -> mathematical-engine/linear/matrix3.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency linear.html -> mathematical-engine/linear/decomposition.mjs?v=87",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency linear.html -> mathematical-engine/linear/elimination.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency linear.html -> mathematical-engine/storage/integrity.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency linear.html -> mathematical-engine/storage/filename.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/linear/matrix2.mjs -> mathematical-engine/linear/elimination.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/linear/matrix2.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/linear/matrix3.mjs -> mathematical-engine/linear/elimination.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency mathematical-engine/linear/elimination.mjs -> mathematical-engine/parser/arithmetic.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency laboratory.html -> shared-components/catalogue.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency laboratory.html -> shared-components/notebook.css",
+      "status": "pass"
+    },
+    {
+      "name": "offline dependency laboratory.html -> shared-components/notebook-view.mjs?v=89",
+      "status": "pass"
+    },
+    {
+      "observation": "worker coverage",
+      "data": {
+        "cached": 193,
+        "dependencyReferences": 373,
+        "scope": "simulated worker; no browser lifecycle"
+      }
+    },
+    {
+      "name": "actual coupled UI worker action simulate",
+      "status": "pass"
+    },
+    {
+      "name": "actual coupled UI worker action refine",
+      "status": "pass"
+    },
+    {
+      "name": "actual coupled UI worker action equilibrium",
+      "status": "pass"
+    },
+    {
+      "name": "actual coupled UI worker action continuation",
+      "status": "pass"
+    },
+    {
+      "name": "actual coupled UI worker action perturb",
+      "status": "pass"
+    },
+    {
+      "name": "actual coupled UI worker action periodic",
+      "status": "pass"
+    },
+    {
+      "name": "coupled trajectory table/CSV parity",
+      "status": "pass"
+    },
+    {
+      "name": "coupled restoring different system erases stale network graph",
+      "status": "fail",
+      "message": "Expected values to be strictly equal:\n\n10 !== 0\n"
+    },
+    {
+      "observation": "coupled restore network",
+      "data": {
+        "before": 10,
+        "after": 10,
+        "status": "Checksum matched; validated system settings restored.",
+        "caption": "3 nodes · 2 oriented edges (orientation is defined by the input rows; overlapping parallel edges may look like one)."
+      }
+    },
+    {
+      "name": "coupled bad restored duration rejected at restore boundary",
+      "status": "fail",
+      "message": "The input did not match the regular expression /not restored/i. Input:\n\n'Checksum matched; validated system settings restored.'\n"
+    },
+    {
+      "observation": "coupled malformed control accepted",
+      "data": {
+        "duration": "not-a-number",
+        "status": "Checksum matched; validated system settings restored."
+      }
+    },
+    {
+      "name": "coupled incomplete portable control schema rejected",
+      "status": "fail",
+      "message": "The input did not match the regular expression /not restored/i. Input:\n\n'Checksum matched; validated system settings restored.'\n"
+    },
+    {
+      "observation": "coupled partial settings accepted",
+      "data": {
+        "duration": "not-a-number",
+        "status": "Checksum matched; validated system settings restored."
+      }
+    },
+    {
+      "name": "coupled valid settings restored",
+      "status": "pass"
+    },
+    {
+      "name": "coupled legacy clearly qualified",
+      "status": "pass"
+    },
+    {
+      "name": "coupled corrupt settings rejected",
+      "status": "pass"
+    },
+    {
+      "name": "coupled stale worker cancelled",
+      "status": "pass"
+    },
+    {
+      "name": "equation UI exported metrics match CLI",
+      "status": "pass"
+    },
+    {
+      "name": "equation legacy rejected without replacing",
+      "status": "pass"
+    },
+    {
+      "name": "equation forged output regenerated",
+      "status": "pass"
+    },
+    {
+      "name": "rational UI exact report matches CLI",
+      "status": "pass"
+    },
+    {
+      "name": "rational forged output regenerated",
+      "status": "pass"
+    },
+    {
+      "name": "rational legacy rejected",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 0",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 0",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 0",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 1",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 1",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 1",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 2",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 2",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 2",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 3",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 3",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 3",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 4",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 4",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 4",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 5",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 5",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 5",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 6",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 6",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 6",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 7",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 7",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 7",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 8",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 8",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 8",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 9",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 9",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 9",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 10",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 10",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 10",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 11",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 11",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 11",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 12",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 12",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 12",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 13",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 13",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 13",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 14",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 14",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 14",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 15",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 15",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 15",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 16",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 16",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 16",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 17",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 17",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 17",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 18",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 18",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 18",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 19",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 19",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 19",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 20",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 20",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 20",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 21",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 21",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 21",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 22",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 22",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 22",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 23",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 23",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 23",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 24",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 24",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 24",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 25",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 25",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 25",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 26",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 26",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 26",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 27",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 27",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 27",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 28",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 28",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 28",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact portable roundtrip 29",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic exact CLI parity 29",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic notebook attachment 29",
+      "status": "pass"
+    },
+    {
+      "name": "home overlapping latest selection defers older navigation",
+      "status": "fail",
+      "message": "Expected \"actual\" to be strictly unequal to:\n\n'./equation-reconstruction.html?restore=1'"
+    },
+    {
+      "observation": "home overlap first completion",
+      "data": {
+        "href": "./equation-reconstruction.html?restore=1",
+        "pendingModule": "equation-reconstruction.html"
+      }
+    },
+    {
+      "name": "home final handoff to newest file",
+      "status": "pass"
+    },
+    {
+      "name": "home older late completion cannot overwrite latest pending file",
+      "status": "fail",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'equation-reconstruction.html'\n- 'rational-enclosure.html'\n"
+    },
+    {
+      "observation": "home overlap final pending",
+      "data": {
+        "href": "./equation-reconstruction.html?restore=1",
+        "module": "equation-reconstruction.html"
+      }
+    },
+    {
+      "name": "notebook pending handoff appears",
+      "status": "pass"
+    },
+    {
+      "name": "notebook pending cancel stops running restore",
+      "status": "fail",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '{\"version\":2,\"records\":[{\"title\":\"Synthetic pending\",\"notes\":\"\",\"mode\":\"quick\",\"assessment\":\"\",\"sections\":{},\"experiments\":[],\"id\":\"note-pending\",\"created\":\"2026-12-28T00:00:00Z\"}]}'\n- null\n"
+    },
+    {
+      "observation": "notebook cancel during restore",
+      "data": {
+        "stored": "{\"version\":2,\"records\":[{\"title\":\"Synthetic pending\",\"notes\":\"\",\"mode\":\"quick\",\"assessment\":\"\",\"sections\":{},\"experiments\":[],\"id\":\"note-pending\",\"created\":\"2026-12-28T00:00:00Z\"}]}",
+        "pending": false,
+        "status": "Work uploaded locally. Any backed-up draft is preserved as a separate investigation."
+      }
+    }
+  ],
+  "scope": "actual DOM handlers with page fixture, simulated workers/service worker, synthetic CLI calls; no physical device, browser lifecycle, assistive tech"
+}

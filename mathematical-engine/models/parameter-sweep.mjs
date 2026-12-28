@@ -1,5 +1,5 @@
 // One-parameter numerical investigation of a frozen real function.
-import {compile} from '../parser/expression.mjs?v=87';
+import {compile} from '../parser/expression.mjs?v=90';
 import {grid} from '../parser/coordinates.mjs';
 import {slope,sum} from '../parser/sampling.mjs';
 export const P_INTERVALS=Object.freeze([10,20,40]);

@@ -1,0 +1,236 @@
+{
+  "seed": 891229,
+  "configurations": 397,
+  "by_mode": {
+    "stability": 180,
+    "periodic": 125,
+    "equilibrium": 90,
+    "continuation": 2
+  },
+  "passing": {
+    "completed configurations": 397,
+    "classification linear ordinary": 68,
+    "local matrix": 150,
+    "local eigenvalues": 126,
+    "classification linear flow": 45,
+    "flow matrix": 76,
+    "return multipliers": 60,
+    "equilibrium residual": 90,
+    "equilibrium location": 90,
+    "classification near/nonnormal": 22,
+    "classification sharp rational": 6,
+    "matrix sharp rational": 6,
+    "nondifferentiable withheld": 10,
+    "zero derivative no false stability": 10,
+    "closed rotation return": 4,
+    "rotation no false attraction": 4,
+    "oscillator map": 4,
+    "false period rejected": 8,
+    "forced map": 5,
+    "forcing period sampled consistent": 5,
+    "nonperiodic forcing withheld": 1,
+    "fold residual": 18,
+    "fold branch sign": 16,
+    "fold absent root withheld": 4
+  },
+  "withheld": {
+    "linear ordinary:inconclusive": 22,
+    "linear flow:inconclusive": 15,
+    "near/nonnormal flow:marginal": 16,
+    "near/nonnormal:marginal": 34,
+    "sharp rational flow:unresolved": 16,
+    "sharp rational:unresolved": 14,
+    "stiff flow": 5
+  },
+  "failures": [],
+  "adverse": [
+    {
+      "kind": "near-zero confident sign",
+      "case": 278,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x",
+            "y"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(-1e-12)*(x-(0))",
+            "y": "(-1)*(y-(0))"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "near-zero",
+        "reported": "stable",
+        "matrix": [
+          [
+            -1e-12,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "near-zero confident sign",
+      "case": 280,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x",
+            "y"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(-1e-12)*(x-(0))+ (1)*(y-(0))",
+            "y": "(-1)*(y-(0))"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "near-zero",
+        "reported": "stable",
+        "matrix": [
+          [
+            -1e-12,
+            1.0
+          ],
+          [
+            0.0,
+            -1.0
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "near-zero confident sign",
+      "case": 283,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x",
+            "y"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(1e-12)*(x-(0))",
+            "y": "(-1)*(y-(0))"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "near-zero",
+        "reported": "unstable",
+        "matrix": [
+          [
+            1e-12,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "near-zero confident sign",
+      "case": 285,
+      "settings": {
+        "spec": {
+          "nodeFields": [
+            "x",
+            "y"
+          ],
+          "edgeFields": [],
+          "nodes": [
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "edges": [],
+          "parameters": {},
+          "nodeRates": {
+            "x": "(1e-12)*(x-(0))+ (1)*(y-(0))",
+            "y": "(-1)*(y-(0))"
+          },
+          "edgeRates": {},
+          "fluxes": {}
+        },
+        "method": "stability",
+        "options": {}
+      },
+      "details": {
+        "expected": "near-zero",
+        "reported": "unstable",
+        "matrix": [
+          [
+            1e-12,
+            1.0
+          ],
+          [
+            0.0,
+            -1.0
+          ]
+        ]
+      }
+    }
+  ],
+  "maximum_absolute_errors": {
+    "local matrix": 4.440892098500626e-16,
+    "local eigenvalues": 9.103828801926284e-15,
+    "flow matrix": 2.3059629428168193e-08,
+    "return multipliers": 6.757048254257825e-10,
+    "equilibrium location": 1.0560339845644418e-08,
+    "sharp rational": 4.197005403216991e-07,
+    "oscillator map": 2.460316672615649e-08,
+    "forced map": 1.0001886818766792e-10
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "node": "v24.24.0"
+  }
+}

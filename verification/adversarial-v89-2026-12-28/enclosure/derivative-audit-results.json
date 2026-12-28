@@ -1,0 +1,74 @@
+{
+  "seed": 901826,
+  "sympy": "1.14.0",
+  "counts": {
+    "cases": 723,
+    "numeric_derivative_results": 695,
+    "exact_partials_checked": 2041,
+    "withheld": 28
+  },
+  "groups": {
+    "quotient-product": {
+      "cases": 259,
+      "numeric_derivative_results": 259
+    },
+    "pole": {
+      "cases": 1,
+      "withheld": 1
+    },
+    "narrow-feature": {
+      "cases": 130,
+      "numeric_derivative_results": 130
+    },
+    "scale-cancellation": {
+      "cases": 110,
+      "numeric_derivative_results": 110
+    },
+    "abs-away": {
+      "cases": 99,
+      "numeric_derivative_results": 99
+    },
+    "abs-zero": {
+      "cases": 1,
+      "withheld": 1
+    },
+    "integer-power": {
+      "cases": 91,
+      "numeric_derivative_results": 91
+    },
+    "invalid-power": {
+      "cases": 9,
+      "withheld": 9
+    },
+    "unsupported-nonsmooth-domain": {
+      "cases": 17,
+      "withheld": 17
+    },
+    "constant": {
+      "cases": 5,
+      "numeric_derivative_results": 5
+    },
+    "empty-key-domain": {
+      "cases": 1,
+      "numeric_derivative_results": 1
+    }
+  },
+  "failures": [
+    {
+      "case": {
+        "expr": "1/x",
+        "bindings": {
+          "x": 0
+        },
+        "keys": []
+      },
+      "tag": "empty-key-domain",
+      "reason": "point/derivative status should be withheld",
+      "actual": {
+        "ok": true,
+        "partials": {}
+      }
+    }
+  ],
+  "notes": "SymPy exact symbolic derivatives at rational decimal interpretations; no numeric tolerance. Conservative abs-zero and unsupported/domain withholds counted separately. Repeated coordinate names and unrelated coordinates tested. Empty derivative coordinate set needs explicit semantics."
+}

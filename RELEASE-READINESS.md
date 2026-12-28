@@ -83,3 +83,7 @@ Added coupled graph dynamics, numerical stability and parameter continuation, se
 ## 28 December 2026 — higher-scale and verified calculation extensions (v89)
 
 Added explicit local headless graph profile, guarded numerical periodic-return diagnostics, and exact rational interval/sign enclosure for supported syntax. These are model-conditional tools. Public examples are synthetic. See [ADVANCED-RESEARCH.md](ADVANCED-RESEARCH.md). No formal certification, universal PDE/large-periodic stability claims, or automatic release clearance.
+
+## 28 December 2026 — independent advanced-workspace adversarial retest (v90)
+
+[Full failure and repair report](ADVANCED-ADVERSARIAL-RETEST.md). Five cross-review streams tested the published v89 advanced engines and workflows; actual failure records retained, general-purpose corrections integrated and new exact rational Jacobian cross-check. This is not formal public release clearance; HOLD remains.

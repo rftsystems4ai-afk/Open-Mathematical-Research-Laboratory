@@ -1,4 +1,4 @@
-import {encloseRationalBox} from '../mathematical-engine/models/rational-enclosure.mjs?v=89';
+import {encloseRationalBox} from '../mathematical-engine/models/rational-enclosure.mjs?v=90';
 import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=89';
 
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';

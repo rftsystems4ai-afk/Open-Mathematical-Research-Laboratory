@@ -8,7 +8,7 @@ const copy=v=>JSON.parse(JSON.stringify(v));
 const elt=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
 const button=(label,action)=>{const b=elt('button',label);b.type='button';b.onclick=action;return b};
 const status=s=>{$('status').textContent=s};
-let records=[],attachments=[],available=true,busy=false,pendingNotice=null;
+let records=[],attachments=[],available=true,busy=false,pendingNotice=null,restoreRevision=0;
 let recordBaseline=null,draftBaseline=null,oldRecordBaseline=null,oldDraftBaseline=null;
 function unchanged(storageKey,baseline,legacyKey,legacyBaseline){
  if(localStorage.getItem(storageKey)!==baseline||(baseline===null&&localStorage.getItem(legacyKey)!==legacyBaseline))throw Error('Notebook changed in another tab. Export your current work and reload before saving; stored data was not overwritten');
@@ -199,18 +199,19 @@ $('backup').onclick=async()=>{
   if(await download({version:2,records,draft:readDraft()},'omrl-notebook'))$('protection').textContent='Export requested. Verify the file in Files.';
 };
 async function restoreFile(f,fromHome=false){
-  if(!f||busy)return;draftBusy(true);
+  if(!f||busy)return;const token=++restoreRevision;draftBusy(true);
   try{
     if(f.size>5000000)throw Error('Select a work file up to 5 MB');
-    const {work}=await unseal(await f.text());if(work.kind!=='notebook')throw Error('Open this experiment in '+work.payload.module);
+    const {work}=await unseal(await f.text());if(token!==restoreRevision)return;if(work.kind!=='notebook')throw Error('Open this experiment in '+work.payload.module);
     const merged=mergeNotebook({version:2,records,draft:readDraft()},work,crypto.randomUUID(),new Date().toISOString());
-    if(!await ask('Upload saved work without replacing existing investigations or the current draft?'))return;
+    if(!await ask('Upload saved work without replacing existing investigations or the current draft?')||token!==restoreRevision)return;
     persist(merged.records);status('Work uploaded locally. Any backed-up draft is preserved as a separate investigation.');
     if(fromHome)completePending();
-  }catch(e){status(e.message)}
+  }catch(e){if(token===restoreRevision)status(e.message)}
   finally{$('restore').value='';draftBusy(false)}
 }
 $('uploadWork').onclick=()=>$('restore').click();$('restore').onchange=()=>restoreFile($('restore').files[0]);
+function cancelPending(){restoreRevision++;completePending();status('Pending restoration cancelled. Existing research unchanged.')}
 function completePending(){
   try{sessionStorage.removeItem('omrl-pending-upload');history.replaceState(null,'',location.pathname+location.hash);pendingNotice?.remove()}catch(e){status('Work restoration finished, but temporary upload cleanup failed.')}
 }
@@ -220,7 +221,7 @@ async function pendingUpload(){
     const raw=sessionStorage.getItem('omrl-pending-upload');if(!raw)return;
     const {work}=await unseal(raw);if(work.kind!=='notebook')throw Error('Choose a notebook backup.');
     const n=elt('section','Work file ready to restore. Current research will remain. ');n.className='notice';pendingNotice=n;
-    n.append(button('Restore Work',()=>restoreFile(new File([raw],'omrl-work.json'),true)),button('Cancel',completePending));
+    n.append(button('Restore Work',()=>restoreFile(new File([raw],'omrl-work.json'),true)),button('Cancel',cancelPending));
     document.querySelector('main').prepend(n);
   }catch(e){status('Pending work unavailable: '+e.message)}
 }

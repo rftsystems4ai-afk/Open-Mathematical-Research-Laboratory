@@ -1,0 +1,36 @@
+{
+  "mode": "candidate",
+  "seed": 291227,
+  "cases": 196,
+  "summary": {
+    "general_graph": {
+      "pass_count": 100,
+      "wrong": 0,
+      "withheld": 0,
+      "max_discrete_error": 3.3306690738754696e-16,
+      "max_continuum_error": 5.7659943310577055e-05
+    },
+    "cancellation": {
+      "pass_count": 60,
+      "wrong": 0,
+      "withheld": 0,
+      "max_discrete_error": 1.584563250285287e-16,
+      "max_continuum_error": 1.584563250285287e-16
+    },
+    "campaign": {
+      "pass_count": 22,
+      "wrong": 0,
+      "withheld": 0,
+      "max_discrete_error": 3.139849491518021e-16,
+      "max_continuum_error": 0.00039102282975578273
+    },
+    "subnormal": {
+      "pass_count": 14,
+      "wrong": 0,
+      "withheld": 0,
+      "max_discrete_error": 0.0,
+      "max_continuum_error": 0.0
+    }
+  },
+  "failures": []
+}

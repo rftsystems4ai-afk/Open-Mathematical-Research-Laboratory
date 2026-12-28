@@ -1,0 +1,43 @@
+{
+  "seed": 903315,
+  "counts": {
+    "graphs": 84,
+    "jacobian_entries": 18224,
+    "invalid_key_checks": 3,
+    "narrow_feature_exact_positive_derivative": 1
+  },
+  "failures": [],
+  "invalid_key_results": [
+    {
+      "ok": false,
+      "reason": "Invalid derivative coordinate list."
+    },
+    {
+      "ok": false,
+      "reason": "Invalid derivative coordinate list."
+    },
+    {
+      "ok": false,
+      "reason": "Invalid derivative coordinate list."
+    }
+  ],
+  "narrow": {
+    "ok": true,
+    "matrix": [
+      [
+        1
+      ]
+    ],
+    "lower": [
+      [
+        1
+      ]
+    ],
+    "upper": [
+      [
+        1
+      ]
+    ]
+  },
+  "notes": "Independent closed-form Fraction Jacobian; exact nearest and directed rounding for each entry, signed and parallel edges, local and dynamic edge cross-coupling, overrides, two node and two edge fields. No tolerance."
+}

@@ -72,7 +72,8 @@ function binary(sign,a,b) {
   if(z===0&&x!==0&&(sign==='/'||sign==='^'||(sign==='*'&&y!==0))) throw Error('Numerical underflow');
   return z;
 }
-const fixed=(value,rationalProof=Array.isArray(value))=>Object.assign(()=>value,{fixed:true,rationalProof,bounds:()=>Array.isArray(value)?numericEnclosure([value,value]):[approx(value),approx(value)],...(Array.isArray(value)?{exactBounds:()=>[value,value]}:{})});
+const zeroR=[0n,1n],oneR=[1n,1n];
+const fixed=(value,rationalProof=Array.isArray(value))=>Object.assign(()=>value,{fixed:true,rationalProof,...(rationalProof&&Array.isArray(value)?{exactDual:()=>[value,zeroR]}:{}),bounds:()=>Array.isArray(value)?numericEnclosure([value,value]):[approx(value),approx(value)],...(Array.isArray(value)?{exactBounds:()=>[value,value]}:{})});
 function combine(name,f,...args) {
   const run=v=>f(...args.map(a=>a(v)));
   const rationalOp=['neg','abs','+','-','*','/'].includes(name)
@@ -80,6 +81,26 @@ function combine(name,f,...args) {
   const rationalProof=rationalOp&&args.every(a=>a.rationalProof);
   if(args.every(a=>a.fixed))return fixed(run(),rationalProof);
   run.rationalProof=rationalProof;
+  if(rationalProof&&args.every(a=>a.exactDual))run.exactDual=(v,key)=>{
+    const children=args.map(a=>a.exactDual(v,key)),[a,da]=children[0], [b,db]=children[1]??[null,null];
+    const val=run(v);
+    if(!Array.isArray(val))throw Error('A nonrational derivative operation is unresolved.');
+    let derivative;
+    switch(name){
+      case 'neg':derivative=negate(da);break;
+      case 'abs':if(a[0]===0n)throw Error('Absolute value at zero: differentiability not established.');derivative=a[0]<0n?negate(da):da;break;
+      case '+':case '-':derivative=op(name,da,db);break;
+      case '*':derivative=op('+',op('*',da,b),op('*',a,db));break;
+      case '/':derivative=op('/',op('-',op('*',da,b),op('*',a,db)),op('*',b,b));break;
+      case '^':if(b[1]!==1n||db[0]!==0n)throw Error('Nonconstant integer exponent is unresolved.');
+        if(b[0]===0n)derivative=zeroR;
+        else if(b[0]===1n)derivative=da;
+        else derivative=op('*',op('*',b,op('^',a,[b[0]-1n,1n])),da);
+        break;
+      default:throw Error('Unsupported exact derivative operation.');
+    }
+    return [val,derivative];
+  };
   if(rationalOp&&args.every(a=>a.exactBounds)){
     run.exactBounds=v=>{
       const r=exactRange(name,...args.map(a=>a.exactBounds(v)));
@@ -123,7 +144,7 @@ export function compile(source) {
     }
     if(/^(infinity|nan)$/i.test(t)) throw Error('Nonfinite constant');
     vars.add(t);
-    return Object.assign(v=>v[t],{rationalProof:true,bounds:v=>Object.hasOwn(v,t)?numericEnclosure(rationalBounds(v[t])):null,exactBounds:v=>Object.hasOwn(v,t)?rationalBounds(v[t]):null});
+    return Object.assign(v=>v[t],{rationalProof:true,exactDual:(v,key)=>[v[t],key===t?oneR:zeroR],bounds:v=>Object.hasOwn(v,t)?numericEnclosure(rationalBounds(v[t])):null,exactBounds:v=>Object.hasOwn(v,t)?rationalBounds(v[t]):null});
   }
   function expr(min) {
     let a=atom();
@@ -174,6 +195,20 @@ export function compile(source) {
         const sign=a>0?'strictly-positive':b<0?'strictly-negative':a===0&&b===0?'zero':a===0?'nonnegative':b===0?'nonpositive':'undetermined';
         return {ok:true,exactLower:rationalText(r[0]),exactUpper:rationalText(r[1]),lower:f[0],upper:f[1],sign,box};
       } catch(e) {return {ok:false,reason:'Enclosure withheld: '+String(e?.message||e)}}
+    },
+    // Exact forward differentiation of supported rational syntax at decimal
+    // rational bindings. This returns internal rational pairs for graph Jacobian
+    // assembly; no general symbolic or transcendental derivative is claimed.
+    exactPartials(v={},keys=names) {
+      if(!fn.rationalProof||!fn.exactDual)return {ok:false,unsupported:true,reason:'Exact derivative requires supported rational syntax.'};
+      try{
+        if(!Array.isArray(keys)||keys.length<1||keys.length>32||Array.from(keys).some(k=>typeof k!=='string')||new Set(keys).size!==keys.length)throw Error('Invalid derivative coordinate list.');
+        const bindings=Object.create(null);
+        for(const name of names){if(!Object.hasOwn(v,name)||!Number.isFinite(v[name]))throw Error('Missing finite variable: '+name);bindings[name]=decimal(String(v[name]));}
+        const partials=Object.create(null);
+        for(const key of keys){const [,d]=fn.exactDual(bindings,key);partials[key]=d;}
+        return {ok:true,partials};
+      }catch(e){return {ok:false,reason:String(e?.message||e)};}
     },
     evaluate(v={}) {
       if(fn.fixed) return approx(value);

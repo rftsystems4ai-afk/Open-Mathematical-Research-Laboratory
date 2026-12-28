@@ -1,6 +1,8 @@
 // Generic graph-coupled initial-value problems. Uses the existing expression
 // parser; no code execution and no claim of validated/stiff integration.
-import {compile} from '../parser/expression.mjs';
+import {compile} from '../parser/expression.mjs?v=90';
+import {graphExactJacobian} from './rational-jacobian.mjs?v=90';
+import {number as rationalNumber} from '../parser/arithmetic.mjs';
 
 export const SYSTEM_LIMITS=Object.freeze({
   nodes:40,edges:80,nodeFields:4,edgeFields:3,parameters:12,steps:2000,
@@ -76,15 +78,68 @@ function evaluate(formula,bindings,where){
   try{return finite(formula.engine.evaluate(bindings),where+' rate')}
   catch(e){fail(where+': '+e.message)}
 }
+// Nonoverlapping floating expansions: each TwoSum preserves the exact
+// sum of two binary64 inputs. Bounded graph terms cannot overflow binary64.
+// Final rounding follows the half-even correction used in accurate fsum.
+function addPartial(partials,x){
+  let k=0;
+  for(let y of partials){
+    if(Math.abs(x)<Math.abs(y))[x,y]=[y,x];
+    const hi=x+y,lo=y-(hi-x);
+    if(lo!==0)partials[k++]=lo;
+    x=hi;
+  }
+  partials.length=k;
+  if(x!==0)partials.push(x);
+}
+function finishPartials(partials){
+  let n=partials.length;if(n===0)return 0;
+  let hi=partials[--n],lo=0;
+  while(n>0){
+    const x=hi,y=partials[--n];
+    hi=x+y;lo=y-(hi-x);
+    if(lo!==0)break;
+  }
+  if(n>0&&((lo<0&&partials[n-1]<0)||(lo>0&&partials[n-1]>0))){
+    const y=2*lo,x=hi+y;
+    if(x-hi===y)hi=x;
+  }
+  return hi;
+}
+function accurateSum(values){
+  const p=[];for(const v of values)addPartial(p,v);return finishPartials(p);
+}
+const MIN_NORMAL=2**-1022;
+const binary64=new DataView(new ArrayBuffer(8));
+function binaryParts(x){
+  binary64.setFloat64(0,x,false);
+  const bits=binary64.getBigUint64(0,false),exponent=Number((bits>>52n)&2047n);
+  const unsigned=(bits&((1n<<52n)-1n))+(exponent?1n<<52n:0n);
+  return [bits>>63n?-unsigned:unsigned,exponent?exponent-1023-52:-1074];
+}
+function exactScaledProduct(x,h,d){
+  const [a,e]=binaryParts(x),[b,f]=binaryParts(h),power=e+f,numerator=a*b,denominator=BigInt(d);
+  try{return power>=0?rationalNumber([numerator<<BigInt(power),denominator]):rationalNumber([numerator,denominator<<BigInt(-power)])}
+  catch(e){throw Error('Integration increment outside representable numerical range: '+e.message)}
+}
+function scaledIncrement(x,h,d=1){
+  if(x===0||h===0)return 0;
+  const product=x*h,out=product/d;
+  // Rescale before division; when any intermediate is subnormal, round
+  // the exact product and rational divisor once, rather than flushing to zero.
+  if(Math.abs(product)<MIN_NORMAL||Math.abs(out)<MIN_NORMAL)return exactScaledProduct(x,h,d);
+  return out;
+}
 function derivative(ctx,t,y,override){
   const {nodes,edges,nodeFields:nf,edgeFields:ef,nodeRates:nr,edgeRates:er,fluxes:fl}=ctx;
   const n=nf.length,m=ef.length,offset=nodes.length*n;
-  const out=Array(y.length).fill(0),correction=Array(y.length).fill(0);
+  const out=Array(y.length).fill(0),partials=Array(y.length);
   // Each oriented flux contributes -F at its tail and +F at its head.
-  // Compensated summation reduces round-off but does not make conservation exact.
+  // Accumulate binary64 terms with error-free transforms; round once per node.
+  // This removes order-dependent loss in cancellation, not all integration error.
   function accumulate(i,x){
-    const d=x-correction[i],s=finite(out[i]+d,'Accumulated derivative');
-    correction[i]=(s-out[i])-d;out[i]=s;
+    if(!partials[i])partials[i]=out[i]===0?[]:[out[i]];
+    addPartial(partials[i],x);
   }
   if(ctx.localActive)for(let i=0;i<nodes.length;i++){
     const bindings={...override.parameters,t};
@@ -101,6 +156,7 @@ function derivative(ctx,t,y,override){
     }
     for(let k=0;k<m;k++)out[offset+i*m+k]=evaluate(er[ef[k]],bindings,'Edge '+i+' '+ef[k]);
   }
+  for(let i=0;i<offset;i++)if(partials[i])out[i]=finite(finishPartials(partials[i]),'Accumulated derivative');
   return out;
 }
 
@@ -153,6 +209,10 @@ export function prepareSystem(input,options={}){
     rhs(t,y,overrides={}){
       finite(t,'Time'); const state=values(y,initial.length,'state');
       return derivative(ctx,t,state,normaliseOverrides(ctx,overrides));
+    },
+    exactJacobian(t,y,overrides={}){
+      finite(t,'Time');const state=values(y,initial.length,'state');
+      return graphExactJacobian(ctx,t,state,normaliseOverrides(ctx,overrides));
     }});
   brand.set(system,ctx);return system;
 }
@@ -183,7 +243,7 @@ export function integrate(system,options={}){
   const {ctx,duration,steps,method,sampleEvery,overrides,y:initialState}=settings(system,options);
   let y=initialState;
   const h=duration/steps,times=[0],states=[[...y]];
-  const add=(base,k,scale)=>base.map((v,i)=>finite(v+scale*k[i],'Integration stage'));
+  const add=(base,k,scale)=>base.map((v,i)=>finite(v+scaledIncrement(k[i],scale),'Integration stage'));
   const rhs=(t,v)=>derivative(ctx,t,v,overrides);
   for(let i=0;i<steps;i++){
     const t=duration*(i/steps),end=duration*((i+1)/steps);
@@ -191,10 +251,10 @@ export function integrate(system,options={}){
       const a=rhs(t,y);
       if(method==='heun'){
         const b=rhs(end,add(y,a,h));
-        y=y.map((v,j)=>finite(v+h*(a[j]/2+b[j]/2),'Integrated state'));
+        y=y.map((v,j)=>finite(v+scaledIncrement(accurateSum([a[j],b[j]]),h,2),'Integrated state'));
       }else{
         const mid=t+h/2,b=rhs(mid,add(y,a,h/2)),c=rhs(mid,add(y,b,h/2)),d=rhs(end,add(y,c,h));
-        y=y.map((v,j)=>finite(v+h*(a[j]/6+b[j]/3+c[j]/3+d[j]/6),'Integrated state'));
+        y=y.map((v,j)=>finite(v+scaledIncrement(accurateSum([a[j],2*b[j],2*c[j],d[j]]),h,6),'Integrated state'));
       }
     }catch(e){fail(method.toUpperCase()+' step '+(i+1)+' at t='+t+': '+e.message)}
     if((i+1)%sampleEvery===0||i+1===steps){times.push(end);states.push([...y])}

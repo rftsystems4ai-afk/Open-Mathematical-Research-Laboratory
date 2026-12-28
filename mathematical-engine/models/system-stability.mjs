@@ -42,8 +42,9 @@ function rhs(system,y,overrides){
 function errText(e){return String(e?.message??e)}
 // Use independent centred estimates at h, h/2, h/4. Compare extrapolated
 // one-sided slopes too; centred slopes alone can miss cusps such as |x|.
-function jacobianAt(system,state,overrides){
+function jacobianAt(system,state,overrides,guard=false){
   const n=state.length,F=rhs(system,state,overrides),J=Array.from({length:n},()=>Array(n).fill(0)),U=J.map(r=>r.slice());
+  const scaleProbes={checked:0,unresolved:0,maxRelativeDifference:0};
   for(let j=0;j<n;j++){
     const base=Math.cbrt(Number.EPSILON)*Math.max(1,Math.abs(state[j]));
     const samples=[];
@@ -76,12 +77,70 @@ function jacobianAt(system,state,overrides){
       if(!finite(d)||!finite(uncertainty))return {status:'unresolved',reason:'Jacobian uncertainty outside numerical range.',matrix:null,uncertainty:null};
       J[i][j]=d;U[i][j]=uncertainty;
     }
+    if(guard)for(const k of [8,16,24,32,40]){
+      const probe=[];
+      for(const q of [k,k+1]){
+        const h=base/2**q,p=state.slice(),m=state.slice();p[j]+=h;m[j]-=h;
+        const hp=p[j]-state[j],hm=state[j]-m[j];
+        if(!(hp>0&&hm>0&&finite(hp)&&finite(hm)))break;
+        // At a nonzero centre the decimal round-trip spelling can change
+        // displacement at tiny absolute scales; do not treat input-coordinate
+        // rounding as evidence of a derivative change.
+        if(4*Number.EPSILON*Math.abs(state[j])/Math.min(hp,hm)>2e-4/32)break;
+        try{probe.push({hp,hm,fp:rhs(system,p,overrides),fm:rhs(system,m,overrides)})}
+        catch(e){
+          // The ordinary evaluator deliberately rejects approximate cancellation.
+          // Such a scale supplies no independent derivative information.
+          if(/cancellation|lost to precision|numerical underflow/i.test(errText(e)))break;
+          return {status:'unresolved',reason:'Small-scale derivative probe: '+errText(e),matrix:null,uncertainty:null,scaleProbes};
+        }
+      }
+      if(probe.length!==2){scaleProbes.unresolved+=n;continue}
+      for(let i=0;i<n;i++){
+        const [a,b]=probe.map(({hp,hm,fp,fm})=>{
+          const l=(F[i]-fm[i])/hm,r=(fp[i]-F[i])/hp,c=(r*hm+l*hp)/(hp+hm);
+          const noise=64*Number.EPSILON*Math.max(infNorm(F),infNorm(fp),infNorm(fm),Number.MIN_VALUE)/Math.min(hp,hm);
+          return {l,r,c,noise};
+        });
+        const d=b.c+(b.c-a.c)/3,left=2*b.l-a.l,right=2*b.r-a.r;
+        const noise=Math.max(a.noise,b.noise),scale=Math.max(Math.abs(J[i][j]),Math.abs(a.c),Math.abs(b.c),Math.abs(d),Math.abs(left),Math.abs(right),Number.MIN_VALUE);
+        const target=2e-4*scale;
+        if(![d,left,right,noise,target].every(finite)||noise>target/16){scaleProbes.unresolved++;continue}
+        scaleProbes.checked++;
+        const delta=Math.abs(d-J[i][j]),mismatch=Math.abs(left-right);
+        scaleProbes.maxRelativeDifference=Math.max(scaleProbes.maxRelativeDifference,delta/scale,mismatch/scale);
+        if(delta>target+U[i][j]+8*noise||mismatch>target+U[i][j]+8*noise)
+          return {status:'unresolved',reason:'Derivative estimates disagree at smaller displacements (row '+(i+1)+', column '+(j+1)+').',matrix:null,uncertainty:null,scaleProbes};
+        U[i][j]=Math.max(U[i][j],4*delta,2*mismatch,16*noise);
+      }
+    }
   }
-  return {status:'resolved',reason:null,matrix:J,uncertainty:U};
+  let exactCrossCheck={status:'unavailable'};
+  if(guard&&typeof system.exactJacobian==='function'){
+    const ordinary={};if(Object.hasOwn(overrides,'weights'))ordinary.weights=overrides.weights;
+    if(Object.hasOwn(overrides,'parameters'))ordinary.parameters=overrides.parameters;
+    let e;
+    try{e=system.exactJacobian(0,state.slice(),ordinary)}catch(err){return {status:'unresolved',reason:'Exact derivative cross-check failed: '+errText(err),matrix:null,uncertainty:null,scaleProbes}}
+    if(!e?.ok){
+      if(e?.unsupported)exactCrossCheck={status:'unsupported',reason:e.reason};
+      else return {status:'unresolved',reason:'Exact derivative cross-check withheld: '+(e?.reason??'unresolved derivative'),matrix:null,uncertainty:null,scaleProbes};
+    }else{
+      exactCrossCheck={status:'consistent',maxDifference:0};
+      for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+        const a=e.lower?.[i]?.[j],b=e.upper?.[i]?.[j];
+        if(!finite(a)||!finite(b)||a>b)return {status:'unresolved',reason:'Invalid exact derivative enclosure.',matrix:null,uncertainty:null,scaleProbes};
+        const delta=Math.max(0,a-J[i][j],J[i][j]-b),target=2e-4*Math.max(Math.abs(a),Math.abs(b),Math.abs(J[i][j]),Number.MIN_VALUE);
+        exactCrossCheck.maxDifference=Math.max(exactCrossCheck.maxDifference,delta);
+        if(delta>U[i][j]+target)return {status:'unresolved',reason:'Numerical derivative disagrees with exact rational derivative enclosure.',matrix:null,uncertainty:null,scaleProbes,exactCrossCheck:{status:'inconsistent',row:i,column:j}};
+        U[i][j]=Math.max(U[i][j],Math.abs(J[i][j]-a),Math.abs(J[i][j]-b));
+      }
+    }
+  }
+  return {status:'resolved',reason:null,matrix:J,uncertainty:U,scaleProbes,exactCrossCheck};
 }
 export function numericalJacobian(system,options={}){
   const state=options.state??system.initial;validate(system,options,state);
-  try{return jacobianAt(system,state,opts(system,options))}
+  try{return jacobianAt(system,state,opts(system,options),true)}
   catch(e){return {status:'unresolved',reason:errText(e),matrix:null,uncertainty:null}}
 }
 // Scaled partial-pivot elimination; withhold Newton steps for poorly resolved pivots.
@@ -168,13 +227,26 @@ export function localStability(system,options={}){
   try{
     const F=rhs(system,state,overrides);out.equilibriumResidual=infNorm(F);
     if(out.equilibriumResidual>tol){out.reason='State does not meet the specified equilibrium residual tolerance.';return out}
-    const J=jacobianAt(system,state,overrides);out.jacobian=J;
+    const J=jacobianAt(system,state,overrides,true);out.jacobian=J;
     if(J.status!=='resolved'){out.reason=J.reason;return out}
     const {matrix,uncertainty}=J;
     if(out.equilibriumResidual!==0){
       const correction=solve(matrix,F.map(x=>-x));out.estimatedNewtonCorrection=correction?infNorm(correction):null;
       if(!correction||out.estimatedNewtonCorrection>Math.sqrt(tol)*Math.max(1,infNorm(state))){
         out.status='inconclusive';out.reason='Residual is small but the location of an equilibrium is not well resolved by the Newton correction.';return out;
+      }
+      const shifted=state.map((v,i)=>v+correction[i]);
+      if(!vec(shifted)){out.status='inconclusive';out.reason='Newton correction cannot be represented.';return out}
+      if(shifted.some((v,i)=>v!==state[i])){
+        const refined=jacobianAt(system,shifted,overrides,false);
+        if(refined.status!=='resolved'){out.status='inconclusive';out.reason='Jacobian at estimated corrected state could not be resolved.';return out}
+        let maxVariation=0;
+        for(let i=0;i<matrix.length;i++)for(let j=0;j<matrix.length;j++){
+          const variation=Math.abs(matrix[i][j]-refined.matrix[i][j]);
+          maxVariation=Math.max(maxVariation,variation);
+          uncertainty[i][j]=Math.max(uncertainty[i][j],2*variation+refined.uncertainty[i][j]);
+        }
+        out.locationSensitivity={maxJacobianVariation:maxVariation,reason:'Estimated sensitivity to one Newton correction, not a validated root or error bound.'};
       }
     }else out.estimatedNewtonCorrection=0;
     out.gershgorin=disksFor(matrix,uncertainty);out.hurwitz=lowOrder(matrix,uncertainty);

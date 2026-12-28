@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {prepareSystem} from '../mathematical-engine/models/coupled-system.mjs?v=89';
+import {prepareSystem} from '../mathematical-engine/models/coupled-system.mjs?v=90';
 import {analysePeriodicOrbit,PERIODIC_LIMITS} from '../mathematical-engine/models/system-periodic.mjs';
 const sys=(fields,initial,rates,parameters={})=>prepareSystem({nodeFields:fields,edgeFields:[],nodes:[initial],edges:[],parameters,nodeRates:rates,edgeRates:{},fluxes:{}});
 const scalar=(x,rate,params={})=>sys(['u'],[x],{u:rate},params);
@@ -16,7 +16,7 @@ test(()=>{const initial=(Math.cos(phi)+Math.sin(phi))/2,r=analysePeriodicOrbit(s
 test(()=>{const initial=(-Math.cos(phi)+Math.sin(phi))/2,r=analysePeriodicOrbit(scalar(initial,'u+cos(t+phi)',{phi}),{period,steps:240,closureTolerance:1e-5});assert.equal(r.status,'unstable');assert.equal(r.timePeriodicity.status,'sampled-consistent');near(r.multipliers[0][0],Math.exp(period),2e-6)});
 test(()=>{const r=analysePeriodicOrbit(scalar(0,'2*t-1'),{period:1,steps:40});assert.ok(r.closure.passed);assert.equal(r.status,'unresolved');assert.equal(r.timePeriodicity.status,'sampled-inconsistent');assert.equal(r.multipliers,null)});
 test(()=>{const initial=0,r=analysePeriodicOrbit(scalar(initial,'-u+u*sin(t+phi)',{phi}),{period,steps:200});assert.equal(r.status,'stable');near(r.multipliers[0][0],Math.exp(-period),1e-5)});
-test(()=>{const r=analysePeriodicOrbit(scalar(0,'abs(u)'),{period:1,steps:80});assert.equal(r.status,'unresolved');assert.equal(r.flowMapJacobian.status,'unresolved');assert.equal(r.multipliers,null)});
+test(()=>{const r=analysePeriodicOrbit(scalar(0,'abs(u)'),{period:1,steps:80});assert.equal(r.status,'unresolved');assert.equal(r.equilibriumJacobianCheck?.status,'unresolved');assert.match(r.reason,/Stationary generator derivative cross-check withheld/);assert.equal(r.flowMapJacobian,null);assert.equal(r.multipliers,null)});
 test(()=>{const r=analysePeriodicOrbit(scalar(0,'-1000*u'),{period:1,steps:8});assert.equal(r.status,'unresolved');assert.equal(r.multipliers,null)});
 test(()=>{const r=analysePeriodicOrbit(scalar(0,'-0.000001*u'),{period:1,steps:80});assert.equal(r.status,'marginal');assert.equal(r.nearUnitDirections,1)});
 test(()=>{const r=analysePeriodicOrbit(scalar(0,'0.000001*u'),{period:1,steps:80});assert.equal(r.status,'marginal');assert.equal(r.nearUnitDirections,1)});

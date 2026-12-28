@@ -1,0 +1,77 @@
+{
+  "seed": 202612281808,
+  "threshold": 2e-08,
+  "counts": {
+    "mixed_scales": {
+      "plans": 100,
+      "candidates": 4221,
+      "fitted": 4221,
+      "rankWithheld": 0,
+      "conditionWithheld": 0,
+      "domainWithheld": 0,
+      "scalars": 118967,
+      "unresolvedHoldout": 0,
+      "documentedInputRejected": 0
+    },
+    "near_dependence": {
+      "plans": 72,
+      "candidates": 1080,
+      "fitted": 900,
+      "rankWithheld": 108,
+      "conditionWithheld": 72,
+      "domainWithheld": 0,
+      "scalars": 23364,
+      "unresolvedHoldout": 0,
+      "documentedInputRejected": 0
+    },
+    "zero_tiny_targets": {
+      "plans": 30,
+      "candidates": 182,
+      "fitted": 182,
+      "rankWithheld": 0,
+      "conditionWithheld": 0,
+      "domainWithheld": 0,
+      "scalars": 3588,
+      "unresolvedHoldout": 0,
+      "documentedInputRejected": 4
+    },
+    "undefined_domain": {
+      "plans": 24,
+      "candidates": 336,
+      "fitted": 204,
+      "rankWithheld": 0,
+      "conditionWithheld": 0,
+      "domainWithheld": 132,
+      "scalars": 2136,
+      "unresolvedHoldout": 132,
+      "documentedInputRejected": 0
+    },
+    "row_limit": {
+      "plans": 1,
+      "candidates": 162,
+      "fitted": 162,
+      "rankWithheld": 0,
+      "conditionWithheld": 0,
+      "domainWithheld": 0,
+      "scalars": 82484,
+      "unresolvedHoldout": 0,
+      "documentedInputRejected": 0
+    }
+  },
+  "worst": {
+    "coefficient_scaled": 6.157118816969321e-10,
+    "prediction": 1.7791779057638278e-10,
+    "metrics": 1.6524714929744277e-10,
+    "condition_relative": 4.310924804665554e-10
+  },
+  "leakageAndPermutation": {
+    "plans": 12,
+    "candidates": 582,
+    "holdoutEdits": 582,
+    "rowPermutation": 582,
+    "termPermutation": 582,
+    "maxRelative": 1.2170837637589314e-15
+  },
+  "failures": [],
+  "limitations": "Independent floating-point SVD and pivoted QR on bounded synthetic examples; threshold is problem-relative, not a universal error certificate."
+}

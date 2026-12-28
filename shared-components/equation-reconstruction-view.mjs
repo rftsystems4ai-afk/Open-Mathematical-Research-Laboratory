@@ -1,4 +1,4 @@
-import {reconstructEquations} from '../mathematical-engine/models/equation-reconstruction.mjs?v=88';
+import {reconstructEquations} from '../mathematical-engine/models/equation-reconstruction.mjs?v=90';
 import {representable} from '../mathematical-engine/parser/arithmetic.mjs';
 import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=89';
 
