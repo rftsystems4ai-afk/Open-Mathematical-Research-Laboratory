@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Propositional logic | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/discrete.html">Discrete mathematics</a><a href="./graph.html">Networks</a><a href="./sets.html">Sets</a><a href="./markov.html">Processes</a><a href="./roots.html">Roots</a></nav>
+<header><h1>Propositional logic</h1><p>Compare two formulas across every possible truth assignment. Change individual variables to inspect a counterexample.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+<div class="pair"><label for="left">Formula 1</label><input id="left" type="text" autocomplete="off" spellcheck="false" value=""><label for="right">Formula 2</label><input id="right" type="text" autocomplete="off" spellcheck="false" value=""></div><p class="hint">Use up to six single letters, ignoring case. Constants are 1 (true) and 0 (false). Operators from strongest to weakest are ¬ (!), ∧ (&amp;), ∨ (|), → (-&gt;) and ↔ (&lt;-&gt;). Implication groups to the right. Use parentheses to choose the order.</p><div class="actions"><button id="imp">Implication</button><button id="converse">Converse</button><button id="law">Modus ponens</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="summary"></p><p class="formula" id="parsed"></p><p id="count"></p></section>
+<section class="box"><h2>Try an assignment</h2><div id="bits" class="members"></div><div aria-live="polite"><p id="assignment"></p><p class="stat" id="verdict"></p></div>
+ <button id="witness">Show first counterexample</button></section>
+ <section class="box"><h2>Truth table</h2><p class="hint">Blue marks your assignment. Amber marks other disagreements. T means true and F means false.</p>
+ <div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+ <p>A tautology is true on every row. A contradiction is false on every row. A contingent formula has both true and false rows.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">CSV includes the full truth table and both parsed formulas. Save Work keeps the formulas. Reopening starts at the first disagreement when one exists. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {truth} from './mathematical-engine/discrete/logic.mjs';
+const defaults={left:'!(P & Q)',right:'!P | !Q'};
+const symbol=v=>v?'T':'F';
+const {load}=setup({
+  module:'logic.html',defaults,limits:{},calculate:truth,
+  render(s,r){
+    const {names,rows,first}=r;
+    text('answer',first<0?rows.length===1?'Equivalent for the constant inputs':'Equivalent on all '+rows.length+' assignments':'Not equivalent');
+    text('summary','Formula 1 · '+r.lKind+'   |   Formula 2 · '+r.rKind);
+    text('parsed','1. '+r.left+'     2. '+r.right);
+    text('count',rows.filter(x=>x.l!==x.r).length+' of '+rows.length+' rows differ.');
+    const heading=element('tr','');
+    for(const v of [...names,'1','2','Match'])heading.append(element('th',v));
+    get('thead').replaceChildren(heading);
+    get('tbody').replaceChildren(...rows.map(({bits,l,r})=>{
+      const tr=element('tr','');
+      for(const v of [...bits,l,r])tr.append(element('td',symbol(v)));
+      tr.append(element('td',l===r?'Yes':'No'));
+      if(l!==r)tr.className='negative';
+      return tr;
+    }));
+    let index=Math.max(first,0);
+    const pick=()=>{
+      const row=rows[index];
+      text('assignment',(names.map((v,j)=>v+' = '+symbol(row.bits[j])).join(', ')||'No variables')+
+        '   ·   Formula 1 = '+symbol(row.l)+'   ·   Formula 2 = '+symbol(row.r));
+      text('verdict',row.l===row.r?'These truth values agree.':'This assignment is a counterexample.');
+      [...get('tbody').children].forEach((el,i)=>el.className=i===index?'focusRow':rows[i].l!==rows[i].r?'negative':'');
+      [...get('bits').children].forEach((el,j)=>{
+        el.textContent=names[j]+' = '+symbol(row.bits[j]);el.setAttribute('aria-pressed',String(row.bits[j]));
+      });
+    };
+    get('bits').replaceChildren(...names.map((v,j)=>{
+      const btn=element('button',v);btn.setAttribute('aria-label','Toggle '+v);
+      btn.onclick=()=>{index^=1<<(names.length-j-1);pick()};return btn;
+    }));
+    get('witness').disabled=first<0;
+    get('witness').onclick=()=>{index=first;pick()};
+    pick();
+  },
+  csv(s,r){
+    return [[...r.names,'formula_1','formula_2','agree','expression_1','expression_2'].join(','),
+      ...r.rows.map(row=>[...row.bits.map(Number),+row.l,+row.r,+(row.l===row.r),r.left,r.right].join(','))].join('\n');
+  }
+});
+get('imp').onclick=()=>load({left:'P -> Q',right:'!P | Q'});
+get('converse').onclick=()=>load({left:'P -> Q',right:'Q -> P'});
+get('law').onclick=()=>load({left:'((P -> Q) & P) -> Q',right:'1'});
+
+</script></body></html>

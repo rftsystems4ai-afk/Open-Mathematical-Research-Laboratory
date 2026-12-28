@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Polynomial root finding | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/applied.html">Applied mathematics</a><a href="./graph.html">Networks</a><a href="./logic.html">Logic</a><a href="./sets.html">Sets</a><a href="./markov.html">Processes</a></nav>
+<header><h1>Polynomial root finding</h1><p>Locate a real root by bisection. Watch the interval shrink and inspect the exact sign at every step.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+<label for="coefficients">Coefficients from highest power to constant</label><input id="coefficients" type="text" autocomplete="off" spellcheck="false" value=""><p class="hint">For x² − 2 enter 1, 0, −2. Include zero coefficients. Degree up to eight. Use ordinary decimals with up to six digits on each side of the decimal point.</p><div class="pair"><label for="lo">Left bound</label><input id="lo" type="text" autocomplete="off" spellcheck="false" value=""><label for="hi">Right bound</label><input id="hi" type="text" autocomplete="off" spellcheck="false" value=""></div><div class="field"><label for="steps">Bisections (0–60)</label>
+<input id="steps" type="text" inputmode="numeric" autocomplete="off" aria-label="Bisections (0–60)">
+<input id="stepsRange" type="range" step="1" min="0" max="60" aria-label="Bisections (0–60) slider"></div><div class="actions"><button id="cubic">Cubic</button><button id="touch">Repeated root</button><button id="endpoint">Endpoint root</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 class="formula" id="formula"></h2><p class="big" id="answer"></p><p id="bound"></p><p id="performed" class="hint"></p></section>
+<section class="box"><h2>Original interval</h2><div class="actions"><button id="less">Previous step</button><button id="more">Next step</button></div>
+ <svg id="plot" role="img" aria-label="Polynomial over the original interval with zero line" viewBox="0 0 700 300"></svg>
+ <div class="split"><span id="leftLabel"></span><span id="rightLabel"></span></div>
+ <p id="scale" class="hint"></p><p class="hint">The line joins 161 samples and can miss crossings. Green shading marks a sign-changing interval and can become too narrow to see. Only the exact sign tests determine the bracket.</p></section>
+ <section class="box"><h2>Sign checks</h2><p>Row 0 checks the original interval. Each further row halves it. Parentheses show the sign of f at each coordinate.</p>
+ <div class="scroll"><table><thead><tr><th>Step</th><th>Left</th><th>Midpoint</th><th>Right</th></tr></thead><tbody id="rows"></tbody></table></div>
+ <p>Polynomials are continuous. Opposite endpoint signs guarantee at least one zero between them. Half the interval width bounds the distance from the midpoint to a root. Several roots can share the same interval.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">CSV includes every bracket, midpoint, sign and available bound. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {bisect} from './mathematical-engine/polynomial/bisection.mjs';
+const defaults={coefficients:'1, 0, -2',lo:'1',hi:'2',steps:8};
+const sym=v=>v===1?'+':v===-1?'−':'0';
+const {draw,load}=setup({
+  module:'roots.html',defaults,limits:{steps:60},calculate:bisect,
+  render(s,r){
+    const t=r.last;
+    text('formula','f(x) = '+r.formula);
+    text('answer',t.kind==='exact'?'Exact root at x = '+t.estimate:t.kind==='bracket'?
+      'Midpoint estimate = '+t.estimate:'Unresolved · no sign change');
+    text('bound',t.kind==='exact'?'Exact substitution gives zero. Other roots may exist.':
+      t.kind==='bracket'?'At least one root lies in ['+t.lo+', '+t.hi+']. The midpoint is within '+t.error+' of a root.':
+      'The endpoint signs agree and the midpoint is nonzero. This does not rule out roots inside. Try a smaller interval or a different endpoint.');
+    text('performed','Completed '+t.i+' of '+s.steps+' requested bisections. '+(t.kind==='bracket'?'Opposite signs remain at the endpoints.':t.kind==='exact'?'The search stops when it finds an exact zero.':'A sign-changing interval is needed to continue.'));
+    const peak=Math.max(...r.values.map(Math.abs));
+    const points=r.values.map((y,i)=>(30+4*i)+','+(150-124*y/peak)).join(' ');
+    const x=t.fraction===null?null:30+640*t.fraction;
+    const width=640*(t.to-t.from);
+    const band=t.kind==='bracket'&&width>0?'<rect x="'+(30+640*t.from)+'" y="16" width="'+width+'" height="268" fill="#c2eadf"/>':'';
+    get('plot').innerHTML=band+'<path d="M30 150 H670" stroke="#637587" stroke-width="1.5"/>'+
+      '<polyline points="'+points+'" fill="none" stroke="#17578a" stroke-width="3"/>'+
+      (x===null?'':'<line x1="'+x+'" x2="'+x+'" y1="15" y2="282" stroke="#b45510" stroke-dasharray="7 5" stroke-width="3"/>');
+    text('leftLabel','Left '+s.lo);text('rightLabel','Right '+s.hi);
+    text('scale','Vertical scale ±'+Number(peak.toPrecision(7))+' around zero. '+(x===null?'':'Orange marks the estimated or exact x coordinate.'));
+    get('rows').replaceChildren(...r.rows.map(row=>{
+      const tr=element('tr','');
+      for(const v of [row.i,row.lo+' ('+sym(row.l)+')',row.mid+' ('+sym(row.sign)+')',row.hi+' ('+sym(row.h)+')'])tr.append(element('td',v));
+      return tr;
+    }));
+    get('less').disabled=s.steps===0;get('more').disabled=t.kind!=='bracket'||s.steps===60;
+  },
+  csv(s,r){
+    return ['iteration,lo,sign_lo,mid,sign_mid,hi,sign_hi,status,estimate,error_bound,polynomial',
+      ...r.rows.map(v=>[v.i,v.lo,v.l,v.mid,v.sign,v.hi,v.h,v.kind,v.estimate,v.error,'f(x) = '+r.formula].join(','))].join('\n');
+  }
+});
+for(const [key,delta] of [['less',-1],['more',1]])get(key).onclick=()=>{
+  if(!get('results').hidden){get('steps').value=+get('steps').value+delta;draw('steps')}
+};
+get('cubic').onclick=()=>load({...defaults,coefficients:'1,0,-1,-2'});
+get('touch').onclick=()=>load({...defaults,coefficients:'1,-2,1',lo:'0',hi:'3'});
+get('endpoint').onclick=()=>load({...defaults,coefficients:'1,0,-1'});
+
+</script></body></html>

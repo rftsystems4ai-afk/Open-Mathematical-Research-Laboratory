@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Networks and shortest paths | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/discrete.html">Discrete mathematics</a><a href="./logic.html">Logic</a><a href="./sets.html">Sets</a><a href="./markov.html">Processes</a><a href="./roots.html">Roots</a></nav>
+<header><h1>Networks and shortest paths</h1><p>Build an undirected network, change its connections and trace a shortest path between two vertices.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+<div class="fields"><label for="order">Vertices (1–10)</label><input id="order" type="text" autocomplete="off" spellcheck="false" value=""><label for="source">Start vertex</label><input id="source" type="text" autocomplete="off" spellcheck="false" value=""><label for="target">End vertex</label><input id="target" type="text" autocomplete="off" spellcheck="false" value=""></div><label for="edges">Edges</label><input id="edges" type="text" autocomplete="off" spellcheck="false" value=""><p class="hint">Label vertices 1 through n. Use each pair once, with no loops. Clear the field to remove all edges.</p><div class="actions"><button id="tree">Branching tree</button><button id="islands">Disconnected graph</button><button id="blank">Six isolated vertices</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2>Shortest path</h2><p class="big" id="path"></p><p id="distance"></p><p id="summary"></p></section>
+<section class="box"><h2>Explore the network</h2>
+ <p>Tap a vertex to set an endpoint. The next tap sets the other endpoint. Green marks the chosen path. Crossings without a numbered circle are not vertices.</p><label for="pick">Next vertex sets</label><select id="pick"><option value="source">Start</option><option value="target">End</option></select>
+ <div class="graphic" id="diagram"><svg viewBox="0 0 500 500" role="img" aria-label="Network with shortest path"><g id="lines"></g></svg><div id="nodes"></div></div>
+ <h3>Toggle connections</h3><p class="hint">Green buttons indicate existing edges. Each button changes both directions.</p><div class="actions" id="toggles"></div></section>
+ <section class="box"><h2>Structure</h2><p class="stat" id="kind"></p><h3>Connected components</h3><p id="groups"></p>
+ <div class="scroll"><table><thead><tr><th>Vertex</th><th>Neighbours</th><th>Degree</th><th>Distance from start</th></tr></thead><tbody id="rows"></tbody></table></div>
+ <p id="check"></p><p class="hint">Breadth-first search visits neighbours in ascending order and finds a path with the fewest edges. Ties may give several shortest paths. A bipartite graph can be split into two groups with all edges between groups.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">CSV includes neighbours, components and the position along the path, starting at zero. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {network} from './mathematical-engine/discrete/networks.mjs';
+const defaults={order:'6',edges:'1-2, 1-3, 2-4, 3-4, 4-5, 5-6',source:'1',target:'6'};
+const {load,draw}=setup({
+  module:'graph.html',defaults,limits:{},calculate:network,
+  render(s,r){
+    const {nodes,adj,path,pairs,distance,components}=r;
+    const length=distance[+s.target];
+    text('path',path.length?path.join(' → '):'No path between these vertices');
+    text('distance',length===null?'The vertices belong to separate components.':
+      'Shortest distance = '+length+(length===1?' edge':' edges'));
+    text('summary',nodes.length+(nodes.length===1?' vertex · ':' vertices · ')+pairs.length+(pairs.length===1?' edge · ':' edges · ')+components.length+' connected component'+(components.length===1?'':'s'));
+    text('kind','Tree '+(r.tree?'✓':'✗')+'   ·   Contains a cycle '+(r.cycle?'✓':'✗')+'   ·   Bipartite '+(r.bipartite?'✓':'✗'));
+    text('groups',components.map(c=>'{'+c.join(', ')+'}').join('   '));
+    const coords=i=>{
+      if(nodes.length===1)return [250,250];
+      const t=(i-1)*2*Math.PI/nodes.length;
+      return [250+196*Math.sin(t),250-196*Math.cos(t)];
+    };
+    const route=new Set(path.slice(1).map((v,i)=>[Math.min(v,path[i]),Math.max(v,path[i])].join('-')));
+    const segments=pairs.map(([a,b])=>{
+      const [x,y]=coords(a),[u,v]=coords(b),hit=route.has(a+'-'+b);
+      return {hit,svg:'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+(hit?'#076857':'#9daec2')+'" stroke-width="'+(hit?8:3)+'"/>'};
+    });
+    get('lines').innerHTML=segments.sort((a,b)=>Number(a.hit)-Number(b.hit)).map(e=>e.svg).join('');
+    const controls=get('nodes');
+    if(controls.children.length!==nodes.length){
+      controls.replaceChildren();
+      for(const v of nodes){
+        const btn=element('button',v),[x,y]=coords(v);
+        btn.style.left=x/5+'%';btn.style.top=y/5+'%';
+        btn.setAttribute('aria-label','Use vertex '+v);
+        btn.onclick=()=>{
+          const id=get('pick').value;get(id).value=v;
+          get('pick').value=id==='source'?'target':'source';draw(id);
+        };
+        controls.append(btn);
+      }
+    }
+    for(const v of nodes)controls.children[v-1].className='node'+(path.includes(v)?' on':'');
+    const edges=get('toggles');
+    if(edges.children.length!==nodes.length*(nodes.length-1)/2){
+      edges.replaceChildren();
+      for(const i of nodes)for(const j of nodes)if(i<j){
+        const button=element('button',i+'–'+j);button.className='edge';
+        button.setAttribute('aria-label','Edge '+i+' to '+j);
+        button.onclick=()=>{
+          const key=i+'-'+j;
+          const list=network({order:get('order').value,source:get('source').value,target:get('target').value,edges:get('edges').value}).pairs.map(p=>p.join('-'));
+          get('edges').value=(list.includes(key)?list.filter(x=>x!==key):[...list,key]).join(', ');
+          draw('edges');
+        };
+        edges.append(button);
+      }
+    }
+    let t=0;
+    for(const i of nodes)for(const j of nodes)if(i<j)edges.children[t++].setAttribute('aria-pressed',String(adj[i].includes(j)));
+    get('rows').replaceChildren(...nodes.map(v=>{
+      const tr=element('tr','');
+      for(const x of [v,adj[v].join(', ')||'None',adj[v].length,distance[v]??'Unreachable'])tr.append(element('td',x));
+      return tr;
+    }));
+    text('check','Sum of degrees = '+2*pairs.length+' = 2 × '+pairs.length+'.');
+  },
+  csv(s,r){
+    return ['source,target,vertex,degree,distance,component,on_path,path_index,neighbours',
+      ...r.nodes.map(v=>[s.source,s.target,v,r.adj[v].length,r.distance[v]??'unreachable',r.components.findIndex(c=>c.includes(v))+1,
+        +r.path.includes(v),r.path.includes(v)?r.path.indexOf(v):'',r.adj[v].join(' ')].join(','))].join('\n');
+  }
+});
+get('tree').onclick=()=>load({...defaults,edges:'1-2,1-3,2-4,2-5,3-6'});
+get('islands').onclick=()=>load({...defaults,edges:'1-2,2-3,3-1,4-5'});
+get('blank').onclick=()=>load({...defaults,edges:''});
+
+</script></body></html>

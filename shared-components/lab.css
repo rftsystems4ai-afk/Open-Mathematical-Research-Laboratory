@@ -1,0 +1,33 @@
+.work label{display:block;font-weight:600;margin:8px 0 4px}
+.work select{width:100%}
+.work input[type=text]{font-variant-numeric:tabular-nums}
+.work .field label{margin:0}
+.work .box,.work .answer,.work p,.work h2{overflow-wrap:anywhere}
+.work .graphic{position:relative;width:100%;max-width:550px;margin:12px auto}
+.work svg{display:block;width:100%;height:auto}
+.work svg text{font-family:system-ui,sans-serif;font-size:18px;fill:var(--ink)}
+.work .node,.work .region{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:44px;height:44px;padding:0;border:2px solid var(--blue);background:white}
+.work .region{border-color:#627486}
+.work .node.on,.work .region.on,.work button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.work .node:focus-visible,.work button[aria-pressed=true]:hover{outline:3px solid #ba6115;outline-offset:2px}
+.work .card{background:#f1f5f9;border-radius:10px;padding:14px}
+.work .mini{font:600 1rem system-ui;min-width:44px}
+.work .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.work .controls>label{flex:1;min-width:125px}
+.work .formula{font-family:Georgia,serif;font-size:1.22rem}
+.work .field{margin-top:8px}
+.work .members{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 12px}
+.work .negative{background:#fff3dc}
+.work .focusRow{box-shadow:inset 4px 0 #165485;background:#ebf4fd}
+.work #bars button{min-width:0}
+.work #bars .chain{height:100%;background:#9fb9d1;width:88%;display:flex;align-items:end}
+.work #bars .chain span{width:100%}
+.work #bars{margin-top:10px}
+.work #axis{margin-bottom:18px}
+.work .edge{padding:4px 8px}
+.work .stat{font:600 1.25rem/1.45 Georgia,serif}
+.work .note{border-left:3px solid var(--blue);padding-left:12px}
+.work details[open] summary{color:var(--blue)}
+.work #diagram{max-width:480px}
+.work .picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+@media(max-width:370px){.work .node,.work .region{width:36px;height:36px;min-height:36px}.work .field{grid-template-columns:1fr 4.5em}}

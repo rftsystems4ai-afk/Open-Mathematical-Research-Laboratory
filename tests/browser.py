@@ -35,7 +35,7 @@ def run(browser,mobile):
     for name in ('index','universal','explorer','surface','calculus','linear','laboratory'):
         navigate(name)
     print('Pages loaded',mobile,flush=True)
-    for name in ('counting','binomial','conditional'):
+    for name in ('counting','binomial','conditional','graph','sets','logic','markov','roots'):
         navigate(name)
         assert p.is_visible('#results') and not txt('error')
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -47,6 +47,23 @@ def run(browser,mobile):
             p.click('#rare')
             p.locator('#bars button').nth(3).click()
             assert p.input_value('#k')==p.input_value('#kRange')=='3'
+        elif name=='graph':
+            p.click('#islands')
+            assert 'No path' in txt('path')
+            p.get_by_role('button',name='Edge 1 to 6',exact=True).click()
+            assert txt('path')=='1 → 6'
+        elif name=='sets':
+            p.click('#region3')
+            assert txt('answer')=='{3, 4}'
+        elif name=='logic':
+            p.click('#converse')
+            assert 'counterexample' in txt('verdict')
+        elif name=='markov':
+            p.click('#fair')
+            assert '63/256' in txt('second')
+        elif name=='roots':
+            p.click('#touch')
+            assert 'Unresolved' in txt('answer')
         else:
             p.click('#empty')
             assert 'Undefined' in txt('answer')
@@ -149,7 +166,7 @@ def run(browser,mobile):
     backup=download('backup')
     assert json.loads(json.loads(backup)['body'])['payload']['draft']['title']=='Audit'
     ctx.set_offline(True)
-    for page in ('index','universal','explorer','surface','calculus','linear','counting','binomial','conditional','laboratory',
+    for page in ('index','universal','explorer','surface','calculus','linear','counting','binomial','conditional','graph','sets','logic','markov','roots','laboratory',
                  'disciplines/pure','disciplines/applied','disciplines/discrete',
                  'disciplines/probability-statistics','disciplines/advanced','disciplines/computational'):
         navigate(page)

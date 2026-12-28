@@ -1,6 +1,6 @@
 # Laboratory acceptance programme
 
-Status: OPEN. The requested counting and probability tools are development previews. All existing acceptance requirements in MATHEMATICAL-INTEGRITY.md still apply. No module is certified by this checklist alone.
+Status: OPEN. The interactive tools are development previews. All existing acceptance requirements in MATHEMATICAL-INTEGRITY.md still apply. No module is certified by this checklist alone.
 
 ## Ordered work queue
 - [ ] A00 Inventory exact source revisions, public routes, shared dependencies and known defects; label public previews.
@@ -26,6 +26,12 @@ Status: OPEN. The requested counting and probability tools are development previ
 - [ ] A19 Counting and permutations, exact counts and ordered outcome browsing.
 - [ ] A20 Binomial distribution, event boundaries and probability display.
 - [ ] A21 Conditional probability, population table and empty groups.
+
+- [ ] A22 Simple undirected networks, graph structure and shortest paths.
+- [ ] A23 Propositional formulas, exhaustive truth tables and counterexamples.
+- [ ] A24 Finite sets, membership, operations and Venn regions.
+- [ ] A25 Two-state Markov chains and nearest-neighbour walks.
+- [ ] A26 Polynomial bisection, exact signs, interval bounds and stopping rules.
 
 ## Per-item protocol
 Inspect source; reproduce failures; preserve failing fixtures; correct; run independent reference and adversarial tests; verify UI and exports; record revision, commands, actual results, limitations and remaining gates. Statuses: open, defect found, corrected pending verification, accepted within documented scope. Any material unresolved correctness defect blocks acceptance. Unsupported operations must fail explicitly. Do not expand scope to avoid closing existing defects.
@@ -139,3 +145,19 @@ Full mobile and offline testing remains open. The separate Chromium script inclu
 [Revision f2f8ee1](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/commit/f2f8ee1ebdb6e74199f799e884c66c7ba426574c) matched the 17 staged files and [deployed successfully](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/actions/runs/52200133901). All 13 Node files passed, including the prior 15,335 positions. The independent 8,000 rational comparisons and 320 matrix cases also passed. Additional simulated checks covered a home-page upload and an experiment attached to a notebook backup.
 
 Public Chrome checks exercised all nine new sliders. Three from eight gave 56 teams and 336 podiums. The final podium was 8, 7, 6. A fractional object count blocked both exports. Selecting the third-success bar and switching to the inclusive upper tail highlighted outcomes 3–10 with exact probability 121/128 for ten fair trials. The initial table gave P(A | B) = 3/5 and P(B | A) = 3/4. An empty B group gave an undefined answer, then one non-A observation in B gave zero. The follow-up clarifies singular labels and labels every outcome on short axes. These are selected browser checks.
+
+### Networks, logic, sets, stochastic processes and roots
+
+The following previews build on `35730a9f3c5810712044ec2687c3318361a19377`. Reproduce the independent reference run with `python tests/batch_reference.py` at the repository root, using Python 3.10 or newer and Node. The generated cases use seed 281226.
+
+| Tool | Supported inputs and interpretation | Independent checks |
+| --- | --- | --- |
+| A22 Networks | 1–10 vertices, simple undirected edges, unit length. A shortest path can have ties. Isolated vertices count as components. | All 1,099 labelled graphs through five vertices. Checked 26,705 endpoint pairs with all-pairs shortest distances, explicit two-colour enumeration, component counts, tree and cycle conditions. |
+| A23 Logic | Two classical propositional formulas with up to six distinct letters in total. Case-insensitive, 160 characters each. Inspect the fully parenthesised parse. | Compared 29,811 assignments over 1,000 generated formula pairs against independent Python Boolean functions. Separate fixtures exercise implication associativity, precedence, constants and invalid tokens. |
+| A24 Sets | Two subsets of a universe with up to 24 distinct case-sensitive labels. The four regions show counts. Circle area is schematic. | All 10 operations on all 1,024 ordered pairs of subsets of a five-element universe matched Python sets. |
+| A25 Processes | Constant transition probabilities in integer percentages, 0–60 steps. Two states, or a walk from zero with independent increments of +1 or −1. The display gives distributions. | All 10,201 pairs of transition percentages matched the two-state closed form at one varied initial percentage and time per pair. Independent probability propagation checked 190,991 walk masses and the mean, variance and origin probability for all 6,161 walk settings. |
+| A26 Bisection | Polynomial coefficients in descending powers through degree eight. Bounded decimal inputs. Integer arithmetic determines signs. A sign change guarantees existence only. Equal signs are inconclusive unless a tested point is an exact zero. | Direct rational powers matched 6,260 interval rows and 64,883 plotted values on 403 inputs. Tests include an even root, an endpoint, a 60-step irrational-root bracket and invalid input. |
+
+Run `node --test tests/batch.test.mjs` for the page tests. These run actual handlers on a simulated document, including 587 positions across the chain, walk and bisection sweeps. They check interactions, invalid input, CSV and JSON replay, damaged files and incorrect module imports. Use `OMRL_FULL=1 node --test tests/*.test.mjs` for the wider regression sweep. The graph's next-click selector, inspected truth assignment and highlighted probability column are temporary inspection controls. Save Work preserves the mathematical inputs and recomputes the results.
+
+The offline simulation covers the new routes. The local Chromium launcher exited before the separate browser suite could run. Physical mobile use, native downloads, installed updates and offline restart remain open. No acceptance gate is closed by this entry.

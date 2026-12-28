@@ -47,7 +47,7 @@ for(const mode of ['success','core interruption','optional interruption']){
   await fire('activate');assert.equal(claimed,true);
   assert.deepEqual(deleted,['omrl-core-previous']);
   for(const path of ['','linear.html?view=systems','explorer.html','universal.html','surface.html',
-                     'laboratory.html','counting.html','conditional.html?restore=1','binomial.html','calculus.html','mathematical-engine/parser/sampling.mjs'])
+                     'laboratory.html','counting.html','conditional.html?restore=1','binomial.html','roots.html','markov.html','logic.html','sets.html','graph.html?restore=1','calculus.html','mathematical-engine/parser/sampling.mjs'])
     assert.equal(await (await fire('fetch',path)).text(),'saved');
   assert.equal((await fire('fetch','unknown')).status,503);
   assert.equal((await fire('fetch','LICENSE')).status,mode==='success'?200:503);

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Markov chains and random walks | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/probability-statistics.html">Probability and statistics</a><a href="./graph.html">Networks</a><a href="./logic.html">Logic</a><a href="./sets.html">Sets</a><a href="./roots.html">Roots</a></nav>
+<header><h1>Markov chains and random walks</h1><p>Follow probability through a two-state system or explore the position of a walker after a fixed number of steps.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+<label for="mode">Model</label><select id="mode"><option value="chain">Two-state Markov chain</option><option value="walk">Random walk on the integer line</option></select><div class="pair"><div class="field"><label for="steps">Steps (0–60)</label>
+<input id="steps" type="text" inputmode="numeric" autocomplete="off" aria-label="Steps (0–60)">
+<input id="stepsRange" type="range" step="1" min="0" max="60" aria-label="Steps (0–60) slider"></div><div class="field"><label id="probLabel" for="ab">A to B (%)</label>
+<input id="ab" type="text" inputmode="numeric" autocomplete="off" aria-label="A to B (%)">
+<input id="abRange" type="range" step="1" min="0" max="100" aria-label="A to B (%) slider"></div></div><div id="extras" class="pair"><div class="field"><label for="ba">B to A (%)</label>
+<input id="ba" type="text" inputmode="numeric" autocomplete="off" aria-label="B to A (%)">
+<input id="baRange" type="range" step="1" min="0" max="100" aria-label="B to A (%) slider"></div><div class="field"><label for="start">Initial probability of A (%)</label>
+<input id="start" type="text" inputmode="numeric" autocomplete="off" aria-label="Initial probability of A (%)">
+<input id="startRange" type="range" step="1" min="0" max="100" aria-label="Initial probability of A (%) slider"></div></div><p class="hint">Enter whole percentages from 0 to 100. Each model uses constant transition probabilities.</p><div class="actions"><button id="cycle">Alternating chain</button><button id="stuck">Absorbing states</button><button id="fair">Fair walk</button><button id="biased">Biased walk</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="heading"></h2><p class="big" id="answer"></p><p id="second"></p><p id="conclusion"></p></section>
+<section class="box"><h2 id="caption"></h2><p id="transition"></p><p class="hint" id="guide"></p><div class="actions"><button id="less">Previous step</button><button id="more">Next step</button></div>
+ <div id="bars" role="group" aria-label="Inspect a probability"></div><div id="axis" aria-hidden="true"></div>
+ <p class="stat" id="readout" role="status"></p><p class="hint">Select a column for exact fractions. Tiny probabilities may be invisible on the graph. Save Work keeps the model settings.</p>
+ <details><summary>Show all exact probabilities</summary><div class="scroll"><table><thead id="thead"></thead><tbody id="rows"></tbody></table></div></details></section>
+ <section class="box"><h2>Check the model</h2><p>For the chain, multiply the current probability of A by its chance of staying. Add the probability of B multiplied by its chance of switching to A. The result is the next probability of A.</p>
+ <p>For the walk, k right moves and n − k left moves give position 2k − n. The probability of each position follows the <a href="./binomial.html">binomial distribution</a>.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">CSV includes the settings and each probability as an integer ratio. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {processLaw} from './mathematical-engine/discrete/process.mjs';
+import {display} from './mathematical-engine/discrete/finite.mjs';
+const defaults={mode:'chain',steps:8,ab:20,ba:30,start:100};
+const {draw,load}=setup({
+  module:'markov.html',defaults,limits:{steps:60,ab:100,ba:100,start:100},calculate:processLaw,
+  render(s,r){
+    const chain=s.mode==='chain',last=r.rows.at(-1);
+    get('extras').hidden=!chain;
+    const label=chain?'A to B (%)':'Right step (%)';
+    text('probLabel',label);
+    get('ab').setAttribute('aria-label',label);get('abRange').setAttribute('aria-label',label+' slider');
+    text('heading',chain?'Two-state chain at step '+s.steps:'Walk after '+s.steps+' steps');
+    text('answer',chain?'P(A) = '+display(last.mass):'Mean position = '+display(r.mean));
+    text('second',chain?'P(B) = '+display(last.other):'Variance = '+display(r.variance)+' · P(at origin) = '+display(r.origin));
+    text('transition',chain?'From A, stay with '+(100-s.ab)+'% or move to B with '+s.ab+'%. From B, move to A with '+s.ba+'% or stay with '+(100-s.ba)+'%.':
+      'Start at 0. Independently move +1 with '+s.ab+'% probability or −1 with '+(100-s.ab)+'% probability each step.');
+    text('conclusion',!chain?'Only positions of the same parity as the step count can be reached. A return to zero at an odd step is impossible.':
+      !r.stationary?'Both states are absorbing. Every starting distribution is stationary.':
+      'Stationary P(A) = '+display(r.stationary)+(r.alternating?'. This starting distribution alternates and does not converge.':'. The distribution converges to this value.'));
+    text('caption',chain?'State probabilities over time':'Position probabilities');
+    text('guide',chain?'Each column is one step, starting at step 0. Green is A and blue is B. The full column represents probability 1.':
+      'Each column is a possible position, spaced two units apart. The highest bar represents probability ≈ '+Number(Math.max(...r.rows.map(x=>x.mass.value)).toPrecision(7))+'.');
+    const bars=get('bars'),axis=get('axis'),rows=get('rows');
+    bars.replaceChildren();axis.replaceChildren();rows.replaceChildren();
+    const head=element('tr','');
+    for(const k of chain?['Step','P(A)','P(B)']:['Position','Probability'])head.append(element('th',k));
+    get('thead').replaceChildren(head);
+    const peak=chain?1:Math.max(...r.rows.map(x=>x.mass.value));
+    const stride=s.steps<=8?1:Math.ceil(s.steps/5);
+    for(const [i,row] of r.rows.entries()){
+      const btn=element('button',''),bar=element('span','');
+      bar.className='included';bar.style.height=100*row.mass.value/peak+'%';
+      if(chain){
+        const both=element('span','');both.className='chain';both.append(bar);btn.append(both);
+      }else btn.append(bar);
+      const description=chain?'Step '+row.x+' · A = '+display(row.mass)+' · B = '+display(row.other):
+        'Position '+row.x+' · P = '+display(row.mass);
+      btn.setAttribute('aria-label',description);btn.title=description;
+      btn.onclick=()=>{
+        for(const b of bars.children)b.setAttribute('aria-pressed',String(b===btn));
+        text('readout',description);
+      };
+      bars.append(btn);
+      axis.append(element('span',i===0||i===s.steps||i%stride===0&&s.steps-i>=stride/2?row.x:''));
+      const tr=element('tr','');
+      for(const v of [row.x,row.mass.exact,...(chain?[row.other.exact]:[])])tr.append(element('td',v));
+      rows.append(tr);
+    }
+    bars.children[chain?s.steps:r.rows.findIndex(row=>row.mass.value===peak)].click();
+    get('less').disabled=s.steps===0;get('more').disabled=s.steps===60;
+  },
+  csv(s,r){
+    if(s.mode==='chain')return ['step,AB_percent,BA_percent,initial_A_percent,A_num,A_den,B_num,B_den',
+      ...r.rows.map(v=>[v.x,s.ab,s.ba,s.start,v.mass.num,v.mass.den,v.other.num,v.other.den].join(','))].join('\n');
+    return ['steps,right_percent,position,probability_num,probability_den',
+      ...r.rows.map(v=>[s.steps,s.ab,v.x,v.mass.num,v.mass.den].join(','))].join('\n');
+  }
+});
+get('mode').oninput=()=>{
+  // Do not conceal invalid fields when switching away from chain mode.
+  if(get('mode').value==='walk'){
+    for(const k of ['ba','start'])if(!/^\d{1,4}$/.test(get(k).value)||+get(k).value>100)get(k).value=defaults[k];
+  }
+  get('extras').hidden=get('mode').value==='walk';
+  draw('mode');
+};
+for(const [key,delta] of [['less',-1],['more',1]])get(key).onclick=()=>{
+  if(!get('results').hidden){get('steps').value=+get('steps').value+delta;draw('steps')}
+};
+get('cycle').onclick=()=>load({...defaults,ab:100,ba:100});
+get('stuck').onclick=()=>load({...defaults,ab:0,ba:0,start:25});
+get('fair').onclick=()=>load({...defaults,mode:'walk',ab:50,steps:10});
+get('biased').onclick=()=>load({...defaults,mode:'walk',ab:70,steps:15});
+
+</script></body></html>

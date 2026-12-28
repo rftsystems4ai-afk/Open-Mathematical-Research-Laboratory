@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sets and Venn diagrams | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/discrete.html">Discrete mathematics</a><a href="./graph.html">Networks</a><a href="./logic.html">Logic</a><a href="./markov.html">Processes</a><a href="./roots.html">Roots</a></nav>
+<header><h1>Sets and Venn diagrams</h1><p>Change membership and select regions to see how set operations change the result.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+<label for="universe">Universe U</label><input id="universe" type="text" autocomplete="off" spellcheck="false" value=""><div class="pair"><label for="a">Set A</label><input id="a" type="text" autocomplete="off" spellcheck="false" value=""><label for="b">Set B</label><input id="b" type="text" autocomplete="off" spellcheck="false" value=""></div><p class="hint">Use up to 24 comma-separated labels of 1–12 letters or digits. Labels are case-sensitive. A blank field means the empty set.</p><label for="operation">Operation</label><select id="operation"><option value="union">Union · A ∪ B</option><option value="intersection">Intersection · A ∩ B</option><option value="onlyA">A minus B</option><option value="onlyB">B minus A</option><option value="exclusive">Symmetric difference · A △ B</option><option value="notA">Complement of A</option><option value="notB">Complement of B</option><option value="outside">Neither A nor B</option><option value="A">A</option><option value="B">B</option></select><div class="actions"><button id="disjoint">Disjoint sets</button><button id="subset">Subset</button><button id="empty">Empty sets</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="cardinality"></h2><p class="big" id="answer"></p><p id="repeat"></p></section>
+<section class="box"><h2>Select a region</h2><p class="hint">The counts show membership. Green marks the selected regions. Area is schematic. Tap a number to select that region alone.</p>
+ <div class="graphic"><svg viewBox="0 0 520 340" aria-label="Venn diagram of sets A and B" role="img">
+ <defs><clipPath id="clipB"><circle cx="337" cy="166" r="135"/></clipPath></defs>
+ <rect id="zone0" x="2" y="2" width="516" height="336" rx="12" stroke="#49617a"/>
+ <circle id="zone1" cx="183" cy="166" r="135"/><circle id="zone2" cx="337" cy="166" r="135"/>
+ <circle id="zone3" cx="183" cy="166" r="135" clip-path="url(#clipB)"/>
+ <g stroke="#17578a" fill="none" stroke-width="3"><circle cx="183" cy="166" r="135"/><circle cx="337" cy="166" r="135"/></g>
+ <text x="128" y="88">A</text><text x="379" y="88">B</text><text x="15" y="27">U</text></svg><button id="region0" style="left:89%;top:84%"></button><button id="region1" style="left:25%;top:49%"></button><button id="region2" style="left:75%;top:49%"></button><button id="region3" style="left:50%;top:49%"></button></div><div class="pair"><p id="list0"></p><p id="list1"></p><p id="list2"></p><p id="list3"></p></div></section>
+ <section class="box"><h2>Toggle membership</h2><h3>Set A</h3><div class="members" id="aButtons"></div><h3>Set B</h3><div class="members" id="bButtons"></div>
+ <p id="check" class="note"></p><p class="hint">The intersection appears in both individual counts. Subtract it once when counting the union.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">CSV includes membership in A, B and the selected result for each element of U. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {sets} from './mathematical-engine/discrete/sets.mjs';
+const defaults={universe:'1,2,3,4,5,6,7,8',a:'1,2,3,4',b:'3,4,5,6',operation:'union'};
+const notation=items=>items.length?'{'+items.join(', ')+'}':'∅';
+const {load,draw}=setup({
+  module:'sets.html',defaults,limits:{},calculate:sets,
+  render(s,r){
+    text('answer',notation(r.result));
+    text('cardinality','Selected elements = '+r.result.length+' of '+r.rows.length);
+    text('check','|A ∪ B| = |A| + |B| − |A ∩ B| = '+r.a+' + '+r.b+' − '+r.groups[3].length+' = '+(r.rows.length-r.groups[0].length));
+    text('repeat',r.repeats?'Repeated labels ignored within each set ('+r.repeats+').':'');
+    const labels=['Neither','A only','B only','Both'];
+    for(let i=0;i<4;i++){
+      const node=get('region'+i);
+      node.textContent=r.groups[i].length;
+      node.className=r.active.includes(i)?'region on':'region';
+      node.setAttribute('aria-label',labels[i]+', '+r.groups[i].length+' elements');
+      get('zone'+i).setAttribute('fill',r.active.includes(i)?'#92d7c1':'#edf2f8');
+      text('list'+i,labels[i]+' · '+notation(r.groups[i]));
+    }
+    for(const [id,bit] of [['a',1],['b',2]]){
+      const container=get(id+'Buttons');
+      if(container.children.length!==r.rows.length||r.rows.some(({item},i)=>container.children[i].textContent!==item)){
+        container.replaceChildren(...r.rows.map(({item})=>{
+          const el=element('button',item);
+          el.setAttribute('aria-label','Toggle '+item+' in '+id.toUpperCase());
+          el.onclick=()=>{
+            const members=new Set(get(id).value.split(',').map(x=>x.trim()).filter(Boolean));
+            if(members.has(item))members.delete(item);else members.add(item);
+            get(id).value=[...members].join(', ');draw(id);
+          };
+          return el;
+        }));
+      }
+      r.rows.forEach(({mask},i)=>container.children[i].setAttribute('aria-pressed',String(!!(mask&bit))));
+    }
+  },
+  csv(s,r){
+    return ['label,in_A,in_B,in_result,operation',
+      ...r.rows.map(({item,mask,included})=>[item,mask&1,mask>>1,+included,s.operation].join(','))].join('\n');
+  }
+});
+['outside','onlyA','onlyB','intersection'].forEach((op,i)=>{
+  get('region'+i).onclick=()=>{get('operation').value=op;draw('operation')};
+});
+get('disjoint').onclick=()=>load({...defaults,b:'5,6,7,8'});
+get('subset').onclick=()=>load({...defaults,b:'2,3',operation:'intersection'});
+get('empty').onclick=()=>load({...defaults,a:'',b:'',operation:'outside'});
+
+</script></body></html>
