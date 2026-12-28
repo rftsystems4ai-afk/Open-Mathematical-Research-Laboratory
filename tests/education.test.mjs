@@ -18,8 +18,9 @@ for(const level of EDUCATION_LEVELS){
   assert.match(f.status.textContent,new RegExp(level,'i'));
 }
 f.change('all');assert.equal(f.cards.filter(c=>!c.hidden).length,5);assert.equal(f.cards[0].open,true);
+f.change('research');assert.equal(mountEducation(f.section),true);assert.equal(f.select.value,'research');
 f.change('bogus');assert.equal(f.cards.filter(c=>!c.hidden).length,5);
-for(const levels of [['foundation'],[...EDUCATION_LEVELS,'unknown']]){
+for(const levels of [['foundation'],[...EDUCATION_LEVELS,'unknown'],[...EDUCATION_LEVELS,undefined]]){
   const g=fixture(levels);assert.equal(mountEducation(g.section),false);assert.equal(g.control.hidden,true);
   assert.ok(g.cards.every(x=>!x.hidden));
 }
