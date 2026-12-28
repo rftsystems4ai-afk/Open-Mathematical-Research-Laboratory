@@ -56,7 +56,7 @@ export function hasWork(d){
   return !!(d.title||d.notes||d.assessment||Object.values(d.sections).some(Boolean)||d.experiments.length);
 }
 export function entryFromDraft(d,id,created){
-  const r={id,created,...clone(d),title:d.title||'Recovered draft'};
+  const r={...clone(d),id,created,title:d.title||'Recovered draft'};
   recognise({version:2,records:[r]});
   return r;
 }
