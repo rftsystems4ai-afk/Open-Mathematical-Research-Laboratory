@@ -60,3 +60,14 @@ establish trusted preregistration or claim uniqueness among existing tools.
   returned no missing local resources/labels; this is not WCAG certification.
 - Studio source, reference scripts and available reproduction links are published.
   Actual live browser checks and mobile testing remain a separate gate.
+
+- Live v84 failed due to stale cached portable format whitelist, corrected in
+  [v85](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/commit/404e238d3c77a6c98b77a8970f1d91ef2a3e9999).
+  Eleven targeted regression checks passed. Corrected live Chrome freeze,
+  reveal, actual download and file chooser restore succeeded. Both integrity
+  envelopes validated, same frozen snapshot, Node replay produced byte-identical
+  challenge CSV, two SVGs valid XML. Invalid outcome withheld evaluated export;
+  tolerance edit cleared both result panels. Home and calculation methods live
+  after browser reload. [Live replay](verification/model-studio-live-replay-2026-12-28.json).
+  Physical-device performance, installation and offline restart on this new
+  module are not yet verified. No change to formal release HOLD.

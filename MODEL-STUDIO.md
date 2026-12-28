@@ -101,3 +101,20 @@ selection is manual and can be biased. Reusing revealed outcomes to adjust
 candidate definitions or tolerance makes later results exploratory. Local file
 exports are user-controlled and may contain data, so use synthetic or
 non-confidential material. Public development preview only, not accreditation.
+
+### Live browser check (v85)
+
+Initial v84 live freeze hit a stale portable format dependency; v85 explicitly
+versions the portable/integrity imports on the studio, home and notebook
+entry points. Eleven targeted regressions passed after correction. The
+live desktop Chrome demo froze predictions with outcomes blank, downloaded
+the plan, revealed demonstration outcomes, downloaded evaluated work, CSV
+and both SVGs. A malformed outcome suppressed the evaluated export without
+altering the plan checksum. Editing tolerance invalidated the plan; actual
+file chooser restoration re-established the original 0.5 tolerance,
+predictions and outcomes. Home and methods links tested after refresh.
+The downloaded synthetic artifacts and their exact SHA-256 hashes are in
+[the fixture](verification/model-studio-live-example-2026-12-28.json);
+`node tests/model-studio-live-replay.mjs` reproduces [the report](verification/model-studio-live-replay-2026-12-28.json).
+Byte-identical CSV for this case; both SVGs parse as XML. Physical mobile and
+offline restart with this new module remain open.

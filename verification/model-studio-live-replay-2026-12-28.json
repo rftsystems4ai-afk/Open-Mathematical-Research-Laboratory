@@ -1,0 +1,42 @@
+{
+  "tested_release": "404e238d3c77a6c98b77a8970f1d91ef2a3e9999",
+  "checksum": "both matched",
+  "same_frozen_snapshot": true,
+  "csv_byte_identical": true,
+  "changed_numeric_fields": 0,
+  "maximum_absolute_difference": 0,
+  "results": [
+    {
+      "name": "Linear trend",
+      "status": "outside tolerance",
+      "rmse": 13.64992720003069,
+      "maxAbs": 18.569047619047623,
+      "within": 0
+    },
+    {
+      "name": "Quadratic trend",
+      "status": "within tolerance",
+      "rmse": 0.22959710143456005,
+      "maxAbs": 0.3113095238095269,
+      "within": 3
+    },
+    {
+      "name": "Cubic trend",
+      "status": "outside tolerance",
+      "rmse": 0.6264182698711861,
+      "maxAbs": 0.9071428571428442,
+      "within": 1
+    }
+  ],
+  "svg_checks": {
+    "plot.svg": {
+      "viewBox": "0 0 760 390",
+      "title_elements": 21
+    },
+    "residual.svg": {
+      "viewBox": "0 0 760 380",
+      "title_elements": 10
+    }
+  },
+  "node": "v24.24.0"
+}
