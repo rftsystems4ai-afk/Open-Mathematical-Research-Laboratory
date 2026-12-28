@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fourier analysis | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/pure.html">Pure mathematics</a><a href="./geometry.html">Geometry</a><a href="./calculus.html">Calculus</a></nav>
+<header><h1>Fourier analysis</h1><p>Build a periodic waveform one harmonic at a time. See what happens near a jump as you add terms.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<label for="wave">Waveform</label><select id="wave"><option value="square">Square</option><option value="saw">Sawtooth</option><option value="triangle">Triangle</option></select><div class="panel"><div class="field"><label for="terms">Sine terms</label>
+<input id="terms" type="text" inputmode="numeric" autocomplete="off" aria-label="Sine terms">
+<input id="termsRange" type="range" step="1" min="1" max="20" aria-label="Sine terms slider"></div>
+<div class="field"><label for="cycles">Cycles</label>
+<input id="cycles" type="text" inputmode="numeric" autocomplete="off" aria-label="Cycles">
+<input id="cyclesRange" type="range" step="1" min="1" max="3" aria-label="Cycles slider"></div>
+<div class="field"><label for="amplitude">Amplitude</label>
+<input id="amplitude" type="text" inputmode="decimal" autocomplete="off" aria-label="Amplitude">
+<input id="amplitudeRange" type="range" step="0.1" min="0" max="3" aria-label="Amplitude slider"></div>
+<div class="field"><label for="phase">Phase (degrees)</label>
+<input id="phase" type="text" inputmode="numeric" autocomplete="off" aria-label="Phase (degrees)">
+<input id="phaseRange" type="range" step="1" min="0" max="360" aria-label="Phase (degrees) slider"></div>
+</div><div class="actions"><button id="first">First term</button><button id="saw">Sawtooth</button><button id="tri">Triangle</button><button id="jump">Twenty terms</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="errorValue"></p><p id="formula"></p></section>
+<section class="box"><h2>Reconstruction against time</h2><div class="key"><span class="green">Target</span><span class="blue">Partial sum</span><span class="orange">Jump midpoint</span></div><svg id="plot" class="chart " role="img" aria-label="Target and sine series on the unit time interval" viewBox="0 0 720 344"></svg><div class="actions"><button id="less">Remove a term</button><button id="more">Add a term</button></div><p>Each term is bₙ sin(nθ). The target uses the midpoint at jumps. Overshoot near a jump can persist as the transition narrows. The RMS difference uses 1,440 evenly spaced samples, excluding the repeated endpoint.</p></section><section class="box"><h2>Sine coefficients by harmonic</h2><svg id="spectrum" class="chart " role="img" aria-label="Fourier coefficient against harmonic number" viewBox="0 0 720 344"></svg><div class="scroll"><table><thead><tr><th>Harmonic n</th><th>Cycles per unit time</th><th>bₙ ≈</th></tr></thead><tbody id="rows"></tbody></table></div><p>Square and triangle waves use odd harmonics. The sawtooth uses consecutive harmonics. Phase shifts the fundamental and all its harmonics together.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV includes the samples, coefficients and sampled RMS difference. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {grid,fourier} from './mathematical-engine/models/fourier.mjs';
+const defaults={wave:'square',terms:5,cycles:1,amplitude:1,phase:0};
+const {load,draw}=setup({module:'fourier.html',defaults,limits:grid,calculate:fourier,
+  render(s,r){
+    const peak=Math.max(1,1.4*s.amplitude);
+    text('answer',s.terms+' sine '+(s.terms===1?'term':'terms')+' · highest harmonic '+r.harmonics.at(-1)[0]);
+    text('errorValue','Sampled RMS difference ≈ '+fmt(r.rms));
+    const g=frame(0,1,-peak,peak);
+    const target=r.rows.map(v=>v.jump?null:[v.t,v.target]);
+    g.plot('plot',g.path(target,green,2.5)+g.path(r.rows.map(v=>[v.t,v.sum]),blue,2.5)+
+      r.rows.filter(v=>v.jump).map(v=>g.dot(v.t,0,amber,4)).join(''));
+    text('formula','θ = 2π × '+s.cycles+' × t + '+s.phase+'° (convert degrees to radians).');
+    const max=Math.max(1,...r.harmonics.map(h=>Math.abs(h[1])))*1.08;
+    const bars=frame(0,r.harmonics.at(-1)[0]+1,-max,max);
+    bars.plot('spectrum',r.harmonics.map(([n,b])=>bars.line(n,0,n,b,b>=0?blue:amber,Math.min(32,350/s.terms))+bars.dot(n,b,b>=0?blue:amber,3)).join(''));
+    table('rows',r.harmonics.map(([n,b])=>[n,n*s.cycles,fmt(b,10)]));
+    get('less').disabled=s.terms===1;get('more').disabled=s.terms===20;
+  },
+  csv:(s,r)=>csv(s,['t','target','partial_sum','at_wave_break','sample_RMS',...r.harmonics.map(([n])=>'b_'+n)],
+    r.rows.map(v=>[v.t,v.target,v.sum,+v.jump,r.rms,...r.harmonics.map(h=>h[1])]))
+});
+presets(load,defaults,{first:{terms:1},saw:{terms:12,wave:'saw'},tri:{wave:'triangle',terms:6},jump:{terms:20}});
+stepper('terms',draw,1);
+
+</script></body></html>

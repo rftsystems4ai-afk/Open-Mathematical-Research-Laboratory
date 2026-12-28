@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ordinary differential equations | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/applied.html">Applied mathematics</a><a href="./phase.html">Phase space</a><a href="./chaos.html">Chaos</a></nav>
+<header><h1>Ordinary differential equations</h1><p>Compare Euler and fourth-order Runge–Kutta (RK4) with a known solution. Change the starting value or step count to see the effect on error.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<label for="model">Equation</label><select id="model"><option value="decay">Exponential decay</option><option value="growth">Exponential growth</option><option value="logistic">Logistic growth · capacity 10</option><option value="relax">Relaxation towards 5</option></select><div class="panel"><div class="field"><label for="initial">Initial value</label>
+<input id="initial" type="text" inputmode="decimal" autocomplete="off" aria-label="Initial value">
+<input id="initialRange" type="range" step="0.1" min="0" max="10" aria-label="Initial value slider"></div>
+<div class="field"><label for="rate">Rate r</label>
+<input id="rate" type="text" inputmode="decimal" autocomplete="off" aria-label="Rate r">
+<input id="rateRange" type="range" step="0.1" min="0" max="1" aria-label="Rate r slider"></div>
+<div class="field"><label for="duration">Final time</label>
+<input id="duration" type="text" inputmode="numeric" autocomplete="off" aria-label="Final time">
+<input id="durationRange" type="range" step="1" min="1" max="6" aria-label="Final time slider"></div>
+<div class="field"><label for="steps">Steps</label>
+<input id="steps" type="text" inputmode="numeric" autocomplete="off" aria-label="Steps">
+<input id="stepsRange" type="range" step="1" min="6" max="120" aria-label="Steps slider"></div>
+</div><div class="actions"><button id="coarse">Coarse decay</button><button id="pop">Population growth</button><button id="heat">Warming</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="equation"></h2><p id="answer" class="stat"></p><p id="errors"></p><p class="warning" id="warning"></p></section>
+<section class="box"><h2>Solution against time</h2><div class="key"><span class="blue">Closed form</span><span class="orange">Euler</span><span class="green">RK4</span></div><svg id="plot" class="chart " role="img" aria-label="Solution y versus time t" viewBox="0 0 720 344"></svg><div class="actions"><button id="less">One fewer step</button><button id="more">One more step</button></div><p class="hint">The horizontal axis is time. Dots are numerical steps. The reference curve samples the closed form. Close curves may overlap.</p></section><section class="box"><h2>Check each step</h2><div class="scroll"><table><thead><tr><th>t</th><th>Reference</th><th>Euler</th><th>RK4</th><th>Euler error</th><th>RK4 error</th></tr></thead><tbody id="rows"></tbody></table></div><p>Euler follows the initial slope for each step h. RK4 combines four slopes. Differences are measured against a floating-point evaluation of the closed form. A displayed zero difference can reflect rounding.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV includes every integration step and both absolute errors. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {odeGrid,ode} from './mathematical-engine/models/dynamics.mjs';
+const defaults={model:'decay',initial:8,rate:.8,duration:4,steps:12};
+const {load,draw}=setup({module:'ode.html',defaults,limits:odeGrid,calculate:ode,
+  render(s,r){
+    const end=r.rows.at(-1);
+    text('equation',r.formula+'   ·   y(0) = '+s.initial+'   ·   h ≈ '+fmt(r.h));
+    text('answer','At t = '+s.duration+', reference y ≈ '+fmt(end.reference,10));
+    text('errors','Final absolute discrepancies · Euler '+fmt(end.errEuler)+' · RK4 '+fmt(end.errRK));
+    const peak=Math.max(1,...r.rows.flatMap(v=>[v.euler,v.rk,v.reference]));
+    const g=frame(0,s.duration,0,peak*1.08);
+    const pairs=key=>r.rows.map(v=>[v.t,v[key]]);
+    g.plot('plot',g.path(r.curve,blue,5)+g.path(pairs('euler'),amber,2)+g.path(pairs('rk'),green,2)+
+      r.rows.map(v=>g.dot(v.t,v.euler,amber,3)+g.dot(v.t,v.rk,green,3)).join(''));
+    table('rows',r.rows.map(v=>[v.t,v.reference,v.euler,v.rk,v.errEuler,v.errRK].map(x=>fmt(x,9))));
+    text('warning',s.model==='decay'&&s.rate*r.h===1&&s.initial>0?
+      'Euler reaches zero in one step at this step size. The continuous solution stays positive. Increase the step count.':'');
+    get('more').disabled=s.steps===120;get('less').disabled=s.steps===6;
+  },
+  csv:(s,r)=>csv(s,['t','reference','Euler','RK4','absolute_error_Euler','absolute_error_RK4'],r.rows.map(v=>[v.t,v.reference,v.euler,v.rk,v.errEuler,v.errRK]))
+});
+presets(load,defaults,{coarse:{rate:1,duration:6,steps:6},pop:{model:'logistic',rate:1,initial:1,duration:6},heat:{model:'relax',initial:0}});
+stepper('steps',draw,1);
+
+</script></body></html>

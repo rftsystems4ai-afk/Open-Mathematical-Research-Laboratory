@@ -32,6 +32,13 @@ Status: OPEN. The interactive tools are development previews. All existing accep
 - [ ] A24 Finite sets, membership, operations and Venn regions.
 - [ ] A25 Two-state Markov chains and nearest-neighbour walks.
 - [ ] A26 Polynomial bisection, exact signs, interval bounds and stopping rules.
+- [ ] A27 Euclidean geometry, vertex dragging and degeneracy.
+- [ ] A28 Scalar ordinary differential equations and step error.
+- [ ] A29 Oscillator phase portrait, damping and energy.
+- [ ] A30 Fourier sums, phase and discontinuities.
+- [ ] A31 Logistic orbits and bifurcation sampling.
+- [ ] A32 Distribution tails, densities and masses.
+- [ ] A33 Exact binomial testing and confidence intervals.
 
 ## Per-item protocol
 Inspect source; reproduce failures; preserve failing fixtures; correct; run independent reference and adversarial tests; verify UI and exports; record revision, commands, actual results, limitations and remaining gates. Statuses: open, defect found, corrected pending verification, accepted within documented scope. Any material unresolved correctness defect blocks acceptance. Unsupported operations must fail explicitly. Do not expand scope to avoid closing existing defects.
@@ -173,3 +180,21 @@ The 23 changed files in [revision 6b0b7ef7](https://github.com/rftsystems4ai-afk
 - **Roots** · The 60-step square-root example retained opposite signs. The repeated-root preset correctly reported no sign change and made no claim that the interval was root-free. The endpoint preset found an exact zero at 1.
 
 No horizontal overflow was observed at the tested desktop width. These selected live checks supplement the simulated controls and independent mathematical comparisons. They leave the physical mobile, native file and offline checks above open.
+
+### A27–A33 · Interactive previews, 28 December 2026
+
+Starting revision [562517b7](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/commit/562517b7a85af3da5bf6d2dd23de7ab877add993). The following results are specific to these inputs and checks. Each item remains open for wider review.
+
+| Tool | Supported experiment | Evidence from this pass |
+|---|---|---|
+| A27 Geometry | Drag points on the integer grid from 0 to 10. Integer determinants and squared lengths control classification. | All 1,771,561 ordered triples matched the shoelace determinant and area. Angle sums passed on nondegenerate cases. All 85,633 degenerate triples withheld angles, centroid and height. A further 1,500 samples used Heron's formula, independent lengths, angles and construction checks where defined. |
+| A28 ODEs | Growth, decay, logistic growth and relaxation with Euler and classical RK4. The reference uses the closed form in floating point. | 288 cases checked against SciPy DOP853 and separate step calculations. At a decay rate of one with unit steps, Euler reaches zero immediately. The page warns that the continuous solution stays positive. |
+| A29 Phase space | Unit mass oscillator with positive stiffness and nonnegative damping. Arrows show direction. | 5,166 sampled states checked against matrix exponentials. Separate exponential coefficients avoid cancellation for a fast mode. Two pure fast modes were also checked at time 10 with relative error below 1e-13. |
+| A30 Fourier series | Square, sawtooth and triangle waves, up to 20 sine terms. Jumps use the midpoint convention. | 162 settings checked using numerical quadrature, separate target waveforms and sampled RMS error. The RMS uses 1,440 samples per window. |
+| A31 Logistic map | Two nearby initial conditions and a separate fixed-seed bifurcation diagram. | The first eight values of 2,406 orbits matched rational references within 1e-11. All 19,248 plotted branch values were replayed with binary64 arithmetic. Long orbit agreement in real arithmetic and proof of chaos are outside this check. |
+| A32 Distributions | Normal, uniform, exponential and Poisson families. The continuous plots have finite windows. | All 20,272 supported settings matched SciPy for both tails, density or mass, mean and variance within 5e-13 relative tolerance and zero absolute tolerance. |
+| A33 Binomial testing | Equal-tailed two-sided test for 1–60 independent trials with common probability. Double the smaller inclusive tail and cap at one. Reject only below the significance threshold. | 1,893 cases including threshold equality and impossible observations matched independent integer sums and exact decisions. Clopper–Pearson bounds were checked against beta quantiles with outward rounding to eight decimal places. |
+
+Run `python tests/models_reference.py` with NumPy, SciPy and Node available. Run `OMRL_FULL=1 node --test tests/*.test.mjs` for the full Node checks. The new simulated page tests cover 2,714 slider positions, selected chart gestures, invalid entries, damaged or mismatched uploads, and CSV equality after saving and reopening. These sweeps vary one control at a time. They do not establish full joint coverage. The offline manifest includes 64 paths.
+
+The separate browser script now includes all seven pages. The local Chromium launcher lacks its browser executable. Physical iPhone use, native file round trips, installation, updates and offline restart remain open.

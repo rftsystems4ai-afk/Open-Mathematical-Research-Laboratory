@@ -1,3 +1,5 @@
+import {onGrid} from '../mathematical-engine/models/grid.mjs';
+import {representable} from '../mathematical-engine/parser/arithmetic.mjs';
 import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs';
 import {chooseFilename} from '../mathematical-engine/storage/filename.mjs';
 
@@ -27,19 +29,23 @@ export function setup({module,defaults,limits,calculate,render,csv,prepare}){
         const field=get(key);
         let v=field.value;
         if(Object.hasOwn(limits,key)){
-          const max=limits[key]==='n'?state.n:limits[key];
+          const rule=limits[key];
+          const spec=Array.isArray(rule)?rule:[0,rule==='n'?state.n:rule];
+          const [min,max,den=1]=spec;
           const slider=get(key+'Range');
           slider.max=max;
           if(changed==='n'&&key==='k'&&/^\d+$/.test(v)&&Number(v)>max){
             v=String(max);field.value=v;
             text('notice','The selection was reduced to '+v+' to match the new total.');
           }
-          const valid=/^[0-9]{1,4}$/.test(v)&&Number(v)<=max;
+          const valid=Array.isArray(rule)
+            ?/^-?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$/.test(v)&&representable(v)&&onGrid(+v,spec)
+            :/^[0-9]{1,4}$/.test(v)&&Number(v)<=max;
           field.setAttribute('aria-invalid',String(!valid));
           slider.disabled=max===0;
           // A malformed entry must not masquerade as the last valid thumb.
           slider.hidden=!valid;
-          if(!valid)throw Error(field.getAttribute('aria-label')+' must be a whole number from 0 to '+max+'.');
+          if(!valid)throw Error(field.getAttribute('aria-label')+' must be '+(den===1?'a whole number':'in steps of '+1/den)+' from '+min+' to '+max+'.');
           v=Number(v);
           slider.value=v;
           if(+slider.value!==v)throw Error('The slider cannot represent this entry.');

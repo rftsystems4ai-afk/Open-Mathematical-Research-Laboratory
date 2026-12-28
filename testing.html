@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Exact binomial test | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/probability-statistics.html">Probability and statistics</a><a href="./distributions.html">Distributions</a><a href="./binomial.html">Binomial</a></nav>
+<header><h1>Exact binomial test</h1><p>Test a success probability against a specified value using a fixed number of independent trials with the same probability of success.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<div class="panel"><div class="field"><label for="n">Trials n</label>
+<input id="n" type="text" inputmode="numeric" autocomplete="off" aria-label="Trials n">
+<input id="nRange" type="range" step="1" min="1" max="60" aria-label="Trials n slider"></div>
+<div class="field"><label for="k">Successes k</label>
+<input id="k" type="text" inputmode="numeric" autocomplete="off" aria-label="Successes k">
+<input id="kRange" type="range" step="1" min="0" max="60" aria-label="Successes k slider"></div>
+<div class="field"><label for="p">Null probability (%)</label>
+<input id="p" type="text" inputmode="numeric" autocomplete="off" aria-label="Null probability (%)">
+<input id="pRange" type="range" step="1" min="0" max="100" aria-label="Null probability (%) slider"></div>
+<div class="field"><label for="alpha">Significance α (%)</label>
+<input id="alpha" type="text" inputmode="numeric" autocomplete="off" aria-label="Significance α (%)">
+<input id="alphaRange" type="range" step="1" min="1" max="20" aria-label="Significance α (%) slider"></div>
+</div><div class="actions"><button id="balanced">Five of ten</button><button id="strong">Ten of ten</button><button id="boundary">Rare successes</button><button id="tie">Exactly at α</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="sample"></p><p id="pvalue" class="big"></p><p id="interval" class="stat"></p></section>
+<section class="box"><h2>Outcomes under the null hypothesis</h2><div class="key"><span class="blue">Do not reject</span><span class="orange">Reject</span></div><div id="bars" role="group" aria-label="Choose the observed success count"></div><div id="axis" aria-hidden="true"></div><p id="scale"></p><p>Choose a column to change k. The outline marks the observed count. Tiny masses may be invisible.</p><p class="value" id="zone"></p></section><section class="box"><h2>Check the decision</h2><p id="tails" class="value"></p><p>The two-sided equal-tail p-value is twice the smaller inclusive tail, capped at 1. The decision uses exact integer comparisons. We reject only when the p-value is strictly below α, keeping equality inside the closed interval. Other two-sided conventions can differ.</p><p>The interval inverts the two one-sided tails. Endpoints are rounded outwards to eight decimal places. The decision uses the unrounded probabilities. Failure to reject does not establish that the null hypothesis is true.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV includes every null mass, its decision, the observed p-value and the confidence limits. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {testGrid,inference} from './mathematical-engine/models/statistics.mjs';
+import {display} from './mathematical-engine/discrete/finite.mjs';
+const defaults={n:10,k:8,p:50,alpha:5};
+const {load,draw}=setup({module:'testing.html',defaults,limits:testGrid,calculate:inference,
+  render(s,r){
+    text('answer',(r.reject?'Reject':'Do not reject')+' H₀ at α = '+s.alpha+'%');
+    text('pvalue','Two-sided p-value = '+display(r.pvalue));
+    text('interval',(100-s.alpha)+'% Clopper–Pearson interval ['+r.interval.map(v=>v.toFixed(8)).join(', ')+']');
+    text('sample','Observed '+s.k+' of '+s.n+' successes · estimate ≈ '+fmt(s.k/s.n)+' · H₀ assumes p = '+s.p/100+'.');
+    text('tails','P(X ≤ k) = '+display(r.lower)+' and P(X ≥ k) = '+display(r.upper)+'.');
+    const peak=Math.max(...r.rows.map(v=>v.mass.value)),bars=get('bars'),axis=get('axis');
+    if(bars.children.length!==r.rows.length){
+      bars.replaceChildren();axis.replaceChildren();
+      const stride=s.n<=10?1:Math.ceil(s.n/5);
+      for(const {i} of r.rows){
+        const btn=element('button','');btn.append(element('span',''));
+        btn.onclick=()=>{get('k').value=i;draw('k')};bars.append(btn);
+        axis.append(element('span',!i||i===s.n||i%stride===0&&s.n-i>=stride/2?i:''));
+      }
+    }
+    for(const {i,mass,reject} of r.rows){
+      const btn=bars.children[i];
+      const label='k = '+i+' · '+display(mass)+(reject?' · reject':' · do not reject');
+      btn.title=label;btn.setAttribute('aria-label',label);btn.setAttribute('aria-pressed',String(i===s.k));
+      btn.children[0].style.height=100*mass.value/peak+'%';
+      btn.children[0].style.background=reject?amber:blue;
+    }
+    text('scale','Peak probability ≈ '+fmt(peak)+' · observed mass = '+display(r.rows[s.k].mass)+'.');
+    text('zone','Reject for k in {' +r.rows.filter(v=>v.reject).map(v=>v.i).join(', ')+'}. An empty set means no outcome reaches this threshold.');
+  },
+  csv:(s,r)=>csv(s,['outcome','null_mass_num','null_mass_den','reject_this_outcome','observed_pvalue_num','observed_pvalue_den','ci_lower','ci_upper'],
+    r.rows.map(v=>[v.i,v.mass.num,v.mass.den,+v.reject,r.pvalue.num,r.pvalue.den,...r.interval]))
+});
+presets(load,defaults,{strong:{k:10},balanced:{k:5},boundary:{n:3,k:3,p:10,alpha:1},tie:{n:1,k:1,p:5,alpha:10}});
+
+</script></body></html>

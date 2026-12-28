@@ -35,7 +35,7 @@ def run(browser,mobile):
     for name in ('index','universal','explorer','surface','calculus','linear','laboratory'):
         navigate(name)
     print('Pages loaded',mobile,flush=True)
-    for name in ('counting','binomial','conditional','graph','sets','logic','markov','roots'):
+    for name in ('counting','binomial','conditional','graph','sets','logic','markov','roots','geometry','ode','phase','chaos','fourier','distributions','testing'):
         navigate(name)
         assert p.is_visible('#results') and not txt('error')
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -64,6 +64,37 @@ def run(browser,mobile):
         elif name=='roots':
             p.click('#touch')
             assert 'Unresolved' in txt('answer')
+        elif name=='geometry':
+            p.click('#flat')
+            assert 'Collinear' in txt('answer')
+            p.click('#reset')
+            p.locator('#triangle').scroll_into_view_if_needed()
+            box=p.locator('#triangle').bounding_box()
+            def point(x,y):
+                return (box['x']+box['width']*(76+40.8*x)/520,box['y']+box['height']*(433-40.8*y)/520)
+            p.mouse.move(*point(1,9))
+            p.mouse.down()
+            p.mouse.move(*point(3,6),steps=8)
+            p.mouse.up()
+            assert p.input_value('#cy')=='6' and '15' in txt('answer')
+        elif name=='ode':
+            p.click('#coarse')
+            assert 'reaches zero' in txt('warning')
+        elif name=='phase':
+            p.click('#critical')
+            assert 'Critically' in txt('answer')
+        elif name=='chaos':
+            p.click('#special')
+            assert 'x ≈ 0 ' in txt('answer')
+        elif name=='fourier':
+            p.click('#jump')
+            assert '39' in txt('answer')
+        elif name=='distributions':
+            p.click('#tail')
+            assert '1 −' in txt('answer')
+        elif name=='testing':
+            p.click('#tie')
+            assert 'Do not reject' in txt('answer')
         else:
             p.click('#empty')
             assert 'Undefined' in txt('answer')
@@ -166,7 +197,7 @@ def run(browser,mobile):
     backup=download('backup')
     assert json.loads(json.loads(backup)['body'])['payload']['draft']['title']=='Audit'
     ctx.set_offline(True)
-    for page in ('index','universal','explorer','surface','calculus','linear','counting','binomial','conditional','graph','sets','logic','markov','roots','laboratory',
+    for page in ('index','universal','explorer','surface','calculus','linear','counting','binomial','conditional','graph','sets','logic','markov','roots','geometry','ode','phase','chaos','fourier','distributions','testing','laboratory',
                  'disciplines/pure','disciplines/applied','disciplines/discrete',
                  'disciplines/probability-statistics','disciplines/advanced','disciplines/computational'):
         navigate(page)

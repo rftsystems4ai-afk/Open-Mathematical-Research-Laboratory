@@ -1,0 +1,18 @@
+.work .panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 24px}
+.work .panel>div{min-width:0}
+.work .chart{display:block;width:100%;background:#fbfdff;border-radius:8px;margin:8px auto}
+.work .square{max-width:550px}
+.work .chart text{font-size:17px;font-variant-numeric:tabular-nums}
+.work #triangle{touch-action:none;user-select:none;cursor:crosshair}
+.work .chart .vertex{font-size:23px;font-weight:700}
+.work .blue{color:#205892}.work .green{color:#00735f}.work .orange{color:#a34205}
+.work .key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.96rem;font-weight:600;margin-top:6px}
+.work .key span:before{content:'● ';font-size:.9em}
+.work .stat{font-variant-numeric:tabular-nums}
+.work .spread{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.work .chart.tap{cursor:crosshair}
+.work .equation{font:1.3rem Georgia,serif;background:#f0f5fa;padding:10px 14px;border-radius:8px}
+.work .warning{background:#ffefd1;color:#623c00;padding:10px;border-radius:8px}
+.work .warning:empty{display:none}
+.work .highlighted{outline:2px solid var(--blue);outline-offset:-2px}
+@media(max-width:540px){.work .chart:not(.square) text{font-size:21px}.work .box{padding:12px}.work .chart{overflow:visible}}

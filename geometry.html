@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Euclidean geometry | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/pure.html">Pure mathematics</a><a href="./fourier.html">Fourier</a><a href="./calculus.html">Calculus</a></nav>
+<header><h1>Euclidean geometry</h1><p>Drag three points on a unit grid to construct a triangle. Compare its sides, angles and area.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<div class="panel"><div class="field"><label for="ax">A · x</label>
+<input id="ax" type="text" inputmode="numeric" autocomplete="off" aria-label="A · x">
+<input id="axRange" type="range" step="1" min="0" max="10" aria-label="A · x slider"></div>
+<div class="field"><label for="ay">A · y</label>
+<input id="ay" type="text" inputmode="numeric" autocomplete="off" aria-label="A · y">
+<input id="ayRange" type="range" step="1" min="0" max="10" aria-label="A · y slider"></div>
+<div class="field"><label for="bx">B · x</label>
+<input id="bx" type="text" inputmode="numeric" autocomplete="off" aria-label="B · x">
+<input id="bxRange" type="range" step="1" min="0" max="10" aria-label="B · x slider"></div>
+<div class="field"><label for="by">B · y</label>
+<input id="by" type="text" inputmode="numeric" autocomplete="off" aria-label="B · y">
+<input id="byRange" type="range" step="1" min="0" max="10" aria-label="B · y slider"></div>
+<div class="field"><label for="cx">C · x</label>
+<input id="cx" type="text" inputmode="numeric" autocomplete="off" aria-label="C · x">
+<input id="cxRange" type="range" step="1" min="0" max="10" aria-label="C · x slider"></div>
+<div class="field"><label for="cy">C · y</label>
+<input id="cy" type="text" inputmode="numeric" autocomplete="off" aria-label="C · y">
+<input id="cyRange" type="range" step="1" min="0" max="10" aria-label="C · y slider"></div>
+</div><label for="construction">Construction</label><select id="construction"><option value="medians">Medians and centroid</option><option value="height">Altitude from C</option><option value="sides">Sides only</option></select><div class="actions"><button id="iso">Isosceles</button><button id="alt">Altitude</button><button id="flat">Collinear</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="measure"></p></section>
+<section class="box"><h2>Triangle on the coordinate plane</h2><svg id="triangle" class="chart square" role="img" aria-label="Triangle with draggable vertices" viewBox="0 0 720 344"></svg><p id="detail"></p><p class="hint">Drag a blue point, or use the six controls above. Points snap to whole coordinates. Use the controls to separate overlapping points.</p></section><section class="box"><h2>Measurements</h2><div class="scroll"><table><thead><tr><th>Vertex</th><th>(x, y)</th><th>Opposite side</th><th>Length²</th><th>Length ≈</th><th>Angle ≈</th></tr></thead><tbody id="rows"></tbody></table></div><p id="proof"></p><p>Take half the absolute value for the area. The sign records the orientation of A, B and C. Squared lengths determine the angle type exactly on this grid.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV includes all three vertices and measurements. Undefined measurements are blank. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {grid,triangle} from './mathematical-engine/models/geometry.mjs';
+const defaults={ax:1,ay:1,bx:7,by:1,cx:1,cy:9,construction:'medians'};
+const g=frame(0,10,0,10,true);
+const {draw,load}=setup({module:'geometry.html',defaults,limits:grid,calculate:triangle,
+  render(s,r){
+    text('answer',r.type+' · Area = '+r.area);
+    text('measure',r.det?'Perimeter ≈ '+fmt(r.perimeter)+' · Height to AB ≈ '+fmt(r.height):
+      'A triangle needs three distinct non-collinear vertices. Angles and triangle constructions are withheld.');
+    text('proof','Twice the signed area = ('+(s.bx-s.ax)+') × ('+(s.cy-s.ay)+') − ('+(s.by-s.ay)+') × ('+(s.cx-s.ax)+') = '+r.det+'.');
+    const [a,b,c]=r.pts;
+    let svg=g.path([a,b,c,a],blue,3);
+    if(r.det&&s.construction==='medians'){
+      svg+=r.pts.map((p,i)=>g.line(...p,...r.sides[i].mid,green)).join('')+g.dot(...r.centroid,amber,7);
+    }
+    if(r.det&&s.construction==='height'){
+      svg+=g.line(...a,...r.foot,blue)+g.line(...b,...r.foot,blue)+g.line(...c,...r.foot,green,3)+g.dot(...r.foot,amber);
+    }
+    r.pts.forEach(([x,y],i)=>{
+      svg+=g.dot(x,y,blue,11)+'<text class="vertex" x="'+(g.X(x)+(x===10?-30:13))+'" y="'+(g.Y(y)+(y===10?27:-12))+'">'+'ABC'[i]+'</text>';
+    });
+    g.plot('triangle',svg);
+    text('detail',!r.det?'Move a point to form a triangle.':s.construction==='medians'?
+      'Medians meet at G ≈ ('+r.centroid.map(v=>fmt(v)).join(', ')+').':s.construction==='height'?
+      'Perpendicular foot on the line AB ≈ ('+r.foot.map(v=>fmt(v)).join(', ')+'). It may lie outside the grid.':'The three blue segments are the sides.');
+    table('rows',r.pts.map((v,i)=>['ABC'[i],v.join(', '),['BC','CA','AB'][i],r.sides[i].square,fmt(r.lengths[i]),r.angles?fmt(r.angles[i])+'°':'—']));
+  },
+  csv:(s,r)=>csv(s,['vertex','x','y','opposite_length','angle_degrees','area','perimeter','height_AB','centroid_x','centroid_y'],
+    r.pts.map((p,i)=>['ABC'[i],...p,r.lengths[i],r.angles?.[i],r.area,r.perimeter,r.height,...(r.centroid??[null,null])]))
+});
+presets(load,defaults,{iso:{ax:1,bx:9,cx:5},flat:{cx:4,cy:1},alt:{cx:6,cy:7,construction:'height'}});
+const svg=get('triangle');
+let drag=null;
+svg.onpointerdown=e=>{
+  if(drag||e.button!==0)return;
+  const [x,y]=g.pointer('triangle',e);
+  const dist=['a','b','c'].map(k=>Math.hypot(x-Number(get(k+'x').value),y-Number(get(k+'y').value)));
+  if(Math.min(...dist)>.8)return;
+  drag={id:e.pointerId,name:'abc'[dist.indexOf(Math.min(...dist))]};
+  svg.setPointerCapture(e.pointerId);e.preventDefault();
+};
+svg.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const coords=g.pointer('triangle',e);
+  for(const [i,suffix] of ['x','y'].entries())get(drag.name+suffix).value=Math.max(0,Math.min(10,Math.round(coords[i])));
+  draw('drag');
+};
+svg.onpointerup=svg.onpointercancel=svg.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
+
+</script></body></html>

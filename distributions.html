@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Probability distributions | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/probability-statistics.html">Probability and statistics</a><a href="./testing.html">Tests</a><a href="./binomial.html">Binomial</a></nav>
+<header><h1>Probability distributions</h1><p>Move the cutoff to compare a cumulative probability with its upper tail. Switch between three continuous families and one discrete family.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<label for="family">Distribution</label><select id="family"><option value="normal">Normal</option><option value="uniform">Uniform</option><option value="exponential">Exponential</option><option value="poisson">Poisson</option></select><div class="panel"><div class="field"><label for="offset">Location shift</label>
+<input id="offset" type="text" inputmode="text" autocomplete="off" aria-label="Location shift">
+<input id="offsetRange" type="range" step="1" min="-3" max="3" aria-label="Location shift slider"></div>
+<div class="field"><label for="scale">Scale or rate</label>
+<input id="scale" type="text" inputmode="numeric" autocomplete="off" aria-label="Scale or rate">
+<input id="scaleRange" type="range" step="1" min="1" max="4" aria-label="Scale or rate slider"></div>
+<div class="field"><label for="threshold">Cutoff x</label>
+<input id="threshold" type="text" inputmode="text" autocomplete="off" aria-label="Cutoff x">
+<input id="thresholdRange" type="range" step="0.1" min="-6" max="12" aria-label="Cutoff x slider"></div>
+</div><p class="hint">Scale is the normal standard deviation, uniform width or exponential mean excess. For Poisson it is the rate. The location shifts every outcome by the same integer.</p><div class="actions"><button id="tail">Normal tail</button><button id="pois">Poisson counts</button><button id="unif">Uniform</button><button id="exp">Waiting time</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="equation"></h2><p class="stat" id="answer"></p><p id="moments"></p></section>
+<section class="box"><h2>Explore the cutoff</h2><p class="stat" id="axis"></p><svg id="plot" class="chart tap" role="img" aria-label="Distribution with a movable cutoff" viewBox="0 0 720 344"></svg><p id="guide"></p><p class="hint">Tap within the cutoff range −6 to 12 or use the slider. Orange marks x. Probabilities use the distribution formula, including tails beyond the graph.</p></section><section class="box"><h2>Reading the result</h2><p>For a continuous variable, probability is the area under the density between bounds. For a discrete variable, add the masses. The lower probability includes x. The upper probability excludes it.</p><p>The display uses 1 minus a small tail when rounding would hide it. The CSV has separate columns for both tails.</p></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV records plot coordinates and probabilities at the selected cutoff. Repeated plot coordinates mark density jumps. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {distributionGrid,distribution} from './mathematical-engine/models/statistics.mjs';
+const defaults={family:'normal',offset:0,scale:1,threshold:1};
+const probability=(v,tail)=>tail>0&&+fmt(v)===1?'1 − '+fmt(tail):fmt(v);
+const {load,draw}=setup({module:'distributions.html',defaults,limits:distributionGrid,calculate:distribution,
+  render(s,r){
+    const discrete=s.family==='poisson',x=s.threshold;
+    text('equation',r.formula);
+    text('answer','P(X ≤ '+x+') ≈ '+probability(r.lower,r.upper)+' · P(X > '+x+') ≈ '+probability(r.upper,r.lower));
+    text('moments','Mean ≈ '+fmt(r.mean)+' · variance ≈ '+fmt(r.variance)+' · '+(discrete?'P(X = '+x+')':'density at '+x)+' ≈ '+fmt(r.height));
+    const lo=Math.min(x,r.rows[0][0])-(discrete?1:0),hi=Math.max(x,r.rows.at(-1)[0])+(discrete?1:0);
+    const peak=1.12*Math.max(...r.rows.map(row=>row[1]));
+    const g=frame(lo,hi,0,peak);
+    let chart='';
+    if(discrete){
+      for(const [t,m] of r.rows)chart+=g.line(t,0,t,m,t<=x?green:blue,14);
+    }else{
+      const lower=r.rows.filter(([t])=>t<x);
+      // For uniform support the vertical drop occurs at the right endpoint.
+      const y=s.family==='uniform'&&x===s.offset?0:r.height;
+      if(s.family==='uniform'&&x>s.offset&&x<=s.offset+s.scale&&lower.length===1)lower.push([s.offset,1/s.scale]);
+      if(s.family==='exponential'&&x===s.offset)lower.push([s.offset,0]);
+      const poly=[[lo,0],...lower,[x,y],[x,0]];
+      chart='<polygon fill="#98dbc4" points="'+poly.map(([t,v])=>g.X(t)+','+g.Y(v)).join(' ')+'"/>'+g.path(r.rows,blue);
+    }
+    g.plot('plot',chart+g.line(x,0,x,peak,amber,2));
+    get('plot').onclick=e=>{
+      const [t,y]=g.pointer('plot',e);
+      if(t>=lo&&t<=hi&&t>=-6&&t<=12&&y>=0&&y<=peak){get('threshold').value=Math.round(t*10)/10;draw('threshold')}
+    };
+    text('guide',discrete?'Green bars count outcomes up to the cutoff. Only integers starting at the offset have mass. The visible bars omit the far right tail.':
+      'The green region shows the visible density up to the cutoff. A single point has probability zero. The graph has a finite window.');
+    text('axis',discrete?'Probability mass against outcome':'Density against outcome');
+  },
+  csv:(s,r)=>csv(s,['x','density_or_mass','cdf_at_cutoff','upper_tail_at_cutoff','height_at_cutoff','mean','variance'],
+    r.rows.map(([x,y])=>[x,y,r.lower,r.upper,r.height,r.mean,r.variance]))
+});
+presets(load,defaults,{tail:{threshold:9},pois:{family:'poisson',scale:3,threshold:2},unif:{family:'uniform',scale:4,threshold:2},exp:{family:'exponential',scale:2,threshold:3}});
+
+</script></body></html>

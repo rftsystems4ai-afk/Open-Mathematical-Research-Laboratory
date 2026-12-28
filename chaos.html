@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chaos and the logistic map | OMRL</title>
+<link rel="stylesheet" href="./shared-components/catalogue.css">
+<link rel="stylesheet" href="./shared-components/finite.css">
+<link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/models.css">
+</head>
+<body><main class="work">
+<nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/applied.html">Applied mathematics</a><a href="./ode.html">ODEs</a><a href="./phase.html">Phase space</a></nav>
+<header><h1>Chaos and the logistic map</h1><p>Compare nearby starting values under the recurrence xₙ₊₁ = r xₙ (1 − xₙ). Explore the shift from a single attracting value to more complicated motion.</p>
+<p class="preview">Development preview · Check results independently. Mathematical audit in progress.</p></header>
+<section id="pending" class="box" hidden><h2>Work ready to open</h2><p>Restoring replaces these settings.</p>
+<button id="restore">Restore Work</button> <button id="cancel">Cancel</button></section>
+<noscript>Enable JavaScript to run this experiment.</noscript>
+<section class="box"><div class="split"><h2>Experiment settings</h2><button id="reset">Reset</button></div>
+
+
+<div class="panel"><div class="field"><label for="rate">Parameter r</label>
+<input id="rate" type="text" inputmode="decimal" autocomplete="off" aria-label="Parameter r">
+<input id="rateRange" type="range" step="0.01" min="0" max="4" aria-label="Parameter r slider"></div>
+<div class="field"><label for="seed">Start x₀</label>
+<input id="seed" type="text" inputmode="decimal" autocomplete="off" aria-label="Start x₀">
+<input id="seedRange" type="range" step="0.01" min="0" max="1" aria-label="Start x₀ slider"></div>
+<div class="field"><label for="steps">Iterations</label>
+<input id="steps" type="text" inputmode="numeric" autocomplete="off" aria-label="Iterations">
+<input id="stepsRange" type="range" step="1" min="1" max="200" aria-label="Iterations slider"></div>
+</div><div class="actions"><button id="fixed">Fixed point</button><button id="pair">Two-cycle</button><button id="sensitive">Sensitive orbit</button><button id="special">Exceptional start</button></div>
+</section>
+<p id="notice" role="status"></p><p id="error" role="alert"></p>
+<div id="results" hidden>
+<section class="answer" aria-live="polite"><h2 id="answer"></h2><p id="gap"></p><p id="initial"></p></section>
+<section class="box"><h2>State against iteration</h2><div class="key"><span class="blue">Selected start</span><span class="orange">Nearby start</span></div><svg id="plot" class="chart " role="img" aria-label="Two logistic orbits" viewBox="0 0 720 344"></svg><div class="actions"><button id="less">Previous step</button><button id="more">Next step</button></div><p class="warning">These are finite floating-point iterations. Rounding can change later values dramatically. Separation alone cannot establish chaos.</p></section><section class="box"><h2>Bifurcation diagram</h2><p id="rateText" class="stat"></p><svg id="branch" class="chart tap" role="img" aria-label="Sampled bifurcation diagram against parameter r" viewBox="0 0 720 344"></svg><p>Tap the plot to set r. Orange marks your selection. Each column starts independently at 0.317 and displays iterations 301–348. The diagram samples r in steps of 0.01. It can miss narrow windows and retain transients.</p></section><section class="box"><h2>Compare the orbits</h2><div class="scroll"><table><thead><tr><th>Iteration</th><th>Selected</th><th>Neighbour</th><th>Separation</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</div>
+<section class="box"><h2>Keep your experiment</h2>
+<div class="actions"><button class="primary" id="portableSave" disabled>Save Work</button>
+<button id="portableUpload">Upload Work</button><input id="portableLoad" type="file" accept=".json,application/json" hidden>
+<button id="csv" disabled>Save Data (CSV)</button></div>
+<p id="portableStatus" role="status"></p>
+<p class="hint">The CSV places the two orbit columns and the independent bifurcation data side by side. Each has its own iteration index. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+</main>
+<script type="module">
+import {setup,get,text,element} from './shared-components/experiment.mjs';
+import {fmt,frame,table,blue,green,amber,light,csv,presets,stepper} from './shared-components/model-view.mjs';
+import {chaosGrid,orbit,bifurcation} from './mathematical-engine/models/dynamics.mjs';
+const defaults={rate:3.9,seed:.2,steps:60};
+const b=frame(0,4,0,1);
+const cloud=bifurcation();
+const points='<path stroke="#205892" stroke-opacity=".8" stroke-width="1.4" d="'+
+  cloud.map(([r,x])=>'M'+b.X(r).toFixed(2)+' '+b.Y(x).toFixed(2)+'h1').join('')+'"/>';
+let built=false;
+const {load,draw}=setup({module:'chaos.html',defaults,limits:chaosGrid,calculate:orbit,
+  render(s,r){
+    const last=r.at(-1);
+    text('answer','Step '+s.steps+' · x ≈ '+fmt(last.x,10)+' · neighbour ≈ '+fmt(last.y,10));
+    text('gap','Absolute separation ≈ '+fmt(last.gap)+' · largest observed separation ≈ '+fmt(Math.max(...r.map(v=>v.gap))));
+    text('initial','Start at '+s.seed+' and '+fmt(r[0].y,8)+'. The starting difference is approximately 0.000001.');
+    const g=frame(0,s.steps,0,1);
+    g.plot('plot',g.path(r.map(v=>[v.i,v.x]),blue,4)+g.path(r.map(v=>[v.i,v.y]),amber,2)+g.dot(last.i,last.x,blue));
+    if(!built){b.plot('branch',points+'<g id="rateLine"></g>');built=true}
+    get('rateLine').innerHTML=b.line(s.rate,0,s.rate,1,amber,2);
+    text('rateText','Selected r = '+s.rate);
+    table('rows',r.map(v=>[v.i,fmt(v.x,10),fmt(v.y,10),fmt(v.gap)]));
+    get('less').disabled=s.steps===1;get('more').disabled=s.steps===200;
+  },
+  csv:(s,r)=>csv(s,['i','x','neighbour','gap','branch_seed','branch_r','branch_iteration','branch_value'],
+    cloud.map(([rate,value],i)=>[r[i]?.i,r[i]?.x,r[i]?.y,r[i]?.gap,.317,rate,301+i%48,value]))
+});
+get('branch').onclick=e=>{
+  const [x,y]=b.pointer('branch',e);
+  if(x>=0&&x<=4&&y>=0&&y<=1){get('rate').value=Math.round(x*100)/100;draw('rate')}
+};
+presets(load,defaults,{fixed:{rate:2.5},pair:{rate:3.2},sensitive:{rate:4},special:{rate:4,seed:.5,steps:12}});
+stepper('steps',draw,1);
+
+</script></body></html>
