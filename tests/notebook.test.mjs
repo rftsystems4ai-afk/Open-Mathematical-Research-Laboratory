@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {recognise,encode,decode,NOTEBOOK_FIELDS} from '../mathematical-engine/storage/portable.mjs';
 import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs';
-import {emptyDraft,upgradeNotebook,entryFromDraft,mergeNotebook,hasWork,importAttachment,draftText,modes,visibleFields} from '../mathematical-engine/storage/notebook.mjs';
+import {emptyDraft,upgradeNotebook,entryFromDraft,mergeNotebook,hasWork,importAttachment,draftText,modes,visibleFields,notebookFilename} from '../mathematical-engine/storage/notebook.mjs';
 const date='2026-12-28T11:00:00.000Z';
 const exp1={format:'omrl-experiment',version:1,module:'roots.html',state:{coefficients:'1,0,-2',lo:'1',hi:'2',steps:2}};
 const exp2={format:'omrl-experiment',version:1,module:'ode.html',state:{model:'decay',initial:2,rate:.5,duration:2,steps:12}};
@@ -67,4 +67,8 @@ const oldRaw={expression:'x^2',samples:[[0,0],[1,1]]};assert.deepEqual((await im
 await assert.rejects(()=>importAttachment(JSON.stringify({expression:'x',samples:[[1,'bad']]}),'bad.json'),/Expected/);
 assert.ok(draftText(d).includes('Bisection.json'));assert.ok(draftText(d).includes('ODE.json'));
 assert.deepEqual((await unseal(raw1)).work.payload,exp1);
+assert.equal(notebookFilename('omrl-investigation','','json','2026-12-28','abcdef-1234'),'omrl-investigation-2026-12-28-abcdef-1234.json');
+assert.equal(notebookFilename('omrl-notes','Mathematics / notes','md','2026-12-28','abcdef-1234'),'Mathematics - notes-abcdef-1234.md');
+assert.notEqual(notebookFilename('omrl','','json','2026-12-28','abcdef'),notebookFilename('omrl','','json','2026-12-28','abcdee'));
+assert.throws(()=>notebookFilename('omrl','','exe','2026-12-28','abcdef'),/Invalid download/);
 console.log('PASS: legacy workbook/draft migration, three modes, hidden fields, multiple attachments, sealed round trip, merge/conflict, invalid schema & checksum, old experiments, text export.');
