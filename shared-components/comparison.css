@@ -1,0 +1,25 @@
+#comparison-panel{margin:1.5rem 0;padding:1rem;border:1px solid #b8c5d2;border-radius:10px;background:#f8fafc;overflow-wrap:anywhere}
+#comparison-panel summary{font-size:1.2rem;font-weight:700;cursor:pointer;min-height:44px;color:#164c83;padding:.5rem 0}
+#comparison-panel h3{margin:1rem 0 .5rem}#comparison-panel p{line-height:1.5}
+#comparison-panel .cmp-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
+#comparison-panel button{max-width:100%;border:1px solid #8aa3b9;background:white;border-radius:6px;color:#183047;cursor:pointer}
+#comparison-panel button:disabled{opacity:.55;cursor:default}
+#comparison-panel .cmp-line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:.5rem;margin:.55rem 0}
+#comparison-panel .cmp-line label{margin:0}#comparison-panel .cmp-line input[type=text]{width:100%;min-width:0}
+#comparison-panel .cmp-show{display:inline-flex;gap:.3rem;align-items:center;min-height:44px;white-space:nowrap}
+#comparison-panel .cmp-show input{min-height:0;width:20px;height:20px}
+#comparison-panel .cmp-parameter{display:grid;grid-template-columns:minmax(4rem,auto) minmax(0,1fr) minmax(4rem,6.5rem);gap:.5rem;align-items:center;margin:.5rem 0}
+#comparison-panel .cmp-parameter input{width:100%;min-width:0}
+#comparison-panel .cmp-domain{display:flex;flex-wrap:wrap;gap:.75rem}#comparison-panel .cmp-domain label{flex:1 1 8rem;min-width:0;margin:0}
+#comparison-panel .cmp-domain input,#comparison-panel .cmp-domain select{width:100%;min-width:0}
+#comparison-panel .cmp-table-wrap{max-width:100%;overflow-x:auto;border:1px solid #c4d0dc;border-radius:6px;background:white}
+#comparison-panel table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.9rem}
+#comparison-panel th,#comparison-panel td{padding:.4rem .6rem;border-bottom:1px solid #dce4eb;text-align:right;white-space:nowrap}
+#comparison-panel th{background:#eaf0f6;color:#182638}
+#comparison-panel #cmp-status{color:#475569}#comparison-panel #cmp-error{color:#a21b24}
+#comparison-panel #cmp-graph{display:block;width:100%;height:auto;background:white;touch-action:manipulation}
+#comparison-panel .cmp-legend{display:flex;gap:.6rem;flex-wrap:wrap;margin:.5rem 0;font-size:.9rem}
+#comparison-panel .cmp-legend span{border-left:4px solid;padding-left:.4rem}
+#comparison-panel .cmp-note{font-size:.9rem;color:#475569}
+#comparison-panel :focus-visible{outline:3px solid #164c83;outline-offset:2px}
+@media(max-width:550px){#comparison-panel{padding:.65rem}#comparison-panel .cmp-line{grid-template-columns:minmax(0,1fr) auto}#comparison-panel .cmp-line label:first-child{grid-column:1/-1}#comparison-panel .cmp-parameter{grid-template-columns:minmax(0,1fr) minmax(4rem,6rem)}#comparison-panel .cmp-parameter label{grid-column:1/-1;margin:0}}
