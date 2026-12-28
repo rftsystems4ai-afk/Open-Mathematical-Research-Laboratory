@@ -36,3 +36,27 @@ Run `python tests/release-preflight.py`, `OMRL_FULL=1 node --test tests/*.test.m
 ## Corrected preview live confirmation
 
 At revision `73957f518b765fca49093cd58e7a4cfbcec56d28` (v81), re-opened all 34 workspace routes in desktop Chrome: each had its heading, preview status, privacy link, no displayed default error and no horizontal document overflow. Opened the privacy notice and confirmed GitHub IP logging disclosure and contact link. On the cloud test browser, turned offline access off, reloaded to confirm it remained disabled, enabled it explicitly again, observed service-worker activation and then reopened Universal Explorer (601/601 finite initial samples). This verifies the control sequence, not physically disconnected operation or a device installation. The new offline opt-in test and cache/dependency/educational pilot tests passed on the corrected source.
+
+## Supplemental preview: Model Investigation Studio (28 December 2026)
+
+This is an additional research workflow alongside the 34 previously audited subject
+workspaces. It does not change the earlier formal release HOLD. Users can define
+2–4 candidate functions/models against shared training observations, freeze
+predictions and a predeclared tolerance at new coordinates, and evaluate observed
+outcomes without refitting. The studio preserves unresolved cases, extrapolation
+warnings, disagreement, coefficients, numerical tables, plots and checksummed
+local plan/evaluation files. It does not certify a model, collect user data,
+establish trusted preregistration or claim uniqueness among existing tools.
+
+- [Method, assumptions and limits](MODEL-STUDIO.md).
+- [48 synthetic independent reference configurations](verification/model-studio-results-2026-12-28.json):
+  168 candidate models, 348 coefficients, 672 challenge predictions, 336 metric sets,
+  192 disagreement and 168 criterion comparisons, 48 replays, zero failures.
+  Largest coefficient difference 2.39e-9 and prediction 4.75e-8.
+- Full Node regression `OMRL_FULL=1 node --test tests/*.test.mjs` passed 40/40,
+  zero skips, before final residual plot/tick display enhancements; eight targeted
+  studio, portable integrity and worker checks then passed. The 2,716 baseline
+  selected numerical comparisons passed again. [Static route and label preflight](verification/model-studio-preflight-2026-12-28.json)
+  returned no missing local resources/labels; this is not WCAG certification.
+- Studio source, reference scripts and available reproduction links are published.
+  Actual live browser checks and mobile testing remain a separate gate.

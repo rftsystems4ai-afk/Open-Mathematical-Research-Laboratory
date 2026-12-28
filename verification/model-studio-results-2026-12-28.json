@@ -1,0 +1,22 @@
+{
+  "configurations": 48,
+  "candidates": 168,
+  "coefficients": 348,
+  "challenge_predictions": 672,
+  "metric_sets": 336,
+  "spread_checks": 192,
+  "classification_checks": 168,
+  "replay_checks": 48,
+  "maximum_absolute_differences": {
+    "coefficients": 2.384245578745947e-09,
+    "predictions": 4.740860859442364e-08,
+    "metrics": 4.740860859442364e-08,
+    "spread": 4.740860859442364e-08
+  },
+  "failures": 0,
+  "reference": "NumPy SVD least squares, analytic fixed equations, SciPy bounded scalar minimisation; synthetic seed 20261228",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "limits": "Selected numerical cases only; no universal accuracy, optimality, causal or statistical proof."
+}
