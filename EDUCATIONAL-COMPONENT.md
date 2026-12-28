@@ -21,3 +21,7 @@ Do not render draft example text in production. Each section needs a meaningful 
 ## EDU-15: progressive explanation-depth selection
 
 Use one native labelled select within a hidden `[data-education-control]`, with values `all`, `foundation`, `intermediate`, `advanced`, `engineering`, `research`; include a sibling `[data-education-status]` with role=status. Mark the parent `data-education` and each native disclosure `data-level` with one of the five values. Import `initEducation` and invoke it. Controls are revealed only when all five depths are present and valid. Without JavaScript, all reviewed disclosures are accessible and the selector is hidden. Filter changes neither inputs nor results, do not write storage, and preserve the native open/closed state. Each module must use actual reviewed content before enabling the selector.
+
+## EDU-17: optional prerequisite navigation
+
+Use a separately labelled native nav with class edu-prerequisites after the depth-filtered disclosures. Include actual local laboratory links with a brief explanation of why the destination is relevant. The list is visible at every depth, is not an access restriction, and must avoid unsupported descriptions of another module. Verify destinations on the current repository branch, then test live navigation. Never add links to planned but absent tools.
