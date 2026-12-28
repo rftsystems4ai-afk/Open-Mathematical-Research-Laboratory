@@ -37,6 +37,9 @@ assert.equal(mergeNotebook(payload,{version:2,records:[sameDifferentOrder]},'unu
 assert.throws(()=>mergeNotebook(payload,{version:2,records:[{...r,notes:'Different'}]},'unused',date),/Conflicting record/);
 assert.throws(()=>mergeNotebook(payload,legacy,'new-1',date),/Duplicate recovery identifier/);
 assert.equal(payload.records.length,1);assert.deepEqual(payload.draft,d);
+const hostileDraft={...emptyDraft(),title:'Imported draft',id:'new-1',created:'1999-01-01T00:00:00Z'};
+const safeMerge=mergeNotebook(payload,{version:2,records:[],draft:hostileDraft},'new-recovery',date);
+assert.equal(safeMerge.records.length,2);assert.equal(safeMerge.records[0].id,'new-1');assert.equal(safeMerge.records[1].id,'new-recovery');assert.equal(safeMerge.records[1].created,date);
 for(const invalid of [
  {...d,mode:'invented'},
  {...d,assessment:'certified'},
