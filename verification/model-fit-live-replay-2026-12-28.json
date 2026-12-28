@@ -1,0 +1,30 @@
+{
+  "sourceRelease": "5c7a3bfe8f4a65140ac02e1514c7773efe593040",
+  "checksum": "matched",
+  "csvByteIdentical": true,
+  "changedNumericFields": 0,
+  "maximumAbsoluteDifference": 0,
+  "observations": 10,
+  "training": {
+    "n": 8,
+    "rmse": 6.423961869778975e-15,
+    "mae": 3.6637359812630166e-15,
+    "r2": 1
+  },
+  "holdout": {
+    "n": 2,
+    "rmse": 0,
+    "mae": 0,
+    "r2": 1
+  },
+  "coefficients": [
+    0.9999999999999898,
+    1.0000000000000058,
+    1.9999999999999996
+  ],
+  "svgChecks": {
+    "fitted_svg": "XML parse passed; 44 root children, dimensions 1280x720",
+    "residual_svg": "XML parse passed; 34 root children, dimensions 1280x720"
+  },
+  "node": "v24.24.0"
+}
