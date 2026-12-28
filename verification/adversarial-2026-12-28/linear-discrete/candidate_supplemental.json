@@ -1,0 +1,61 @@
+{
+  "seed": 280122,
+  "case_count": 1122,
+  "summary": {
+    "pca": {
+      "pass": 100,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 2.2962521017556847e-15
+    },
+    "characteristic": {
+      "pass": 100,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 0
+    },
+    "matrixPower": {
+      "pass": 100,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 0
+    },
+    "exp_nilpotent": {
+      "pass": 100,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 0
+    },
+    "binomial": {
+      "pass": 100,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 0
+    },
+    "conditional": {
+      "pass": 100,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 0
+    },
+    "topology": {
+      "pass": 512,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 0
+    },
+    "graph_invalid_expected": {
+      "pass": 4,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 0
+    },
+    "markov_invalid_expected": {
+      "pass": 6,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 0
+    }
+  },
+  "failures": []
+}

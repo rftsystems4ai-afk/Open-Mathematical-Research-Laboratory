@@ -1,8 +1,8 @@
 // Bounded, unweighted least squares. No external runtime or arbitrary code execution.
-import {compile} from '../parser/expression.mjs';
+import {compile} from '../parser/expression.mjs?v=87';
 import {sum} from '../parser/sampling.mjs';
 import {grid} from '../parser/coordinates.mjs';
-import {boundedSettings,boundedSearch} from './bounded-fit.mjs';
+import {boundedSettings,boundedSearch} from './bounded-fit.mjs?v=87';
 import {representable} from '../parser/arithmetic.mjs';
 export const MAX_ROWS=1000, MAX_BYTES=100000;
 const num=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;

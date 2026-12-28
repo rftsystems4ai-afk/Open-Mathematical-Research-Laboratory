@@ -1,4 +1,4 @@
-import {analyseFunction,validateAnalysis} from '../mathematical-engine/models/function-analysis.mjs';
+import {analyseFunction,validateAnalysis} from '../mathematical-engine/models/function-analysis.mjs?v=87';
 import {representable} from '../mathematical-engine/parser/arithmetic.mjs';
 import {labels} from '../mathematical-engine/parser/coordinates.mjs';
 const ns='http://www.w3.org/2000/svg';

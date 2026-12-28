@@ -1,7 +1,7 @@
-import {searchCSV} from '../mathematical-engine/models/bounded-fit.mjs';
+import {searchCSV} from '../mathematical-engine/models/bounded-fit.mjs?v=87';
 import {representable} from '../mathematical-engine/parser/arithmetic.mjs';
 import {labels} from '../mathematical-engine/parser/coordinates.mjs';
-import {calculateFit,parseData,fitCSV,MAX_BYTES} from '../mathematical-engine/models/model-fit.mjs';
+import {calculateFit,parseData,fitCSV,MAX_BYTES} from '../mathematical-engine/models/model-fit.mjs?v=87';
 const ns='http://www.w3.org/2000/svg',fmt=v=>v===null?'Not defined':String(Number(v.toPrecision(10)));
 const example='x,y\n0,2.1\n1,3.8\n2,6.2\n3,7.9\n4,10.1\n5,11.8\n6,14.2\n7,16\n8,18.1\n9,19.9';
 export function mountModelFit(download){

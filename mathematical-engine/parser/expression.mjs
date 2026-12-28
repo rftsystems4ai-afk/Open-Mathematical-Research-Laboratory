@@ -3,6 +3,7 @@
 import {decimal, op, number} from './arithmetic.mjs';
 
 import {range} from './screen.mjs';
+import {exactRange,rationalBounds,numericEnclosure} from './exact-range.mjs';
 const prec={'+':1,'-':1,'*':2,'/':2,'^':4};
 // Preserve rational multiples of pi until a function or a mixed sum needs a number.
 const isPi=x=>x!==null&&typeof x==='object'&&Object.hasOwn(x,'pi');
@@ -71,11 +72,21 @@ function binary(sign,a,b) {
   if(z===0&&x!==0&&(sign==='/'||sign==='^'||(sign==='*'&&y!==0))) throw Error('Numerical underflow');
   return z;
 }
-const fixed=value=>Object.assign(()=>value,{fixed:true,bounds:()=>[approx(value),approx(value)]});
+const fixed=value=>Object.assign(()=>value,{fixed:true,bounds:()=>Array.isArray(value)?numericEnclosure([value,value]):[approx(value),approx(value)],...(Array.isArray(value)?{exactBounds:()=>[value,value]}:{})});
 function combine(name,f,...args) {
   const run=v=>f(...args.map(a=>a(v)));
   if(args.every(a=>a.fixed))return fixed(run());
-  run.bounds=v=>range(name,...args.map(a=>a.bounds(v)));
+  const rationalOp=['neg','abs','+','-','*','/'].includes(name)
+    ||(name==='^'&&args[1].fixed&&Array.isArray(args[1]())&&args[1]()[1]===1n);
+  if(rationalOp&&args.every(a=>a.exactBounds)){
+    run.exactBounds=v=>{
+      const r=exactRange(name,...args.map(a=>a.exactBounds(v)));
+      // Do not hide a possible unrepresentable intermediate by later cancellation.
+      if(r){number(r[0]);number(r[1]);}
+      return r;
+    };
+    run.bounds=v=>numericEnclosure(run.exactBounds(v));
+  }else run.bounds=v=>range(name,...args.map(a=>a.bounds(v)));
   return run;
 }
 export function compile(source) {
@@ -110,7 +121,7 @@ export function compile(source) {
     }
     if(/^(infinity|nan)$/i.test(t)) throw Error('Nonfinite constant');
     vars.add(t);
-    return Object.assign(v=>v[t],{bounds:v=>Object.hasOwn(v,t)?v[t]:null});
+    return Object.assign(v=>v[t],{bounds:v=>Object.hasOwn(v,t)?numericEnclosure(rationalBounds(v[t])):null,exactBounds:v=>Object.hasOwn(v,t)?rationalBounds(v[t]):null});
   }
   function expr(min) {
     let a=atom();
@@ -125,7 +136,7 @@ export function compile(source) {
   const names=[...vars].sort(), value=fn.fixed?fn():null;
   return {variables:[...names],exactValue:Array.isArray(value)?value[1]===1n?String(value[0]):value.join('/'):null,
     screen(v) {
-      return names.every(k=>Object.hasOwn(v,k)&&Array.isArray(v[k])&&v[k].length===2&&v[k].every(Number.isFinite)&&v[k][0]<=v[k][1])&&fn.bounds(v)!==null;
+      try{return names.every(k=>Object.hasOwn(v,k)&&Array.isArray(v[k])&&v[k].length===2&&v[k].every(Number.isFinite)&&v[k][0]<=v[k][1])&&fn.bounds(v)!==null}catch{return false}
     },
     evaluate(v={}) {
       if(fn.fixed) return approx(value);

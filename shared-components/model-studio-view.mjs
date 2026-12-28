@@ -1,10 +1,10 @@
-import {numeric,parseTraining,parseChallenge,parseOutcome,freezePlan,restoreSnapshot,evaluateOutcome,planCSV} from '../mathematical-engine/models/model-studio.mjs';
+import {numeric,parseTraining,parseChallenge,parseOutcome,freezePlan,restoreSnapshot,evaluateOutcome,planCSV} from '../mathematical-engine/models/model-studio.mjs?v=87';
 import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs?v=85';
 import {labels} from '../mathematical-engine/parser/coordinates.mjs';
 const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
 const sample=[[0,1.2],[1,3.4],[2,7.1],[3,11.7],[4,17.3],[5,23.2],[6,31.2],[7,39.4]], xs=[8,9,10], outcomes=[[8,49],[9,59.5],[10,71]];
 const colors=['#1765a5','#087c62','#9f441f','#6e409a'],shapes=['○','□','△','◇'];
-let snapshot=null, assessment=null, envelope=null, revision=0,outRevision=0;
+let snapshot=null, assessment=null, envelope=null, revision=0,outRevision=0,fileRevision=0;
 const fmt=v=>v===null||v===undefined?'—':typeof v==='number'?String(Number(v.toPrecision(10))):String(v);
 const set=(id,v)=>{$(id).textContent=String(v)};
 function node(tag,value){const e=document.createElement(tag);if(value!==undefined)e.textContent=String(value);return e}
@@ -166,29 +166,30 @@ async function saveReport(){
  catch(e){set('portableStatus',e.message)}
 }
 async function restore(file,home=false){
- if(!file)return;const start=revision,o=outRevision;
+ if(!file)return;const pick=++fileRevision,start=revision,o=outRevision;const isCurrent=()=>pick===fileRevision&&start===revision&&o===outRevision;
  try{
   if(file.size>1000000)throw Error('Studio file exceeds 1 MB.');
   const {work,integrity}=await unseal(await file.text());
   if(integrity!=='checksum-matched'||work.kind!=='experiment'||work.payload.module!=='model-studio.html')throw Error('Choose a checksummed Model Investigation Studio file.');
   const state=work.payload.state;if(!state||Object.keys(state).length!==2||!Object.hasOwn(state,'observations'))throw Error('Invalid studio work.');
   const s=restoreSnapshot(state.snapshot),a=state.observations===null?null:evaluateOutcome(s,state.observations),raw=await seal(payload(s));
-  if(start!==revision||o!==outRevision)return;
+  if(!isCurrent())return;
   clearPlan();writeInputs(s.spec);snapshot=s;envelope=raw;assessment=a;
   if(a)$('outcomes').value='x,y\n'+a.observations.map(r=>r.join(',')).join('\n');
   render();set('status','Frozen plan restored without replacing its original predictions.');set('portableStatus','Checksum matched and numerical replay passed.');
   if(a)set('outcomeStatus','Stored challenge outcomes re-evaluated without refitting.');
   if(home)cancelPending();
- }catch(e){if(start===revision&&o===outRevision)set('portableStatus',e.message+' Existing work unchanged.')}
- finally{$('portableLoad').value=''}
+ }catch(e){if(isCurrent())set('portableStatus',e.message+' Existing work unchanged.')}
+ finally{if(pick===fileRevision)$('portableLoad').value=''}
 }
-function cancelPending(){ $('pending').hidden=true;try{sessionStorage.removeItem('omrl-pending-upload');history.replaceState(null,'',location.pathname)}catch{} }
+function cancelPending(){ fileRevision++;$('pending').hidden=true;try{sessionStorage.removeItem('omrl-pending-upload');history.replaceState(null,'',location.pathname)}catch{} }
 async function importText(id,target,training){
- const f=$(id).files[0],start=revision,o=outRevision;
- try{if(!f)return;if(f.size>100000)throw Error('CSV exceeds 100 KB.');const raw=await f.text();if(start!==revision||o!==outRevision)return;
+ const f=$(id).files[0];if(!f)return;const pick=++fileRevision,start=revision,o=outRevision;
+ const isCurrent=()=>pick===fileRevision&&start===revision&&o===outRevision;
+ try{if(f.size>100000)throw Error('CSV exceeds 100 KB.');const raw=await f.text();if(!isCurrent())return;
   if(training){parseTraining(raw);$(target).value=raw;clearPlan('Training CSV loaded; freeze a new plan.')}
   else{if(!snapshot)throw Error('Freeze predictions first.');parseOutcome(raw);$(target).value=raw;clearOutcome('Outcomes imported. Evaluate to compare against the frozen plan.')}
- }catch(e){set(training?'error':'outcomeError',e.message)}finally{$(id).value=''}
+ }catch(e){if(isCurrent())set(training?'error':'outcomeError',e.message)}finally{if(pick===fileRevision)$(id).value=''}
 }
 for(const id of ['question','provenance','training','challenge','tolerance'])$(id).oninput=()=>clearPlan();
 for(let i=1;i<=4;i++){

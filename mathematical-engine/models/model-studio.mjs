@@ -1,9 +1,9 @@
 // Model Investigation Studio. Freeze candidate predictions before revealing outcomes.
 // A local checksum is a consistency check, not trusted time, identity or proof.
-import {compile} from '../parser/expression.mjs';
+import {compile} from '../parser/expression.mjs?v=87';
 import {representable} from '../parser/arithmetic.mjs';
 import {sum} from '../parser/sampling.mjs';
-import {calculateFit,parseData} from './model-fit.mjs';
+import {calculateFit,parseData} from './model-fit.mjs?v=87';
 
 export const STUDIO_VERSION=1, MAX_TRAIN=250, MAX_CHALLENGE=80;
 const good=v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<=1e100&&(v===0||Math.abs(v)>=1e-100);
@@ -116,19 +116,33 @@ export function freezePlan(input){
 // Require the stored numerical results to replay, but keep the originally frozen
 // point values (not regenerated values) when assessing outcomes. Tolerance is for
 // cross-runtime floating point replay only, not the user's challenge threshold.
-function agrees(a,b){
- if(typeof a==='number'&&typeof b==='number')return Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-11*Math.max(1,Math.abs(a),Math.abs(b));
+function replayEqual(a,b,path=[]){
  if(a===b)return true;
- if(Array.isArray(a)&&Array.isArray(b))return a.length===b.length&&a.every((v,i)=>agrees(v,b[i]));
- if(obj(a)&&obj(b)){const ak=Object.keys(a),bk=Object.keys(b);return ak.length===bk.length&&bk.every(k=>Object.hasOwn(a,k)&&agrees(a[k],b[k]))}
+ if(typeof a==='number'&&typeof b==='number'){
+  if(!Number.isFinite(a)||!Number.isFinite(b)||a===0||b===0)return false;
+  // Fuzzy only for computed numerical quantities, not identities/counts.
+  const leaf=path.at(-1),parent=path.at(-2);
+  const computed=path[0]==='candidates'&&((typeof leaf==='number'&&['parameters','predictions'].includes(parent))||leaf==='condition'||(parent==='training'&&['rmse','mae','maxAbs'].includes(leaf)))||
+    path[0]==='points'&&leaf==='spread';
+  return computed&&Math.abs(a-b)<=1e-11*Math.max(Math.abs(a),Math.abs(b));
+ }
+ if(Array.isArray(a)&&Array.isArray(b))return a.length===b.length&&a.every((v,i)=>replayEqual(v,b[i],[...path,i]));
+ if(obj(a)&&obj(b)){const ak=Object.keys(a),bk=Object.keys(b);return ak.length===bk.length&&bk.every(k=>Object.hasOwn(a,k)&&replayEqual(a[k],b[k],[...path,k]))}
  return false;
 }
 export function restoreSnapshot(s){
  if(!obj(s)||s.version!==STUDIO_VERSION)throw Error('Unsupported prediction plan.');
  const fresh=freezePlan(s.spec);
- if(!agrees(s,fresh))throw Error('Prediction plan does not replay within the documented tolerance.');
- // State fields are exact immutable input coordinates; do not accept fuzzy input identity.
  if(JSON.stringify(s.spec)!==JSON.stringify(fresh.spec))throw Error('Noncanonical plan input.');
+ if(!replayEqual(s,fresh))throw Error('Prediction plan does not replay within the documented tolerance.');
+ // Enforce exact coordinate identity and consistency of the stored prediction
+ // ranges. A re-sealed file is not trusted proof of when a plan was created.
+ for(let i=0;i<s.spec.challenge.length;i++){
+  if(s.points[i].x!==s.spec.challenge[i])throw Error('Frozen challenge coordinate mismatch.');
+  const ys=s.candidates.map(c=>c.predictions[i]);
+  const spread=ys.some(y=>y===null)?null:Math.max(...ys)-Math.min(...ys);
+  if(spread!==s.points[i].spread)throw Error('Stored disagreement does not match the frozen predictions.');
+ }
  return JSON.parse(JSON.stringify(s));
 }
 export function evaluateOutcome(snapshot,outcomes){

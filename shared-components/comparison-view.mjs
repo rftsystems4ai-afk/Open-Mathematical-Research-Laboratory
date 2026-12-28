@@ -1,4 +1,4 @@
-import {calculateComparison,comparisonEngines,validateComparison,comparisonCSV,DEFAULT_COMPARISON,COLORS} from '../mathematical-engine/models/comparison.mjs';
+import {calculateComparison,comparisonEngines,validateComparison,comparisonCSV,DEFAULT_COMPARISON,COLORS} from '../mathematical-engine/models/comparison.mjs?v=87';
 import {representable} from '../mathematical-engine/parser/arithmetic.mjs';
 import {labels} from '../mathematical-engine/parser/coordinates.mjs';
 const fmt=x=>x===null?'Undefined':String(Number(x.toPrecision(10)));

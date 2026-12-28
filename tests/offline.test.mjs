@@ -20,8 +20,7 @@ for(const mode of ['success','core interruption','optional interruption']){
       cache.add(r.url);
     },
     async match(req,{ignoreSearch}){
-      assert.ok(ignoreSearch);
-      if(cache.has(req.url.split('?')[0]))return new Response('saved');
+      if(cache.has(ignoreSearch?req.url.split('?')[0]:req.url))return new Response('saved');
     }
   };
   const self={
@@ -47,9 +46,10 @@ for(const mode of ['success','core interruption','optional interruption']){
   await fire('activate');assert.equal(claimed,true);
   assert.deepEqual(deleted,['omrl-core-previous']);
   for(const path of ['','linear.html?view=systems','explorer.html','universal.html','surface.html',
-                     'laboratory.html','model-studio.html','shared-components/model-studio-view.mjs?v=85','mathematical-engine/storage/integrity.mjs?v=85','mathematical-engine/storage/portable.mjs?v=85','counting.html','conditional.html?restore=1','binomial.html','geometry.html','ode.html','phase.html','chaos.html','fourier.html','distributions.html','testing.html','integers.html','topology.html','optimisation.html','vector.html','complex.html','quadrature.html','curvature.html','symmetry.html','residues.html','heat.html','descent.html','spectrum.html','monte.html','projection.html','roots.html','markov.html','logic.html','sets.html','graph.html?restore=1','calculus.html','mathematical-engine/parser/sampling.mjs'])
+                     'laboratory.html','model-studio.html','shared-components/model-studio-view.mjs?v=87','mathematical-engine/storage/integrity.mjs?v=85','mathematical-engine/storage/portable.mjs?v=85','counting.html','conditional.html?restore=1','binomial.html','geometry.html','ode.html','phase.html','chaos.html','fourier.html','distributions.html','testing.html','integers.html','topology.html','optimisation.html','vector.html','complex.html','quadrature.html','curvature.html','symmetry.html','residues.html','heat.html','descent.html','spectrum.html','monte.html','projection.html','roots.html','markov.html','logic.html','sets.html','graph.html?restore=1','calculus.html','mathematical-engine/parser/sampling.mjs'])
     assert.equal(await (await fire('fetch',path)).text(),'saved');
   assert.equal((await fire('fetch','unknown')).status,503);
+  assert.equal((await fire('fetch','mathematical-engine/storage/portable.mjs?v=999')).status,503);
   assert.equal((await fire('fetch','LICENSE')).status,mode==='success'?200:503);
 }
 console.log('Simulated installation, two interruption modes and offline routing passed');

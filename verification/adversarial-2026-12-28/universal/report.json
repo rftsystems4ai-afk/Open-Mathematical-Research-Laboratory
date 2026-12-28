@@ -1,0 +1,432 @@
+{
+  "seed": 920261228,
+  "configurations": 2100,
+  "by_mode": {
+    "parser": 1553,
+    "analysis": 355,
+    "comparison": 65,
+    "sweep": 127
+  },
+  "pass_assertions": {
+    "parser binary64 exact conversion": 329,
+    "parser exact rational": 329,
+    "parser approximate functions": 1200,
+    "reject": 24,
+    "analysis sample": 104775,
+    "analysis integral": 175,
+    "analysis tangent": 175,
+    "analysis root count": 175,
+    "analysis root coordinate": 135,
+    "comparison sample 1": 30060,
+    "comparison sample 2": 30060,
+    "comparison crossing count": 60,
+    "comparison crossing coordinate": 120,
+    "sweep sample": 436920,
+    "sweep min": 2920,
+    "sweep max": 2920,
+    "sweep RMS": 2920,
+    "sweep probe": 2920,
+    "sweep endpoint withheld": 240,
+    "sweep derivative": 2680,
+    "pole ordinary": 60,
+    "invalid settings": 12
+  },
+  "fail_assertions": {
+    "pole cancellation": 60,
+    "positive pole cancellation": 60
+  },
+  "withheld": {},
+  "failure_examples": {
+    "pole cancellation": [
+      {
+        "case": 1909,
+        "settings": {
+          "expression": "1/((x+1e16)-1e16-0.721623)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": -4.42494498011067,
+          "fine": -1.654001755539898,
+          "difference": 2.7709432245707717,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1912,
+        "settings": {
+          "expression": "1/((x+1e16)-1e16-0.482899)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": -1.0443899644275674,
+          "fine": 1.9539410158048918,
+          "difference": 2.998330980232459,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1915,
+        "settings": {
+          "expression": "1/((x+1e16)-1e16-0.174097)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": -0.44985997452115006,
+          "fine": 8.435232403731092,
+          "difference": 8.885092378252242,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1918,
+        "settings": {
+          "expression": "1/((x+1e16)-1e16-0.319489)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": 13.605930598044141,
+          "fine": 6.8840014551802335,
+          "difference": 6.721929142863908,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1921,
+        "settings": {
+          "expression": "1/((x+1e16)-1e16-0.087525)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": 7.0283048646151665,
+          "fine": 1.3462618970508973,
+          "difference": 5.68204296756427,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1924,
+        "settings": {
+          "expression": "1/((x+1e16)-1e16-0.172515)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": -3.018246496913028,
+          "fine": 2.644760566664789,
+          "difference": 5.663007063577817,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1927,
+        "settings": {
+          "expression": "1/((x+1e16)-1e16-0.035629)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": 2.8595187680428378,
+          "fine": -6.952521091929802,
+          "difference": 9.81203985997264,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1930,
+        "settings": {
+          "expression": "1/((x+1e16)-1e16-0.69288)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": -4.614082172767177,
+          "fine": 1.0288298476996787,
+          "difference": 5.642912020466856,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1933,
+        "settings": {
+          "expression": "1/((x+1e16)-1e16-0.377869)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": 2.780812515599409,
+          "fine": 0.16433021034441744,
+          "difference": 2.6164823052549915,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1936,
+        "settings": {
+          "expression": "1/((x+1e16)-1e16-0.070576)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": -20.412052846186583,
+          "fine": -2.7626730982591905,
+          "difference": 17.64937974792739,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      }
+    ],
+    "positive pole cancellation": [
+      {
+        "case": 1910,
+        "settings": {
+          "expression": "1/abs((x+1e16)-1e16-0.721623)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": 13.410556243710264,
+          "fine": 13.012299114157816,
+          "difference": 0.39825712955244796,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1913,
+        "settings": {
+          "expression": "1/abs((x+1e16)-1e16-0.482899)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": 12.012567206182219,
+          "fine": 13.44645087043221,
+          "difference": 1.4338836642499917,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1916,
+        "settings": {
+          "expression": "1/abs((x+1e16)-1e16-0.174097)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": 11.568177245080436,
+          "fine": 16.79272083114398,
+          "difference": 5.224543586063545,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1919,
+        "settings": {
+          "expression": "1/abs((x+1e16)-1e16-0.319489)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": 22.35510614248852,
+          "fine": 17.242065925122926,
+          "difference": 5.113040217365594,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1922,
+        "settings": {
+          "expression": "1/abs((x+1e16)-1e16-0.087525)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": 12.878579795891623,
+          "fine": 11.984435596310549,
+          "difference": 0.8941441995810742,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1925,
+        "settings": {
+          "expression": "1/abs((x+1e16)-1e16-0.172515)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": 13.377681284579033,
+          "fine": 12.584498847024928,
+          "difference": 0.7931824375541048,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1928,
+        "settings": {
+          "expression": "1/abs((x+1e16)-1e16-0.035629)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": 9.677607129423622,
+          "fine": 18.54581265490689,
+          "difference": 8.868205525483267,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1931,
+        "settings": {
+          "expression": "1/abs((x+1e16)-1e16-0.69288)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": 13.145094276820883,
+          "fine": 13.266015025025434,
+          "difference": 0.12092074820455068,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1934,
+        "settings": {
+          "expression": "1/abs((x+1e16)-1e16-0.377869)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": 12.64982349796263,
+          "fine": 12.984851450320912,
+          "difference": 0.3350279523582813,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      },
+      {
+        "case": 1937,
+        "settings": {
+          "expression": "1/abs((x+1e16)-1e16-0.070576)",
+          "parameters": {},
+          "lo": 0,
+          "hi": 1,
+          "point": 0.25,
+          "intervals": 100
+        },
+        "detail": {
+          "ok": true,
+          "coarse": 30.332551459229517,
+          "fine": 15.316312111159615,
+          "difference": 15.016239348069902,
+          "coarseIntervals": 100,
+          "fineIntervals": 200
+        }
+      }
+    ]
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "node": "v24.24.0"
+  },
+  "note": "Probe and sample checks use analytic reference functions with NumPy; integrals via SciPy QUADPACK, exact rational values via fractions.Fraction. Pole fixtures analytically divergent. Withheld numerical derivatives counted separately, not passes."
+}

@@ -1,0 +1,46 @@
+{
+  "seed": 920261228,
+  "configurations": 2100,
+  "by_mode": {
+    "parser": 1553,
+    "analysis": 355,
+    "comparison": 65,
+    "sweep": 127
+  },
+  "pass_assertions": {
+    "parser binary64 exact conversion": 329,
+    "parser exact rational": 329,
+    "parser approximate functions": 1200,
+    "reject": 24,
+    "analysis sample": 104775,
+    "analysis integral": 175,
+    "analysis tangent": 175,
+    "analysis root count": 175,
+    "analysis root coordinate": 135,
+    "comparison sample 1": 30060,
+    "comparison sample 2": 30060,
+    "comparison crossing count": 60,
+    "comparison crossing coordinate": 120,
+    "sweep sample": 436920,
+    "sweep min": 2920,
+    "sweep max": 2920,
+    "sweep RMS": 2920,
+    "sweep probe": 2920,
+    "sweep endpoint withheld": 240,
+    "sweep derivative": 2680,
+    "pole ordinary": 60,
+    "pole cancellation": 60,
+    "positive pole cancellation": 60,
+    "invalid settings": 12
+  },
+  "fail_assertions": {},
+  "withheld": {},
+  "failure_examples": {},
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "node": "v24.24.0"
+  },
+  "note": "Probe and sample checks use analytic reference functions with NumPy; integrals via SciPy QUADPACK, exact rational values via fractions.Fraction. Pole fixtures analytically divergent. Withheld numerical derivatives counted separately, not passes."
+}

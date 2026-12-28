@@ -9,6 +9,10 @@ const elt=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e
 const button=(label,action)=>{const b=elt('button',label);b.type='button';b.onclick=action;return b};
 const status=s=>{$('status').textContent=s};
 let records=[],attachments=[],available=true,busy=false,pendingNotice=null;
+let recordBaseline=null,draftBaseline=null,oldRecordBaseline=null,oldDraftBaseline=null;
+function unchanged(storageKey,baseline,legacyKey,legacyBaseline){
+ if(localStorage.getItem(storageKey)!==baseline||(baseline===null&&localStorage.getItem(legacyKey)!==legacyBaseline))throw Error('Notebook changed in another tab. Export your current work and reload before saving; stored data was not overwritten');
+}
 function ask(message){
  const d=$('confirmation');
  if(typeof d?.showModal!=='function')return Promise.resolve(window.confirm(message));
@@ -61,13 +65,13 @@ function readStorage(){
   // Copy forward on first write. Version 1 data is never overwritten by the new editor.
   try{
     const current=localStorage.getItem(key);
-    const old=current===null?localStorage.getItem(oldKey):null;
+    const old=current===null?localStorage.getItem(oldKey):null;recordBaseline=current;oldRecordBaseline=old;
     const b=current!==null?upgradeNotebook(JSON.parse(current)):
       upgradeNotebook({version:1,records:JSON.parse(old||'[]')});
     records=b.records;
   }catch(e){available=false;records=[];status('Storage unavailable or unreadable. Existing research will not be overwritten.')}
   try{
-    const saved=localStorage.getItem(key+'-draft'),legacy=saved===null?localStorage.getItem(oldKey+'-draft'):null;
+    const saved=localStorage.getItem(key+'-draft'),legacy=saved===null?localStorage.getItem(oldKey+'-draft'):null;draftBaseline=saved;oldDraftBaseline=legacy;
     const current=saved!==null?upgradeNotebook(JSON.parse(saved)):
       legacy!==null?upgradeNotebook({version:1,records:[],draft:JSON.parse(legacy)}):null;
     if(current?.draft){setDraft(current.draft);$('draftStatus').textContent='Local draft recovered.'}
@@ -77,7 +81,7 @@ function saveDraft(){
   try{
     if(!available)throw Error('Storage unavailable');
     const payload={version:2,records:[],draft:readDraft()};recognise(payload);
-    localStorage.setItem(key+'-draft',JSON.stringify(payload));
+    unchanged(key+'-draft',draftBaseline,oldKey+'-draft',oldDraftBaseline);const serialized=JSON.stringify(payload);localStorage.setItem(key+'-draft',serialized);draftBaseline=serialized;
     $('draftStatus').textContent='Draft saved locally.';$('protection').textContent='External backup not verified.';
     return true;
   }catch(e){$('draftStatus').textContent='Draft NOT saved: '+e.message+'. Save Work or copy your notes to a safe location.';return false}
@@ -85,7 +89,7 @@ function saveDraft(){
 function persist(next){
   if(!available)throw Error('Storage unavailable; export your draft instead.');
   const payload={version:2,records:next};recognise(payload);
-  localStorage.setItem(key,JSON.stringify(payload));records=next;render();
+  unchanged(key,recordBaseline,oldKey,oldRecordBaseline);const serialized=JSON.stringify(payload);localStorage.setItem(key,serialized);recordBaseline=serialized;records=next;render();
   $('protection').textContent='Local changes saved; external backup not verified. Export a fresh backup.';
 }
 function draftBusy(state){
@@ -94,7 +98,7 @@ function draftBusy(state){
   renderAttachments();
 }
 function attachmentLabel(a){
-  return (a.experiment.module||'Legacy explorer data')+' · '+(a.integrity==='checksum-matched'?'File checksum matched at import':'Legacy / no original checksum confirmation');
+  return (a.experiment.module||'Legacy explorer data')+' · '+(a.integrity==='checksum-matched'?'Recorded as checksum matched at import; original file not rechecked here':'Legacy / no original checksum confirmation');
 }
 function renderAttachments(){
   $('attachments').replaceChildren();$('attachmentCount').textContent=attachments.length?attachments.length+' experiment'+(attachments.length===1?'':'s')+' attached.':'No experiments attached.';
@@ -188,7 +192,7 @@ $('form').onsubmit=async e=>{
 };
 $('newDraft').onclick=async()=>{
   if(hasWork(readDraft())&&!await ask('Clear this draft? Saved investigations will remain.'))return;
-  setDraft(emptyDraft());saveDraft();status('Draft cleared. Saved investigations unchanged.');
+  setDraft(emptyDraft());if(saveDraft())status('Draft cleared. Saved investigations unchanged.');else status('Current tab draft cleared; stored draft unchanged because saving was refused.');
 };
 $('backup').onclick=async()=>{
   if(busy)return;
@@ -236,6 +240,7 @@ $('shareDraft').onclick=async()=>{
 };
 
 renderFields();setDraft(emptyDraft());readStorage();render();
+window.addEventListener('storage',e=>{if([key,key+'-draft',oldKey,oldKey+'-draft'].includes(e.key))status('Notebook storage changed in another tab. Export unsaved notes and reload before saving.');});
 for(const id of ['title','notes'])$(id).oninput=saveDraft;
 $('mode').onchange=()=>{updateMode(true);saveDraft()};
 $('assessment').onchange=()=>{updateMode();saveDraft()};

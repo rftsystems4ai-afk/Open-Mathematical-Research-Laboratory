@@ -1,0 +1,106 @@
+{
+  "seed": 202612281624,
+  "source": "omrl-studio",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "checks": {
+    "quadratic accepted": 3325,
+    "quadratic root classification": 3325,
+    "quadratic discriminant": 3265,
+    "quadratic vertex x": 3265,
+    "quadratic vertex y": 3265,
+    "quadratic root values": 4097,
+    "bisection accepted": 520,
+    "bisection rational signs": 8826,
+    "bisection midpoint": 8826,
+    "bisection certified bracket": 8826,
+    "bisection plotted values": 1551,
+    "bisection same-sign accepted": 4,
+    "bisection same-sign semantics": 4,
+    "bisection invalid rejected": 4,
+    "triangle accepted": 2162,
+    "triangle area": 2162,
+    "triangle exact type": 1901,
+    "triangle angle sum": 1901,
+    "triangle altitude": 1901,
+    "triangle foot orthogonality": 1901,
+    "triangle foot on base": 1901,
+    "triangle centroid": 3802,
+    "triangle degenerate withholding": 261,
+    "square symmetry accepted": 64,
+    "D4 composition": 64,
+    "D4 inverse": 64,
+    "normal tail accepted": 1033,
+    "Gaussian tail relative": 1033,
+    "distribution accepted": 1280,
+    "distribution lower": 1280,
+    "distribution upper": 1280,
+    "distribution height": 1280,
+    "distribution mean": 1280,
+    "distribution variance": 1280,
+    "exact inference accepted": 244,
+    "exact inference lower": 244,
+    "exact inference upper": 244,
+    "exact inference pvalue": 244,
+    "exact inference decision": 244,
+    "Clopper-Pearson outward endpoints": 244
+  },
+  "total_checks": 78397,
+  "failure_count": 3,
+  "failures": [
+    {
+      "check": "bisection accepted",
+      "input": {
+        "coefficients": "1.0,2.457,5.0,12.285",
+        "lo": "-2.457",
+        "hi": "-1.4569999999999999",
+        "steps": 1
+      },
+      "actual": "Use ordinary decimals with at most six digits before and after the point.",
+      "expected": null
+    },
+    {
+      "check": "bisection accepted",
+      "input": {
+        "coefficients": "1.0,0.841,8.0,6.728",
+        "lo": "-0.841",
+        "hi": "0.15900000000000003",
+        "steps": 0
+      },
+      "actual": "Use ordinary decimals with at most six digits before and after the point.",
+      "expected": null
+    },
+    {
+      "check": "bisection accepted",
+      "input": {
+        "coefficients": "1.0,-1.712,8.0,-13.696",
+        "lo": "1.712",
+        "hi": "2.7119999999999997",
+        "steps": 40
+      },
+      "actual": "Use ordinary decimals with at most six digits before and after the point.",
+      "expected": null
+    }
+  ],
+  "maximum_absolute_differences": {
+    "quadratic discriminant": 0,
+    "quadratic vertex x": 0,
+    "quadratic vertex y": 0,
+    "quadratic root values": 7.105427357601002e-15,
+    "bisection plotted values": 0,
+    "triangle area": 0,
+    "triangle angle sum": 2.842170943040401e-14,
+    "triangle altitude": 0,
+    "triangle foot orthogonality": 2.1316282072803006e-14,
+    "triangle foot on base": 1.4210854715202004e-14,
+    "triangle centroid": 0,
+    "Gaussian tail relative": 2.42861286636753e-16,
+    "distribution lower": 2.42861286636753e-16,
+    "distribution upper": 3.3306690738754696e-16,
+    "distribution height": 1.1102230246251565e-16,
+    "distribution mean": 0,
+    "distribution variance": 0
+  },
+  "limits": "Selected synthetic parameters and supported grids; no universal correctness guarantee."
+}

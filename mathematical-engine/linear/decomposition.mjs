@@ -23,11 +23,81 @@ return {mean,components,scores,variance,explained:total?explained:null,retained,
 
 export function symmetricEigen(A){validate(A);const n=A.length;if(!n||A.some(r=>r.length!==n||!r.every(Number.isFinite)))throw Error('Square finite matrix required');if(A.some((r,i)=>r.some((v,j)=>v!==A[j][i])))throw Error('This solver requires an exactly symmetric matrix');const D=A.map(r=>[...r]),V=eye(n),scale=Math.max(...A.flat().map(Math.abs)),tol=scale*1e-13;let iterations=0,converged=false;for(;iterations<100*n*n;iterations++){let p=0,q=0,best=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(D[i][j])>best){best=Math.abs(D[i][j]);p=i;q=j}if(best<=tol){converged=true;break}const a=D[p][p],b=D[q][q],c=D[p][q],tau=(b-a)/(2*c),t=(tau>=0?1:-1)/(Math.abs(tau)+Math.hypot(1,tau)),cs=1/Math.hypot(1,t),sn=t*cs;for(let i=0;i<n;i++)if(i!==p&&i!==q){const x=D[i][p],y=D[i][q];D[i][p]=D[p][i]=cs*x-sn*y;D[i][q]=D[q][i]=sn*x+cs*y}D[p][p]=a-t*c;D[q][q]=b+t*c;D[p][q]=D[q][p]=0;for(const r of V){const x=r[p],y=r[q];r[p]=cs*x-sn*y;r[q]=sn*x+cs*y}}const order=Array.from({length:n},(_,i)=>i).sort((i,j)=>D[j][j]-D[i][i]),eigenvalues=order.map(i=>D[i][i]),vectors=V.map(r=>order.map(i=>r[i])),scaled=vectors.map(r=>r.map((v,j)=>v*eigenvalues[j])),AV=mul(A,vectors);return {eigenvalues,vectors,eigenpairResiduals:eigenvalues.map((_,j)=>Math.hypot(...AV.map((r,i)=>r[j]-scaled[i][j]))),residual:err(A,mul(scaled,transpose(vectors))),orthogonality:err(mul(transpose(vectors),vectors),eye(n)),traceError:Math.abs(eigenvalues.reduce((s,v)=>s+v,0)-A.reduce((s,r,i)=>s+r[i],0)),converged:+converged,iterations}}
 
-export function characteristic(A){validate(A);const n=A.length;if(n<1||n>8||A.some(r=>r.length!==n||!r.every(Number.isFinite)))throw Error('Finite square matrix of order 1–8 required');const scale=Math.max(...A.flat().map(Math.abs))||1,M=A.map(r=>r.map(x=>x/scale));let B=eye(n);const c=[1];for(let j=1;j<=n;j++){B=mul(M,B);const v=-B.reduce((s,r,i)=>s+r[i],0)/j;c.push(v);B.forEach((r,i)=>r[i]+=v)}return {coefficients:c.map((v,i)=>v*scale**i),scaledCoefficients:c,scale,cayleyHamiltonResidual:Math.hypot(...B.flat())}}
-export function spectral3(A){validate(A);if(A.length>3)throw Error('General complex roots currently support orders 1–3; characteristic polynomials support orders 1–8');const p=characteristic(A),c=p.scaledCoefficients,n=A.length;let roots;
-if(A.every((r,i)=>r.every((x,j)=>j>=i||x===0))||A.every((r,i)=>r.every((x,j)=>j<=i||x===0)))
-  roots=A.map((r,i)=>[r[i]/p.scale,0]);
-else if(n===1)roots=[[-c[1],0]];else if(n===2){const d=c[1]**2-4*c[2];if(d>=0){const q=-.5*(c[1]+(c[1]>=0?1:-1)*Math.sqrt(d));roots=q===0?[[0,0],[0,0]]:[[q,0],[c[2]/q,0]]}else roots=[[-c[1]/2,Math.sqrt(-d)/2],[-c[1]/2,-Math.sqrt(-d)/2]]}else{const a=c[1],b=c[2],d=c[3],P=b-a*a/3,Q=2*a*a*a/27-a*b/3+d,D=Q*Q/4+P*P*P/27;if(D>0){const u=Math.cbrt(-Q/2+(Q<=0?1:-1)*Math.sqrt(D)),v=u===0?0:-P/(3*u);roots=[[u+v-a/3,0],[-(u+v)/2-a/3,Math.sqrt(3)*(u-v)/2],[-(u+v)/2-a/3,-Math.sqrt(3)*(u-v)/2]]}else if(P<0){const t=Math.acos(Math.max(-1,Math.min(1,-Q/(2*Math.sqrt(-(P**3)/27)))))/3,r=2*Math.sqrt(-P/3);roots=Array.from({length:3},(_,j)=>[r*Math.cos(t-2*Math.PI*j/3)-a/3,0])}else roots=Array.from({length:3},()=>[-a/3,0])}const residuals=roots.map(([x,y])=>{let re=1,im=0;for(const v of c.slice(1)){const r=re*x-im*y+v;im=re*y+im*x;re=r}return Math.hypot(re,im)});return {...p,eigenvalues:roots.map(r=>r.map(x=>x*p.scale)),scaledPolynomialResiduals:residuals}}
+export function characteristic(A){
+  validate(A);const n=A.length;
+  if(n<1||n>8||A.some(r=>r.length!==n||!r.every(Number.isFinite)))throw Error('Finite square matrix of order 1–8 required');
+  const scale=Math.max(...A.flat().map(Math.abs))||1,sc=decimal(String(scale));
+  const raw=rationalCharacteristic(A),scaled=raw.map((v,i)=>i?divR(v,powR(sc,i)):v);
+  return {coefficients:raw.map(number),scaledCoefficients:scaled.map(number),scale,cayleyHamiltonResidual:0};
+}
+// Rational characteristic polynomial of the exact stored decimal matrix.
+// The scaled polynomial is converted to floating-point only after exact cancellation.
+function rationalCharacteristic(A){
+  const n=A.length,M=A.map(r=>r.map(x=>decimal(String(x)))),I=eye(n).map(r=>r.map(x=>rat(BigInt(x))));
+  let B=I;const c=[rat(1n)];
+  for(let j=1;j<=n;j++){
+    B=rationalProduct(M,B);
+    let tr=rat(0n);for(let i=0;i<n;i++)tr=op('+',tr,B[i][i]);
+    const v=op('/',tr,rat(-BigInt(j)));c.push(v);
+    for(let i=0;i<n;i++)B[i][i]=op('+',B[i][i],v);
+  }
+  if(B.some(r=>r.some(v=>v[0]!==0n)))throw Error('Exact Cayley–Hamilton check failed');
+  return c;
+}
+const addR=(a,b)=>op('+',a,b),subR=(a,b)=>op('-',a,b),mulR=(a,b)=>op('*',a,b),divR=(a,b)=>op('/',a,b);
+const powR=(a,k)=>op('^',a,rat(BigInt(k)));
+const intR=x=>rat(BigInt(x));
+export function spectral3(A){
+  validate(A);
+  if(A.length>3)throw Error('General complex roots currently support orders 1–3; characteristic polynomials support orders 1–8');
+  const n=A.length;if(A[0].length!==n)throw Error('Square matrix required');
+  const scale=Math.max(...A.flat().map(Math.abs))||1,sc=decimal(String(scale)),raw=rationalCharacteristic(A),cRat=raw.map((v,i)=>i?divR(v,powR(sc,i)):v),c=cRat.map(number);
+  const triangular=A.every((r,i)=>r.every((x,j)=>j>=i||x===0))||A.every((r,i)=>r.every((x,j)=>j<=i||x===0));
+  let roots,exactValues=null;
+  if(triangular)exactValues=A.map((r,i)=>[r[i],0]);
+  else if(n===2){
+    const d=subR(powR(cRat[1],2),mulR(intR(4),cRat[2]));
+    if(!d[0]){const x=number(divR(raw[1],intR(-2)));exactValues=[[x,0],[x,0]]}
+    else{
+      const v=number(d);
+      if(Math.abs(v)<1e-12)throw Error('Distinct roots are too closely spaced or ill-conditioned at working precision; eigenvalues withheld.');
+      if(v>0){
+        const q=-.5*(c[1]+(c[1]>=0?1:-1)*Math.sqrt(v));
+        roots=[[q,0],[c[2]/q,0]];
+      }else roots=[[-c[1]/2,Math.sqrt(-v)/2],[-c[1]/2,-Math.sqrt(-v)/2]];
+    }
+  }else{
+    const [,a,b,d]=cRat;
+    const P=subR(b,divR(powR(a,2),intR(3)));
+    const Q=addR(subR(divR(mulR(intR(2),powR(a,3)),intR(27)),divR(mulR(a,b),intR(3))),d);
+    const D=addR(divR(powR(Q,2),intR(4)),divR(powR(P,3),intR(27)));
+    if(!D[0]){
+      // For an exact repeated root, rational formula avoids spurious complex pairs.
+      const shift=divR(a,intR(3));
+      if(!P[0])exactValues=Array.from({length:3},()=>[number(mulR(mulR(shift,intR(-1)),sc)),0]);
+      else{
+        const u=subR(divR(mulR(intR(3),Q),P),shift);
+        const v=subR(divR(mulR(intR(-3),Q),mulR(intR(2),P)),shift);
+        exactValues=[[number(mulR(u,sc)),0],[number(mulR(v,sc)),0],[number(mulR(v,sc)),0]];
+      }
+    }else{
+      const disc=number(D),p=number(P),q=number(Q);
+      if(Math.abs(disc)<1e-12)throw Error('Distinct roots are too closely spaced or ill-conditioned at working precision; eigenvalues withheld.');
+      if(disc>0){
+        const u=Math.cbrt(-q/2+(q<=0?1:-1)*Math.sqrt(disc)),v=u===0?0:-p/(3*u);
+        roots=[[u+v-c[1]/3,0],[-(u+v)/2-c[1]/3,Math.sqrt(3)*(u-v)/2],[-(u+v)/2-c[1]/3,-Math.sqrt(3)*(u-v)/2]];
+      }else if(p<0){
+        const t=Math.acos(Math.max(-1,Math.min(1,-q/(2*Math.sqrt(-(p**3)/27)))))/3,r=2*Math.sqrt(-p/3);
+        roots=Array.from({length:3},(_,j)=>[r*Math.cos(t-2*Math.PI*j/3)-c[1]/3,0]);
+      }else throw Error('Inconsistent cubic discriminant at working precision; eigenvalues withheld.');
+    }
+  }
+  if(exactValues)roots=exactValues.map(r=>r.map(x=>x/scale));
+  const eigenvalues=exactValues??roots.map(r=>r.map(x=>x*scale));
+  const residuals=roots.map(([x,y])=>{let re=1,im=0;for(const v of c.slice(1)){const r=re*x-im*y+v;im=re*y+im*x;re=r}return Math.hypot(re,im)});
+  if(![...eigenvalues.flat(),...residuals].every(Number.isFinite))throw Error('Eigenvalues outside supported numerical range');
+  return {coefficients:raw.map(number),scaledCoefficients:c,scale,cayleyHamiltonResidual:0,eigenvalues,scaledPolynomialResiduals:residuals};
+}
 
 function squareCheck(A){validate(A);if(!Array.isArray(A)||A.length<1||A.length>8||A.some(r=>!Array.isArray(r)||r.length!==A.length||!r.every(Number.isFinite)))throw Error('Finite square matrix of order 1–8 required')}
 function checked(M){if(M.some(r=>r.some(x=>!Number.isFinite(x))))throw Error('Numerical overflow');return M}
@@ -47,10 +117,55 @@ export function matrixPower(A,k){
   }
   return {power:R.map(r=>r.map(number)),exponent:k};
 }
-function expCore(A,t){const n=A.length,N=A.map(r=>r.map(v=>v*t)),norm=Math.max(...N.map(r=>r.reduce((s,v)=>s+Math.abs(v),0)));if(!Number.isFinite(norm)||norm>1e8)throw Error('Scaled matrix norm exceeds supported range');const s=Math.max(0,Math.ceil(Math.log2(norm/.5))),B=N.map(r=>r.map(v=>v/2**s));let R=eye(n),T=eye(n),terms=0;for(let j=1;j<=64;j++){T=mul(T,B).map(r=>r.map(v=>v/j));R=R.map((r,i)=>r.map((v,k)=>v+T[i][k]));terms=j;if(Math.max(...T.flat().map(Math.abs))<=Number.EPSILON*Math.max(1,...R.flat().map(Math.abs)))break}for(let j=0;j<s;j++){
-  R=checked(mul(R,R));
-  if(R.some(row=>row.every(x=>x===0)))throw Error('Matrix exponential lost a row to underflow');
-}return {exponential:checked(R),squarings:s,terms}}
-export function matrixExponential(A,t){squareCheck(A);if(!Number.isFinite(t)||Math.abs(t)>100)throw Error('Time must be finite and between -100 and 100');const R=expCore(A,t),H=expCore(A,t/2),S=checked(mul(H.exponential,H.exponential));return {...R,time:t,semigroupResidual:err(R.exponential,S),relativeSemigroupResidual:err(R.exponential,S)/Math.max(1,Math.hypot(...R.exponential.flat()))}}
+// Exact finite series for a nilpotent matrix. Zero is tested on rational pairs,
+// never inferred from a small floating-point power.
+function nilpotentExponential(A,t){
+  const n=A.length,I=eye(n).map(r=>r.map(v=>rat(BigInt(v)))),M=A.map(r=>r.map(x=>decimal(String(x))));
+  const powers=[I];let P=I,k=0;
+  for(k=1;k<=n;k++){
+    P=rationalProduct(P,M);
+    if(P.every(r=>r.every(v=>v[0]===0n)))break;
+    powers.push(P);
+  }
+  if(k>n)return null;
+  const tr=decimal(String(t));let factor=rat(1n),sum=I;
+  for(let j=1;j<k;j++){
+    factor=divR(mulR(factor,tr),intR(j));
+    sum=sum.map((r,i)=>r.map((v,h)=>addR(v,mulR(factor,powers[j][i][h]))));
+  }
+  return {exponential:sum.map(r=>r.map(number)),squarings:0,terms:k-1,nilpotentIndex:k,relativeRoundoffEstimate:null};
+}
+const normInf=A=>Math.max(...A.map(r=>r.reduce((s,v)=>s+Math.abs(v),0)));
+function expCore(A,t){
+  const n=A.length,N=A.map(r=>r.map(v=>v*t)),norm=normInf(N);
+  if(!Number.isFinite(norm)||norm>1e8)throw Error('Scaled matrix norm exceeds supported range');
+  // B has infinity norm no greater than 0.5; fixed 20 terms make tail < 1e-24.
+  const s=Math.max(0,Math.ceil(Math.log2(norm/.5))),B=N.map(r=>r.map(v=>v/2**s));
+  let R=eye(n),T=eye(n),terms=20;
+  for(let j=1;j<=terms;j++){T=mul(T,B).map(r=>r.map(v=>v/j));R=R.map((r,i)=>r.map((v,k)=>v+T[i][k]));}
+  // Conservative normwise rounding estimate, not a formal interval certificate.
+  // Propagate absolute perturbations under squaring: (R+E)^2-R^2=RE+ER+E^2.
+  const safety=512*Number.EPSILON;
+  let error=safety;
+  for(let j=0;j<s;j++){
+    const rnorm=normInf(R);
+    error=2*rnorm*error+error*error+safety*rnorm*rnorm;
+    R=checked(mul(R,R));
+    if(R.some(row=>row.every(x=>x===0)))throw Error('Matrix exponential lost a row to underflow');
+    if(!Number.isFinite(error))throw Error('Matrix exponential roundoff estimate exceeded numerical range; result withheld.');
+  }
+  const estimate=error/Math.max(normInf(R),Number.MIN_VALUE);
+  if(!Number.isFinite(estimate)||estimate>1e-8)throw Error('Matrix exponential accuracy could not be supported by the conservative roundoff estimate; result withheld.');
+  return {exponential:checked(R),squarings:s,terms,nilpotentIndex:null,relativeRoundoffEstimate:estimate};
+}
+export function matrixExponential(A,t){
+  squareCheck(A);if(!Number.isFinite(t)||Math.abs(t)>100)throw Error('Time must be finite and between -100 and 100');
+  const norm=normInf(A.map(r=>r.map(v=>v*t)));if(!Number.isFinite(norm)||norm>1e8)throw Error('Scaled matrix norm exceeds supported range');
+  const R=nilpotentExponential(A,t)??expCore(A,t);
+  // Independent exact nilpotent evaluation at t/2, but semigroup remains self-consistency
+  // evidence only. A floating squaring of huge nonnormal exact outputs can itself lose accuracy.
+  const H=nilpotentExponential(A,t/2)??expCore(A,t/2),S=checked(mul(H.exponential,H.exponential));
+  return {...R,time:t,semigroupResidual:err(R.exponential,S),relativeSemigroupResidual:err(R.exponential,S)/Math.max(1,Math.hypot(...R.exponential.flat()))};
+}
 
 export function complexEigenvectors(A){const r=spectral3(A),n=A.length,scale=r.scale,add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],prod=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],abs=a=>Math.hypot(...a),div=(a,b)=>{const d=b[0]**2+b[1]**2;return [(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};const real=[],imag=[],residuals=[],resolved=[];for(const lambda of r.eigenvalues){const M=A.map((row,i)=>row.map((v,j)=>[v/scale-(i===j?lambda[0]/scale:0),i===j?-lambda[1]/scale:0])),piv=[];let row=0;for(let j=0;j<n&&row<n;j++){let p=row;for(let i=row+1;i<n;i++)if(abs(M[i][j])>abs(M[p][j]))p=i;if(abs(M[p][j])<=1e-8)continue;[M[row],M[p]]=[M[p],M[row]];const z=M[row][j];M[row]=M[row].map(v=>div(v,z));for(let i=0;i<n;i++)if(i!==row){const q=M[i][j];M[i]=M[i].map((v,k)=>sub(v,prod(q,M[row][k])))}piv.push(j);row++}const free=Array.from({length:n},(_,i)=>i).find(i=>!piv.includes(i));if(free===undefined)throw Error('Eigenvector unresolved at tolerance');const v=Array.from({length:n},()=>[0,0]);v[free]=[1,0];piv.forEach((j,i)=>v[j]=M[i][free].map(x=>-x));const norm=Math.hypot(...v.flat());v.forEach((z,i)=>v[i]=z.map(x=>x/norm));const res=Math.hypot(...A.flatMap((r,i)=>sub(r.reduce((s,x,j)=>add(s,prod([x/scale,0],v[j])),[0,0]),prod(lambda.map(x=>x/scale),v[i]))));if(!Number.isFinite(res)||res>1e-7)throw Error('Eigenpair residual exceeds tolerance');real.push(v.map(z=>z[0]));imag.push(v.map(z=>z[1]));residuals.push(res);resolved.push(+(res<=1e-7))}return {eigenvalues:r.eigenvalues,vectorRealRows:real,vectorImagRows:imag,scaledEigenpairResiduals:residuals,resolved}}

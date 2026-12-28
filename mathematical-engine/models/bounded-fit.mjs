@@ -1,5 +1,5 @@
 // One-parameter least-squares search: sampled bounded grid and optional local refinement.
-import {compile} from '../parser/expression.mjs';
+import {compile} from '../parser/expression.mjs?v=87';
 import {grid} from '../parser/coordinates.mjs';
 import {sum} from '../parser/sampling.mjs';
 export const MAX_BOUNDED_ROWS=250;

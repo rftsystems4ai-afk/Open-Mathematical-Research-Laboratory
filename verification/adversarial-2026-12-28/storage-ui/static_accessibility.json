@@ -1,0 +1,43 @@
+{
+  "counts": {
+    "pages": 46,
+    "controls": 1406,
+    "visuals": 50,
+    "tabindex": 5
+  },
+  "findings": [
+    {
+      "page": "sets.html",
+      "kind": "no-static-name",
+      "id": "region0",
+      "tag": "button",
+      "type": null,
+      "title": null
+    },
+    {
+      "page": "sets.html",
+      "kind": "no-static-name",
+      "id": "region1",
+      "tag": "button",
+      "type": null,
+      "title": null
+    },
+    {
+      "page": "sets.html",
+      "kind": "no-static-name",
+      "id": "region2",
+      "tag": "button",
+      "type": null,
+      "title": null
+    },
+    {
+      "page": "sets.html",
+      "kind": "no-static-name",
+      "id": "region3",
+      "tag": "button",
+      "type": null,
+      "title": null
+    }
+  ],
+  "limits": "Static markup only; custom dynamic controls, contrast, accessible tree, focus, physical keyboards, screen readers, and responsive layout not tested. Review findings are not definitive failures."
+}

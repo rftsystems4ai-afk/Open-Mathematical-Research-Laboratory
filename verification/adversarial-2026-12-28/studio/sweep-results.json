@@ -1,0 +1,26 @@
+{
+  "seed": 912804,
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "cases": {
+    "polynomial": 225,
+    "custom": 160,
+    "bounded": 110,
+    "rank": 35,
+    "domain": 35
+  },
+  "checks": {
+    "roundtrip": 565,
+    "predictions": 3110,
+    "outcome RMSE": 1025,
+    "rank rejection": 35
+  },
+  "worst_relative_to_max_predictor_scale": {
+    "polynomial": 1.1195476346514023e-14,
+    "custom": 2.085289669352659e-15,
+    "bounded": 1.226377077624363e-07,
+    "rank": 0.0,
+    "domain": 0.0
+  },
+  "failures": []
+}

@@ -1,0 +1,122 @@
+587 slider positions checked. All five previews passed interaction, rejection, CSV and restore cases.
+✔ tests/batch.test.mjs (2884.138899ms)
+✔ tests/boundaries.test.mjs (220.981903ms)
+✔ non-grid optimum, holdout and replay (149.423633ms)
+✔ boundary, multiple solutions and flat/nonidentifiable (37.568351ms)
+✔ undefined candidates and holdout handled; never fit holdout to make it valid (38.458128ms)
+✔ input and work limits (0.812175ms)
+PASS comparison: common grid, multiple functions, intersections, discontinuities, tangency caveat, equality, parameters, undefined samples, invalid settings, CSV.
+PASS portable legacy and enhanced comparison state roundtrip.
+✔ tests/comparison.test.mjs (692.640518ms)
+PASS educational pilot: native levels and links, exact maths, invalid input, portable envelope and integrity, cache asset references.
+✔ tests/education-pilot.test.mjs (240.106668ms)
+PASS all five filters, all-level reset, native open state, invalid and incomplete fallback
+✔ tests/education.test.mjs (292.410368ms)
+23 exact arithmetic checks passed
+✔ tests/exact-audit.test.mjs (251.964555ms)
+27 regression checks passed
+✔ tests/expression.test.mjs (289.155725ms)
+1068 slider positions checked for A34–A40
+✔ tests/fields.test.mjs (2966.889636ms)
+4349 slider positions, event boundaries, chart values, CSV and restore checks passed
+✔ tests/finite.test.mjs (3751.261773ms)
+PASS roots, extrema, Simpson estimates, tangent guards, poles, corners, limits.
+PASS compatible enhanced portable roundtrip and invalid analysis rejection.
+✔ tests/function-analysis.test.mjs (544.799041ms)
+Six page modules executed with DOM doubles
+✔ tests/handlers.test.mjs (6516.482483ms)
+148 offline paths and local dependencies checked
+✔ tests/integrity.test.mjs (334.451514ms)
+Projection, pointer, animation, 12-parameter binding, save/restore and plane integral checks passed
+✔ tests/interactions.test.mjs (12460.703885ms)
+9 exact and conservative linear adversarial regression gates passed
+✔ tests/linear-adversarial-regression.test.mjs (197.361615ms)
+✔ exact line and every fifth holdout; fit does not use holdout y (8.30819ms)
+✔ custom bases with nonlinear x dependence and independent coefficients (48.839411ms)
+✔ quadratic and cubic scaled input; narrow translated x (1.90124ms)
+✔ reject singular/ill-conditioned designs and undefined bases; do not bridge poles (13.176347ms)
+✔ CSV bounds, decimal conversion, constant y and duplicates (2.166269ms)
+✔ bounded 1000 input rows, extremes and portable state (34.090412ms)
+✔ Studio DOM double: freeze, download, reveal, restore, stale data cleared (66.830685ms)
+✔ Frozen synthetic demo: lowest training error differs from best challenge; no mutation or refit (12.45655ms)
+✔ Fixed formula, custom and bounded candidates; undefined values and errors are preserved (81.58628ms)
+✔ Exact coordinate matching, inclusive error tolerance, rejected bad/out-of-range input (2.699585ms)
+✔ Checksum and replay: changed frozen point, changed tolerance, and new-file rejection (27.108354ms)
+✔ Restore uses exact coordinate identity and scale-relative comparison; resealed changes rejected (4.457407ms)
+1771561 ordered triples checked, including 85633 degenerate
+2714 slider positions checked across seven models
+✔ tests/models.test.mjs (9367.672948ms)
+PASS: legacy workbook/draft migration, three modes, hidden fields, multiple attachments, sealed round trip, merge/conflict, invalid schema & checksum, old experiments, text export.
+✔ tests/notebook.test.mjs (142.553115ms)
+Offline registration is explicit, existing installation preserved, only OMRL cache keys removed.
+✔ tests/offline-optin.test.mjs (113.398288ms)
+Simulated installation, two interruption modes and offline routing passed
+✔ tests/offline.test.mjs (145.17685ms)
+PASS linear and logarithmic sampling, scenario values, RMS, sensitivities, pole/corner withholding, validation and exports.
+PASS enhanced portable state and unresolved-grid guard.
+✔ tests/parameter-sweep.test.mjs (834.538987ms)
+22 parser audit cases passed
+✔ tests/parser-audit.test.mjs (94.714031ms)
+13 domain cases passed
+✔ tests/parser-domain.test.mjs (115.37534ms)
+13 underflow checks passed
+✔ tests/parser-underflow.test.mjs (116.008886ms)
+{ count: 1030301, repeated: 488, priorErrors: 88 }
+✔ tests/polynomial.test.mjs (1291.815626ms)
+PASS exact rational cancellation and mixed-domain checks, integral/plot/sweep gap propagation, benign controls.
+✔ tests/rational-screen-regression.test.mjs (269.5824ms)
+344 scaled derivative and integral checks passed
+✔ tests/scaling.test.mjs (1174.71924ms)
+Polynomial and linear sweeps {
+  a: 101,
+  b: 101,
+  c: 101,
+  'matrix 0': 2001,
+  'matrix 1': 2001,
+  'matrix 2': 2001,
+  'matrix 3': 2001,
+  'progress AB': 101,
+  'progress BA': 101,
+  az3: 361,
+  el3: 171,
+  elimination: 10
+}
+Calculus sweeps passed
+Universal sweep passed
+All slider sweeps passed {
+  a: 101,
+  b: 101,
+  c: 101,
+  'matrix 0': 2001,
+  'matrix 1': 2001,
+  'matrix 2': 2001,
+  'matrix 3': 2001,
+  'progress AB': 101,
+  'progress BA': 101,
+  az3: 361,
+  el3: 171,
+  elimination: 10,
+  'calculus x': 1001,
+  'calculus a': 1001,
+  'calculus b': 1001,
+  'universal p': 2001,
+  'surface p': 401,
+  'slice x': 201,
+  'slice y': 201,
+  az: 361,
+  el: 81,
+  zoom: 35
+} total 15335
+✔ tests/sliders.test.mjs (176125.125885ms)
+813 slider positions and 1362 operation cells checked for A41–A47
+✔ tests/spaces.test.mjs (3797.014106ms)
+✔ Notebook stale tab does not overwrite another tab record or draft (51.108835ms)
+✔ Studio latest file selection wins and stale read rejection cannot alter newer state (87.876792ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 179311.883781

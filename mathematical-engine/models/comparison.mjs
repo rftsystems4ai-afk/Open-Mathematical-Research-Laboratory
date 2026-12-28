@@ -1,6 +1,6 @@
 // Common-grid comparison of real functions and numerical intersection candidates.
 // Uses the existing constrained expression parser and domain screen, not eval.
-import {compile} from '../parser/expression.mjs';
+import {compile} from '../parser/expression.mjs?v=87';
 import {grid} from '../parser/coordinates.mjs';
 export const INTERVALS=Object.freeze([100,200,400,600,1200]);
 export const COLORS=Object.freeze(['#1765a5','#ae4c22','#5c449b','#087c62']);

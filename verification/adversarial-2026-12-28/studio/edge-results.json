@@ -1,0 +1,341 @@
+[
+  {
+    "id": "invalid 0",
+    "pass": true
+  },
+  {
+    "id": "invalid 1",
+    "pass": true
+  },
+  {
+    "id": "invalid 2",
+    "pass": true
+  },
+  {
+    "id": "invalid 3",
+    "pass": true
+  },
+  {
+    "id": "invalid 4",
+    "pass": true
+  },
+  {
+    "id": "invalid 5",
+    "pass": true
+  },
+  {
+    "id": "invalid 6",
+    "pass": true
+  },
+  {
+    "id": "invalid 7",
+    "pass": true
+  },
+  {
+    "id": "invalid 8",
+    "pass": true
+  },
+  {
+    "id": "invalid 9",
+    "pass": true
+  },
+  {
+    "id": "outcome ordering/status 0",
+    "pass": true,
+    "a": {
+      "observations": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "results": [
+        {
+          "name": "a",
+          "residuals": [
+            0,
+            0
+          ],
+          "score": {
+            "n": 2,
+            "rmse": 0,
+            "mae": 0,
+            "maxAbs": 0,
+            "within": 2
+          },
+          "failedPoints": 0,
+          "status": "within tolerance"
+        },
+        {
+          "name": "b",
+          "residuals": [
+            -4.440892098500626e-16,
+            4.440892098500626e-16
+          ],
+          "score": {
+            "n": 2,
+            "rmse": 4.440892098500626e-16,
+            "mae": 4.440892098500626e-16,
+            "maxAbs": 4.440892098500626e-16,
+            "within": 2
+          },
+          "failedPoints": 0,
+          "status": "within tolerance"
+        }
+      ]
+    }
+  },
+  {
+    "id": "outcome ordering/status 1",
+    "pass": true,
+    "a": {
+      "observations": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "results": [
+        {
+          "name": "a",
+          "residuals": [
+            0,
+            0
+          ],
+          "score": {
+            "n": 2,
+            "rmse": 0,
+            "mae": 0,
+            "maxAbs": 0,
+            "within": 2
+          },
+          "failedPoints": 0,
+          "status": "within tolerance"
+        },
+        {
+          "name": "b",
+          "residuals": [
+            -4.440892098500626e-16,
+            4.440892098500626e-16
+          ],
+          "score": {
+            "n": 2,
+            "rmse": 4.440892098500626e-16,
+            "mae": 4.440892098500626e-16,
+            "maxAbs": 4.440892098500626e-16,
+            "within": 2
+          },
+          "failedPoints": 0,
+          "status": "within tolerance"
+        }
+      ]
+    }
+  },
+  {
+    "id": "outcome ordering/status 2",
+    "pass": true,
+    "a": {
+      "observations": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          4.00000000001
+        ]
+      ],
+      "results": [
+        {
+          "name": "a",
+          "residuals": [
+            0,
+            1.000000082740371e-11
+          ],
+          "score": {
+            "n": 2,
+            "rmse": 7.07106839692825e-12,
+            "mae": 5.000000413701855e-12,
+            "maxAbs": 1.000000082740371e-11,
+            "within": 1
+          },
+          "failedPoints": 1,
+          "status": "outside tolerance"
+        },
+        {
+          "name": "b",
+          "residuals": [
+            -4.440892098500626e-16,
+            1.000044491661356e-11
+          ],
+          "score": {
+            "n": 2,
+            "rmse": 7.0713824223922876e-12,
+            "mae": 5.000444502911706e-12,
+            "maxAbs": 1.000044491661356e-11,
+            "within": 1
+          },
+          "failedPoints": 1,
+          "status": "outside tolerance"
+        }
+      ]
+    }
+  },
+  {
+    "id": "invalid outcome 0",
+    "pass": true
+  },
+  {
+    "id": "invalid outcome 1",
+    "pass": true
+  },
+  {
+    "id": "invalid outcome 2",
+    "pass": true
+  },
+  {
+    "id": "invalid outcome 3",
+    "pass": true
+  },
+  {
+    "id": "invalid outcome 4",
+    "pass": true
+  },
+  {
+    "id": "decimal reject 0",
+    "pass": true
+  },
+  {
+    "id": "decimal reject 1",
+    "pass": true
+  },
+  {
+    "id": "decimal reject 2",
+    "pass": true
+  },
+  {
+    "id": "decimal reject 3",
+    "pass": true
+  },
+  {
+    "id": "decimal reject 4",
+    "pass": true
+  },
+  {
+    "id": "decimal reject 5",
+    "pass": true
+  },
+  {
+    "id": "re-sealed materially different prediction accepted within replay floor",
+    "pass": false,
+    "classification": "hardening / documented fuzzy non-authenticating replay; not algorithmic mismatch in freshly frozen plans",
+    "prediction": 1e-20,
+    "changed": 1e-12,
+    "original": "within tolerance",
+    "modified": "outside tolerance",
+    "checksum": "checksum-matched"
+  },
+  {
+    "id": "replay mismatch 0",
+    "pass": true
+  },
+  {
+    "id": "replay mismatch 1",
+    "pass": false
+  },
+  {
+    "id": "replay mismatch 2",
+    "pass": true
+  },
+  {
+    "id": "internal coordinate mismatch details",
+    "pass": false,
+    "classification": "coordinate identity defect",
+    "specCoordinate": 1e-14,
+    "storedPointCoordinate": 0,
+    "outcomeCoordinate": 1e-14,
+    "exportedCSV": "candidate_index,x,training_range,predicted,observed,residual,within_absolute_tolerance,absolute_tolerance\n1,0,outside training range,0,0,0,true,1e-12\n1,4,outside training range,4,4,0,true,1e-12\n2,0,outside training range,4.440892098500626e-16,0,-4.440892098500626e-16,true,1e-12\n2,4,outside training range,3.9999999999999996,4,4.440892098500626e-16,true,1e-12\n"
+  },
+  {
+    "id": "bounded bound",
+    "pass": true,
+    "candidate": {
+      "name": "bounded",
+      "type": "bounded",
+      "status": "fitted",
+      "parameters": [
+        1
+      ],
+      "basis": [],
+      "scale": null,
+      "condition": null,
+      "warnings": [
+        "Sampled / local bounded search, not a certified global optimum.",
+        "Selected a bound."
+      ],
+      "training": {
+        "n": 3,
+        "rmse": 0,
+        "mae": 0,
+        "maxAbs": 0,
+        "within": 3
+      },
+      "predictions": [
+        0,
+        4
+      ]
+    }
+  },
+  {
+    "id": "bounded flat",
+    "pass": true,
+    "candidate": {
+      "name": "bounded",
+      "type": "bounded",
+      "status": "unresolved",
+      "reason": "Sampled objective is numerically flat; p is not identified by these training data and bounds.",
+      "predictions": [
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "bounded undefined",
+    "pass": true,
+    "candidate": {
+      "name": "bounded",
+      "type": "bounded",
+      "status": "fitted",
+      "parameters": [
+        1
+      ],
+      "basis": [],
+      "scale": null,
+      "condition": null,
+      "warnings": [
+        "Sampled / local bounded search, not a certified global optimum.",
+        "Selected a bound."
+      ],
+      "training": {
+        "n": 3,
+        "rmse": 1.7664570106205162,
+        "mae": 1.3888888888888886,
+        "maxAbs": 2.6666666666666665,
+        "within": 1
+      },
+      "predictions": [
+        null,
+        0.25
+      ]
+    }
+  }
+]

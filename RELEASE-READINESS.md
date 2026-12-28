@@ -71,3 +71,7 @@ establish trusted preregistration or claim uniqueness among existing tools.
   after browser reload. [Live replay](verification/model-studio-live-replay-2026-12-28.json).
   Physical-device performance, installation and offline restart on this new
   module are not yet verified. No change to formal release HOLD.
+
+## 28 December 2026 — parallel adversarial hardening (v87)
+
+See [ADVERSARIAL-TESTING.md](ADVERSARIAL-TESTING.md). Six streams found defects in rational pole screening, difficult matrix exponentials/repeated eigenvalues, Studio replay consistency, stale notebook state, asynchronous import ordering, provenance wording and offline version fallback. Corrections integrated; all 45 full automated Node suites passed; independent reference suite reported no failures. Baseline failures, conservative withholding and reproducibility scripts retained. These are internal AI-assisted tests, not external accreditation. The formal release hold remains in place.

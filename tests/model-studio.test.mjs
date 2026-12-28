@@ -48,3 +48,14 @@ test('Checksum and replay: changed frozen point, changed tolerance, and new-file
  const changed=await seal({format:'omrl-experiment',version:1,module:'model-studio.html',state:{snapshot:bad,observations:null}});
  assert.throws(()=>restoreSnapshot(JSON.parse(JSON.parse(changed).body).payload.state.snapshot));
 });
+
+test('Restore uses exact coordinate identity and scale-relative comparison; resealed changes rejected',async()=>{
+ const spec={training:[[1,1e-20],[2,1e-20]],challenge:[0],tolerance:1e-100,models:[{name:'a',type:'fixed',expression:'1e-20'},{name:'b',type:'fixed',expression:'0'}]};
+ const plan=freezePlan(spec),forged=structuredClone(plan);
+ forged.candidates[0].predictions[0]=1e-12;
+ const raw=await seal({format:'omrl-experiment',version:1,module:'model-studio.html',state:{snapshot:forged,observations:null}});
+ const parsed=await unseal(raw);assert.equal(parsed.integrity,'checksum-matched');assert.throws(()=>restoreSnapshot(parsed.work.payload.state.snapshot));
+ const point=structuredClone(plan);point.spec.challenge[0]=1e-14;assert.throws(()=>restoreSnapshot(point));
+ const n=structuredClone(plan);n.candidates[0].training.n+=1e-12;assert.throws(()=>restoreSnapshot(n));
+ assert.deepEqual(restoreSnapshot(plan),plan);
+});

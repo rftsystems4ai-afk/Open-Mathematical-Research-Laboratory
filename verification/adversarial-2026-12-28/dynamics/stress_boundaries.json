@@ -1,0 +1,13 @@
+{
+  "inference": {
+    "cases": 303,
+    "passed": 303,
+    "checks": 11071,
+    "failures": []
+  },
+  "invalid_boundaries": {
+    "cases": 443,
+    "failed": []
+  },
+  "seed": 202612281625
+}

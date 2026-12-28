@@ -61,8 +61,7 @@ Each plan preserves canonical training rows, candidate definitions, tolerance,
 challenge coordinates, coefficients, warnings, and frozen predictions. A
 restored file must match its checksum and independently reconstruct all saved
 candidate outputs using the current version of the OMRL engine. Numeric
-replay uses an absolute tolerance 10^-11 max(1, |a|, |b|) for cross-runtime
-agreement; this is not a bound on model error or the user-declared criterion.
+replay uses a relative tolerance 10^-11 max(|a|, |b|) for computed nonzero values, and exact equality at zero, for cross-runtime agreement; input coordinates, counts and all categorical fields are exact. Stored disagreement is checked against the original stored predictions. This is not a bound on model error or the user-declared criterion.
 Inputs are checked exactly; genuinely different engine results can reject an
 old file. Evaluation always uses the originally frozen point predictions, not
 newly refitted values. The checksum does not stop someone deliberately

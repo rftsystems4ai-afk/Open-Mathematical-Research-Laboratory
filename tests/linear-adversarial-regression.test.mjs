@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {matrixExponential,spectral3,characteristic} from '../mathematical-engine/linear/decomposition.mjs';
+const A=[[-4000,-5000,-2000],[-2000,-2000,-1000],[12000,14000,6000]];
+const B=[[-6000,21000,2000],[-2000,8000,1000],[8000,-26000,-2000]];
+assert.deepEqual(matrixExponential(A,10).exponential,[[99960001,99950000,49980000],[-20000,-19999,-10000],[-199880000,-199860000,-99939999]]);
+assert.deepEqual(matrixExponential(B,1).exponential,[[4994001,-4979000,2502000],[1998000,-1991999,1001000],[-5992000,5974000,-3001999]]);
+assert.deepEqual(spectral3([[-19,9,2],[-49,23,5],[16,-7,-1]]).eigenvalues,[[1,0],[1,0],[1,0]]);
+assert.deepEqual(spectral3([[2,1,0],[-5,-2,1],[2,1,0]]).eigenvalues,[[0,0],[0,0],[0,0]]);
+assert.throws(()=>spectral3([[1,1e-8],[1e-8,1]]),/withheld/);
+assert.throws(()=>matrixExponential(A.map((r,i)=>r.map((x,j)=>x+(i===j?1:0))),10),/withheld/);
+assert.throws(()=>matrixExponential([[-1000]],1));
+assert.deepEqual(characteristic(A).coefficients,[1,0,0,0]);
+assert.deepEqual(characteristic([[-19,9,2],[-49,23,5],[16,-7,-1]]).coefficients,[1,-3,3,-1]);
+console.log('9 exact and conservative linear adversarial regression gates passed');

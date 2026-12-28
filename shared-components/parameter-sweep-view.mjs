@@ -1,4 +1,4 @@
-import {calculateSweep,validateSweep,sweepNames,sweepCSV,scenarioCSV} from '../mathematical-engine/models/parameter-sweep.mjs';
+import {calculateSweep,validateSweep,sweepNames,sweepCSV,scenarioCSV} from '../mathematical-engine/models/parameter-sweep.mjs?v=87';
 import {representable} from '../mathematical-engine/parser/arithmetic.mjs';
 import {labels} from '../mathematical-engine/parser/coordinates.mjs';
 const ns='http://www.w3.org/2000/svg',fmt=v=>v===null||!Number.isFinite(v)?'Unresolved':String(Number(v.toPrecision(10)));

@@ -1,0 +1,230 @@
+{
+  "seed": 280122,
+  "case_count": 1460,
+  "summary": {
+    "eliminate": {
+      "pass": 120,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 0
+    },
+    "svd": {
+      "pass": 120,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 9.891858988439616e-14
+    },
+    "qr": {
+      "pass": 120,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 5.099322443077218e-15
+    },
+    "inverse": {
+      "pass": 12,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 0
+    },
+    "lu": {
+      "pass": 12,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 1.9737298215558337e-16
+    },
+    "symmetricEigen": {
+      "pass": 100,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 7.117771894380224e-14
+    },
+    "spectral3_exact": {
+      "pass": 119,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 4.440892098500626e-16
+    },
+    "complexEigenvectors": {
+      "pass": 119,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 4.440892098500626e-16
+    },
+    "matrixExp": {
+      "pass": 90,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 8.30340666895615e-14
+    },
+    "spectral3_close": {
+      "pass": 18,
+      "failure": 0,
+      "explicit_rejection": 6,
+      "max_relative_error": 2.0194637227285627e-16
+    },
+    "svd_close": {
+      "pass": 24,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 1e-10
+    },
+    "graph": {
+      "pass": 160,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 0
+    },
+    "markov": {
+      "pass": 170,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 0
+    },
+    "walk": {
+      "pass": 170,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 0
+    },
+    "selection": {
+      "pass": 100,
+      "failure": 0,
+      "explicit_rejection": 0,
+      "max_relative_error": 0
+    }
+  },
+  "failures": [
+    {
+      "kind": "spectral3_close",
+      "status": "explicit_rejection",
+      "case": [
+        "linear/decomposition",
+        "spectral3",
+        [
+          [
+            [
+              1.0,
+              1e-07
+            ],
+            [
+              1e-07,
+              1.0
+            ]
+          ]
+        ]
+      ],
+      "description": "",
+      "error": "Distinct roots are too closely spaced or ill-conditioned at working precision; eigenvalues withheld."
+    },
+    {
+      "kind": "spectral3_close",
+      "status": "explicit_rejection",
+      "case": [
+        "linear/decomposition",
+        "spectral3",
+        [
+          [
+            [
+              100000.0,
+              0.01
+            ],
+            [
+              0.01,
+              100000.0
+            ]
+          ]
+        ]
+      ],
+      "description": "",
+      "error": "Distinct roots are too closely spaced or ill-conditioned at working precision; eigenvalues withheld."
+    },
+    {
+      "kind": "spectral3_close",
+      "status": "explicit_rejection",
+      "case": [
+        "linear/decomposition",
+        "spectral3",
+        [
+          [
+            [
+              1e-12,
+              1e-19
+            ],
+            [
+              1e-19,
+              1e-12
+            ]
+          ]
+        ]
+      ],
+      "description": "",
+      "error": "Distinct roots are too closely spaced or ill-conditioned at working precision; eigenvalues withheld."
+    },
+    {
+      "kind": "spectral3_close",
+      "status": "explicit_rejection",
+      "case": [
+        "linear/decomposition",
+        "spectral3",
+        [
+          [
+            [
+              1.0,
+              1e-08
+            ],
+            [
+              1e-08,
+              1.0
+            ]
+          ]
+        ]
+      ],
+      "description": "",
+      "error": "Distinct roots are too closely spaced or ill-conditioned at working precision; eigenvalues withheld."
+    },
+    {
+      "kind": "spectral3_close",
+      "status": "explicit_rejection",
+      "case": [
+        "linear/decomposition",
+        "spectral3",
+        [
+          [
+            [
+              100000.0,
+              0.001
+            ],
+            [
+              0.001,
+              100000.0
+            ]
+          ]
+        ]
+      ],
+      "description": "",
+      "error": "Distinct roots are too closely spaced or ill-conditioned at working precision; eigenvalues withheld."
+    },
+    {
+      "kind": "spectral3_close",
+      "status": "explicit_rejection",
+      "case": [
+        "linear/decomposition",
+        "spectral3",
+        [
+          [
+            [
+              1e-12,
+              1e-20
+            ],
+            [
+              1e-20,
+              1e-12
+            ]
+          ]
+        ]
+      ],
+      "description": "",
+      "error": "Distinct roots are too closely spaced or ill-conditioned at working precision; eigenvalues withheld."
+    }
+  ]
+}
