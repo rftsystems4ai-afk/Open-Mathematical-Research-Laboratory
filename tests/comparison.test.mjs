@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {calculateComparison,comparisonCSV,validateComparison,DEFAULT_COMPARISON} from '../mathematical-engine/models/comparison.mjs';
+const run=(expressions,lo=-3,hi=4,parameters={},intervals=600)=>calculateComparison({expressions,lo,hi,parameters,intervals,visible:expressions.map(()=>true)});
+const roots=r=>r.pairs[0].candidates.map(c=>c.x);
+const close=(a,b,tol=1e-9)=>assert.ok(Math.abs(a-b)<=tol, a+' vs '+b);
+let r=run(['x^2','2*x']);assert.equal(r.rows.length,601);assert.equal(roots(r).length,2);roots(r).forEach((x,i)=>close(x,[0,2][i]));assert.equal(comparisonCSV(r).split('\n')[0],'x,f1,f2');
+r=run(['1/x','0'],-1,1);assert.equal(roots(r).length,0);assert.equal(r.rows[300][1],null);
+r=run(['1/(x-0.01)','0'],-1,1,{},100);assert.equal(roots(r).length,0);assert.ok(r.pairs[0].screenedGaps>0);
+r=run(['tan(x)','0'],1,2,{},100);assert.equal(roots(r).length,0);assert.ok(r.pairs[0].screenedGaps>0);
+r=run(['(x-0.123)^2','0'],-1,1);assert.equal(roots(r).length,0);
+r=run(['x^2','x*x']);assert.equal(r.pairs[0].coincident,true);
+r=run(['a*x','b','0','x^2'],-3,3,{a:2,b:1});assert.equal(r.pairs.length,6);close(roots(r)[0],.5);assert.equal(r.rows[300][2],1);
+r=run(['sqrt(x)','0'],-1,1);assert.equal(r.rows[0][1],null);assert.equal(roots(r)[0],0);assert.equal(comparisonCSV(r).split('\n')[1],'-1,,0');
+assert.throws(()=>run(['x','y'],0,1),/shared parameters/);assert.throws(()=>run(['x','0'],1,1));assert.throws(()=>run(['x','0'],1,1+Number.EPSILON));assert.throws(()=>run(['x','0'],0,1,{},601));assert.throws(()=>validateComparison({...DEFAULT_COMPARISON,visible:[true]}));
+console.log('PASS comparison: common grid, multiple functions, intersections, discontinuities, tangency caveat, equality, parameters, undefined samples, invalid settings, CSV.');
+r=run(['sin(x)','0'],0,Math.PI,{},100);assert.equal(r.rows.at(-1)[1],null,'near-zero trig resolution must be withheld by existing engine');
+// Compare optional state preserved by the actual portable envelope; legacy single inputs remain valid.
+import {seal,unseal} from '../mathematical-engine/storage/integrity.mjs';
+const payload={format:'omrl-experiment',version:1,module:'universal.html',state:{expression:'x',parameters:{},lo:0,hi:10,overlay:false,animationParameter:'',animationSpeed:'.15'}};
+assert.deepEqual((await unseal(await seal(payload))).work.payload,payload);
+payload.state.comparison=validateComparison({...DEFAULT_COMPARISON,expressions:['a*x','2*x'],parameters:{a:3}});
+const restored=(await unseal(await seal(payload))).work.payload;
+assert.deepEqual(restored,payload);
+assert.deepEqual(calculateComparison(restored.state.comparison).rows,calculateComparison(payload.state.comparison).rows);
+console.log('PASS portable legacy and enhanced comparison state roundtrip.');
