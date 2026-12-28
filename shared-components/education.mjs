@@ -3,11 +3,14 @@ export const EDUCATION_LEVELS = Object.freeze([
   'foundation', 'intermediate', 'advanced', 'engineering', 'research'
 ]);
 
+const mounted = new WeakSet();
+
 export function mountEducation(section) {
+  if (mounted.has(section)) return true;
   const control = section.querySelector('[data-education-control]');
   const select = control?.querySelector('select');
   const status = section.querySelector('[data-education-status]');
-  const cards = Array.from(section.querySelectorAll('.edu-card[data-level]'));
+  const cards = Array.from(section.querySelectorAll('.edu-card'));
   const known = new Set(EDUCATION_LEVELS);
   // All educational content remains available if the enhancement is incomplete.
   if (!control || !select || !status || !cards.length ||
@@ -27,6 +30,7 @@ export function mountEducation(section) {
   apply();
   select.addEventListener('change', apply);
   control.hidden = false;
+  mounted.add(section);
   return true;
 }
 
