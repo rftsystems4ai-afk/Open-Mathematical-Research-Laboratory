@@ -237,3 +237,17 @@ Starting revision [fa1954d9](https://github.com/rftsystems4ai-afk/Open-Mathemati
 **Correction during testing.** A first test incorrectly expected nonzero Simpson error for the absolute value function on [−1, 2] with two subintervals. Its quadratic misses the corner but the errors cancel and both integrals equal 5/2. The retained regression compares this with [−1, 1], where the sum is 2/3 and the integral is 1. Doubling the number of subintervals then makes zero a pair boundary, restoring exact agreement. The two presets show the distinction.
 
 Run `python tests/fields_reference.py` with NumPy, SciPy and Node. Floating comparisons use relative tolerance 2e-12 and absolute tolerance 1e-12. Run `OMRL_FULL=1 node --test tests/*.test.mjs` for regression including 1,068 single-control positions in the new simulated pages. The checks include selected plot clicks, linked buttons, invalid controls, corrupted files, mismatched imports and CSV equality after restore. Simulated controls and offline routing do not exercise a physical touch screen, native file dialogs or an installed offline upgrade. The separate browser script covers the new routes but the local Chromium executable remains unavailable.
+
+#### Published verification for A34–A40
+
+All 24 files in [revision a32f403b](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/commit/a32f403be89cdf488911362d95849967edf88c1c) matched the tested copies. [Pages deployment 52243121706](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/actions/runs/52243121706) succeeded. All 16 Node test files passed with no skips. The manifest check covered 75 paths. All 27 registered workspaces have links from the discipline pages. The following observations used the public pages in desktop Chrome.
+
+- **Number theory** · Selecting 97 showed divisors 1 and 97, with remainder 2 on division by 5. One was classified separately. Moving the slider to 120 showed 16 positive divisors.
+- **Topology** · The missing-intersection example identified {A} as missing. Selecting {A} made the starting family a topology. The separate-A example gave four open sets and a disconnected space.
+- **Optimisation** · Both endpoints attained −15 in the tied case. The constant case selected the full interval. Changing the inspection point left the exact interior maximum 37/12 at 5/6 intact.
+- **Vector calculus** · Selecting the source field gave divergence two and zero curl. Changing radius from two to three changed flux from 8π to 18π. A plot click updated both coordinates and the vector readout.
+- **Complex analysis** · At 1 + i the reciprocal displayed (0.5, −0.5). At zero it hid the result and disabled both exports. Selecting conjugation restored the output, reported no complex derivative and reflected a point selected on the plot.
+- **Numerical integration** · Both corner examples reproduced the exact sums and errors described above. The cancellation example plotted one quadratic panel and three samples. Reversing the quartic integral gave −32/5 and Simpson absolute error 1/60.
+- **Differential geometry** · The two ellipse presets gave curvature 4 and 1/16 with radii 1/4 and 16. Clicking the profile changed the angle and local geometry together.
+
+No horizontal page overflow appeared at the tested desktop width. These selected interactions leave physical mobile, pixel-level rendering, native file transfer, installation and offline restart checks open.
