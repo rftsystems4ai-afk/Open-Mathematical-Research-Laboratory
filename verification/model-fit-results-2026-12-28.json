@@ -1,0 +1,30 @@
+{
+  "configurations": 71,
+  "method": "Independent NumPy SVD on column-scaled training matrix, analytic basis arrays and residual statistics; deterministic seed 20261228.",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "node": "v24.24.0"
+  },
+  "passing": {
+    "coefficients": 210,
+    "predictions": 3140,
+    "residuals": 3140,
+    "rmse": 106,
+    "mae": 106,
+    "r2": 106,
+    "partition": 3176,
+    "curve": 14271,
+    "condition": 71
+  },
+  "maximum_scaled_absolute_errors": {
+    "coefficients": 5.961442833643646e-15,
+    "predictions": 2.4440449315409874e-15,
+    "residuals": 2.4440449315409874e-15,
+    "rmse": 3.6016048502117513e-16,
+    "mae": 3.881341149257324e-16,
+    "r2": 1.6653345369377348e-15,
+    "curve": 2.914053572221947e-15
+  },
+  "failures": []
+}
