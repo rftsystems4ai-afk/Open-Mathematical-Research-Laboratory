@@ -32,3 +32,7 @@ Initial comparison performed on 28 December 2026 against mathematical source rev
 - [NumPy FFT](https://numpy.org/doc/stable/reference/generated/numpy.fft.fft.html)
 - [SymPy exact polynomial calculations](https://docs.sympy.org/latest/modules/polys/reference.html)
 - [SymPy integration](https://docs.sympy.org/latest/modules/integrals/integrals.html)
+
+## Universal Explorer comparison extension (28 December 2026)
+
+The original 2,716 selected baseline comparisons remain a separate historical report. The comparison engine was added at source revision `e9b5e0f7e71c715456b0c616a58f7ed4b0342c62`. Run `node tests/comparison.test.mjs` and `OPENBLAS_NUM_THREADS=1 python tests/comparison-reference.py` from repository root. The latter tests 48 configurations with NumPy grid and sample values, NumPy polynomial roots, SciPy Brent roots and analytic logarithms. The full new report is [comparison-results-2026-12-28.json](comparison-results-2026-12-28.json). See [COMPARISON.md](../COMPARISON.md) for methods, references, numerical limitations and portable compatibility. No new runtime dependencies.
