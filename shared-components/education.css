@@ -69,3 +69,24 @@
 .omrl-education .edu-control label { margin: 0; font-weight: 600; }
 .omrl-education .edu-control select { flex: 1 1 11rem; min-height: 44px; width: auto; }
 .omrl-education .edu-status { color: #455e74; font-size: .92rem; margin: .65rem 0; }
+.omrl-education .edu-prerequisites {
+  display: block;
+  border-top: 1px solid var(--edu-line);
+  padding-top: .85rem;
+  margin-top: 1rem;
+}
+.omrl-education .edu-prerequisites h3 { margin-bottom: .4rem; }
+.omrl-education .edu-prerequisites ul { list-style: none; padding: 0; margin: .5rem 0 0; }
+.omrl-education .edu-prerequisites li { margin: .35rem 0; }
+.omrl-education .edu-prerequisites a {
+  display: block;
+  min-height: 44px;
+  padding: .6rem .75rem;
+  border: 1px solid var(--edu-line);
+  border-radius: 8px;
+  color: var(--edu-blue);
+  text-decoration: none;
+}
+.omrl-education .edu-prerequisites a:hover { background: var(--edu-tint); text-decoration: underline; }
+.omrl-education .edu-prerequisites a strong { display: block; }
+.omrl-education .edu-prerequisites a span { color: var(--edu-ink); font-size: .92rem; }
