@@ -1,0 +1,16 @@
+{
+  "description": "Synthetic live browser test: y=1+x+2*x^2, 10 observations, every fifth held out. No user data.",
+  "tested_release": "5c7a3bfe8f4a65140ac02e1514c7773efe593040",
+  "work": "{\"format\":\"omrl-integrity\",\"version\":1,\"algorithm\":\"SHA-256\",\"body\":\"{\\\"format\\\":\\\"omrl-work\\\",\\\"version\\\":1,\\\"kind\\\":\\\"experiment\\\",\\\"payload\\\":{\\\"format\\\":\\\"omrl-experiment\\\",\\\"version\\\":1,\\\"module\\\":\\\"universal.html\\\",\\\"state\\\":{\\\"expression\\\":\\\"A*exp(-d*x)*sin(k*x+p)\\\",\\\"parameters\\\":{\\\"A\\\":1,\\\"d\\\":0.1,\\\"k\\\":2,\\\"p\\\":0},\\\"lo\\\":0,\\\"hi\\\":10,\\\"overlay\\\":false,\\\"animationParameter\\\":\\\"A\\\",\\\"animationSpeed\\\":\\\".15\\\",\\\"fit\\\":{\\\"data\\\":[[0,1],[1,4],[2,11],[3,22],[4,37],[5,56],[6,79],[7,106],[8,137],[9,172]],\\\"model\\\":\\\"custom\\\",\\\"bases\\\":[\\\"1\\\",\\\"x\\\",\\\"x^2\\\"],\\\"holdout\\\":5}}}}\",\"checksum\":\"376ae61e8f5b0541953ebc63083a1545d36569415b8e8d5c3919c427c97ad136\"}",
+  "csv": "row,x,y,partition,predicted,residual\n1,0,1,training,0.9999999999999898,1.021405182655144e-14\n2,1,4,training,3.999999999999995,4.884981308350689e-15\n3,2,11,training,11,0\n4,3,22,training,22,0\n5,4,37,holdout,37,0\n6,5,56,training,56,0\n7,6,79,training,79,0\n8,7,106,training,106.00000000000001,-1.4210854715202004e-14\n9,8,137,training,137,0\n10,9,172,holdout,172,0\n",
+  "sha256": {
+    "work": "92410e4252acbbcab162a26abce082f66809952c0f34def3b536c5468e3912f9",
+    "csv": "7265c7c28c556bd77e2d014a5f092f812e80a2e2dd340f5891cc2513084fde50",
+    "fitted_svg": "889214a5e1f6e37b5ad04543199a1373076bee1ebdc1c5ce81dc033260d63866",
+    "residual_svg": "f0cf5eb1de79003ff63b9640da70c1bc7bc8c91304736f4d34b87e73977e1278"
+  },
+  "svg_checks": {
+    "fitted_svg": "XML parse passed; 44 root children, dimensions 1280x720",
+    "residual_svg": "XML parse passed; 34 root children, dimensions 1280x720"
+  }
+}
