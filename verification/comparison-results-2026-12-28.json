@@ -1,0 +1,21 @@
+{
+  "method": "Node browser engine versus NumPy grid and values, NumPy polynomial roots, SciPy Brent roots and analytic logarithms",
+  "seed": 20261228,
+  "cases": 48,
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "node": "v24.24.0"
+  },
+  "passing": {
+    "grid": 26248,
+    "values": 52496,
+    "intersection_count": 48,
+    "intersection_coordinates": 90,
+    "residuals": 90
+  },
+  "failures": [],
+  "max_absolute_intersection_error": 5.647704526268171e-13,
+  "max_absolute_sample_error": 1.0658141036401503e-14
+}
