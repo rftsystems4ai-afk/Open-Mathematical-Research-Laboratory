@@ -76,3 +76,9 @@ The home page and six discipline pages link to `explorer.html` (polynomial), `un
 The subsequent scale audit exposed an absolute tolerance error. At zero the original slope guard rejected abs(x) but accepted 1e−8 abs(x). The updated guard compares differences with local variation and a rounding allowance. The quadrature comparison now scales with the trapezoidal estimate of the integral of |f|. An alias rejection fixture also checks 1e−12 cos(4000 pi x) over [0,1].
 
 All nine Node files passed, including 344 scaled derivative and integral comparisons from 1e−200 to 1e200. These are finite fixtures. The browser checks above cover selected interactions only. The separate automated browser suite, offline restarts, interrupted upgrades and physical mobile checks remain outstanding. No acceptance gate is closed by this entry.
+
+### Follow-up verification
+
+[Revision 47d22313](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/commit/47d22313a92d5ed6cdc0a2ad48469798fdcf0450) deployed successfully. Public Chrome withheld the derivative of 1e−8 abs(x−1) at 1, returned 2e−8 for the derivative of 1e−8 x² at 1 and withheld the aliased integral of 1e−12 cos(4000 pi x) on [0,3] with 500 starting subdivisions. The two independent Python suites passed again.
+
+The ten-file Node run includes a simulated service worker. When core installation failed, the worker did not request activation or delete the previous cache. When optional documents failed, the core remained available. Offline queries for the tested pages and sampling dependency used cached responses. An uncached path returned 503. This simulation does not establish browser cache persistence or update safety on a device.
