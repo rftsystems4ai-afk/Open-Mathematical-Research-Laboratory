@@ -161,3 +161,15 @@ The following previews build on `35730a9f3c5810712044ec2687c3318361a19377`. Repr
 Run `node --test tests/batch.test.mjs` for the page tests. These run actual handlers on a simulated document, including 587 positions across the chain, walk and bisection sweeps. They check interactions, invalid input, CSV and JSON replay, damaged files and incorrect module imports. Use `OMRL_FULL=1 node --test tests/*.test.mjs` for the wider regression sweep. The graph's next-click selector, inspected truth assignment and highlighted probability column are temporary inspection controls. Save Work preserves the mathematical inputs and recomputes the results.
 
 The offline simulation covers the new routes. The local Chromium launcher exited before the separate browser suite could run. Physical mobile use, native downloads, installed updates and offline restart remain open. No acceptance gate is closed by this entry.
+
+#### Published verification for A22–A26
+
+The 23 changed files in [revision 6b0b7ef7](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/commit/6b0b7ef7a655f8d0bc98ac471d2ed9dc5a68c6ec) matched the local test inputs. [Pages deployment 52236952454](https://github.com/rftsystems4ai-afk/Open-Mathematical-Research-Laboratory/actions/runs/52236952454) succeeded. The full 14-file Node run passed with no failures or skips. Python reference runs passed for this batch, the earlier counting and probability previews, 320 matrix cases and 8,000 rational comparisons. The offline manifest check covered 50 paths. Browser checks below used the published pages in desktop Chrome.
+
+- **Networks** · The disconnected example showed three components and no route from 1 to 6. Enabling edge 1–6 yielded distance one. Selecting vertices 3 and 2 changed both input fields and the displayed path.
+- **Logic** · Implication and its converse disagreed at P false, Q true. Toggling P made both true. An incomplete implication blocked both exports.
+- **Sets** · Selecting the intersection showed {3, 4}. Adding 1 to B changed it to {1, 3, 4}. The union cardinality remained six. The intersection's SVG fill and the four region controls were checked in the document. Capturing the diagram as an image timed out, so no pixel-level check is claimed.
+- **Processes** · The alternating chain switched from P(A) = 1 at step eight to zero at step nine and warned that the initial distribution does not converge. Ten fair steps gave return probability 63/256. Eleven certain right moves gave position 11 with probability one and variance zero.
+- **Roots** · The 60-step square-root example retained opposite signs. The repeated-root preset correctly reported no sign change and made no claim that the interval was root-free. The endpoint preset found an exact zero at 1.
+
+No horizontal overflow was observed at the tested desktop width. These selected live checks supplement the simulated controls and independent mathematical comparisons. They leave the physical mobile, native file and offline checks above open.
