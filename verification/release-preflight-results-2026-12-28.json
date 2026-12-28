@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-28",
+  "baselineCommit": "25ded8b63a929f8eb7a154c69bc2ab2bf7c5fd7f",
+  "baselineFilesVerifiedByBlobHash": 182,
+  "defaultLiveWorkspaceRoutes": 34,
+  "defaultLiveDesktopOverflow": 0,
+  "defaultLiveDisplayedErrors": 0,
+  "initialMissingPreviewLabel": [
+    "universal.html"
+  ],
+  "pythonReferenceRunners": 13,
+  "pythonReferenceRunnerFailures": 0,
+  "initialFullNode": {
+    "pass": 32,
+    "fail": 2,
+    "failureFiles": [
+      "tests/finite.test.mjs",
+      "tests/handlers.test.mjs"
+    ],
+    "cause": "Obsolete notebook test fixture expected inline script and version-1 attachment fields; current notebook uses external module and version-2 multiple attachments."
+  },
+  "correctedFullNode": {
+    "pass": 34,
+    "fail": 0,
+    "skip": 0
+  },
+  "additionalOfflineOptInTest": "passed separately",
+  "static": {
+    "pages": 45,
+    "local_links_checked": 529,
+    "local_fragments_checked": 20,
+    "static_controls_checked": 303,
+    "external_links_inventory": 161,
+    "failures": [],
+    "limits": "Static source only: not a WCAG compliance test, runtime network capture, licence clearance or live link/interaction test."
+  },
+  "externalWebLinks": {
+    "total": 55,
+    "directOpen": 54,
+    "officialSearchResultOnly": 1
+  },
+  "sourceReferenceTreeTargets": {
+    "total": 105,
+    "missing": 0
+  },
+  "boundedLiveReplay": {
+    "selectedParameter": 0.7300000424637133,
+    "checksum": "matched",
+    "objectiveCsvLines": 43,
+    "byteIdentical": false,
+    "differentNumericFields": 9,
+    "maxAbsoluteDifference": 5.551115123125783e-17,
+    "svgXml": "passed"
+  },
+  "localBrowserHarness": "unavailable: Chromium wrapper could not find browser binary",
+  "releaseDecision": "development preview only; material outstanding gates in RELEASE-READINESS.md"
+}

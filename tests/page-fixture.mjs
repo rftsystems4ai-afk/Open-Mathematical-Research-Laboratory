@@ -7,7 +7,8 @@ let elements,downloads;
 const get=id=>elements.get(id);
 class Element {
   children=[];dataset={};style={};files=[];options=[];_value='';set value(v){this._value=String(v)} get value(){return this._value} textContent='';checked=false;
-  set id(v){elements.set(v,this)}
+  set id(v){this._id=v;elements.set(v,this)} get id(){return this._id}
+  focus(){}
   set innerHTML(v){this.html=v;parse(v)}
   get innerHTML(){return this.html}
   setAttribute(k,v){this[k]=v}
@@ -47,7 +48,7 @@ function parse(src){
 const store=new Map();
 Object.assign(globalThis,{
   window:globalThis,location:{search:''},cancelAnimationFrame(){},addEventListener(){},
-  confirm:()=>true,prompt:()=> 'Audit',localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},
+  confirm:()=>true,prompt:()=> 'Audit',localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},
   document:{getElementById:get,createElement:()=>new Element(),createElementNS:()=>new Element(),
     addEventListener(){},querySelectorAll:()=>[],body:new Element()}
 });
@@ -55,9 +56,12 @@ async function load(page){
   elements=new Map();downloads=[];
   const html=readFileSync(new URL('../'+page+'.html',import.meta.url),'utf8');
   parse(html.split('<script')[0]);
-  const script=html.split('<script type="module">')[1].split('</script>')[0]
-    .replaceAll('./shared-components/',new URL('../shared-components/',import.meta.url).href)
-    .replaceAll('./mathematical-engine/',new URL('../mathematical-engine/',import.meta.url).href);
+  const tag=html.match(/<script\b([^>]*\btype="module"[^>]*)>([\s\S]*?)<\/script>/);
+  assert.ok(tag,'Missing module script on '+page);
+  const src=tag[1].match(/\bsrc="([^"]+)"/)?.[1];
+  const pageURL=new URL('../'+page+'.html',import.meta.url);
+  const moduleURL=src?new URL(src,pageURL):pageURL;
+  const script=(src?readFileSync(moduleURL,'utf8'):tag[2]).replace(/(from\s+['"])(\.{1,2}\/[^'"]+)(['"])/g,(_,start,path,end)=>start+new URL(path,moduleURL).href+end);
   try{await import('data:text/javascript;base64,'+Buffer.from(script).toString('base64'))}
   catch(e){throw Error(page+': '+e.message+' '+e.stack.split('\n')[1]?.slice(-20))}
 }

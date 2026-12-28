@@ -31,6 +31,8 @@ def run(browser,mobile):
     def restore(id,data):
         p.set_input_files('#'+id,{'name':'test.json','mimeType':'application/json','buffer':data.encode()})
     navigate('index')
+    if not p.evaluate('navigator.serviceWorker.controller !== null'):
+        p.click('#enable-offline')
     p.wait_for_function('navigator.serviceWorker.controller !== null')
     for name in ('index','universal','explorer','surface','calculus','linear','laboratory'):
         navigate(name)
