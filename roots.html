@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="./shared-components/catalogue.css">
 <link rel="stylesheet" href="./shared-components/finite.css">
 <link rel="stylesheet" href="./shared-components/lab.css">
+<link rel="stylesheet" href="./shared-components/education.css">
 </head>
 <body><main class="work">
 <nav aria-label="Laboratory"><a href="./index.html">Laboratory home</a><a href="./disciplines/applied.html">Applied mathematics</a><a href="./graph.html">Networks</a><a href="./logic.html">Logic</a><a href="./sets.html">Sets</a><a href="./markov.html">Processes</a></nav>
@@ -38,6 +39,26 @@
 <button id="csv" disabled>Save Data (CSV)</button></div>
 <p id="portableStatus" role="status"></p>
 <p class="hint">CSV includes every bracket, midpoint, sign and available bound. Use Save Work to reopen settings. Import CSV columns as text to preserve long integers and fractions.</p></section>
+
+<section class="box omrl-education" aria-labelledby="edu-title">
+<h2 id="edu-title">Explore the mathematics</h2>
+<p class="edu-intro">Open an explanation to explore how the laboratory works. Your experiment and results stay exactly as they are.</p>
+<details class="edu-card">
+<summary>Understanding bisection</summary>
+<div class="edu-content">
+<p>Imagine a continuous curve crossing the horizontal axis. If its values have opposite signs at the ends of an interval, at least one zero lies between them. Bisection repeatedly halves that interval and keeps a half with opposite endpoint signs.</p>
+<p>A zero can also touch the axis without crossing it. A search without a sign change is not a proof that no root exists.</p>
+</div>
+</details>
+<details class="edu-card">
+<summary>A worked example</summary>
+<div class="edu-content">
+<p class="edu-equation">f(x) = x² − 2, on [1, 2]</p>
+<p>Evaluate f(1) = −1 and f(2) = 2. The midpoint 1.5 gives f(1.5) = 0.25, so keep [1, 1.5]. The next midpoint 1.25 gives −0.4375, so keep [1.25, 1.5].</p>
+<p>After two bisections the new midpoint is 1.375, with error at most 0.125 from a root in that bracket.</p>
+</div>
+</details>
+</section>
 </main>
 <script type="module">
 import {setup,get,text,element} from './shared-components/experiment.mjs';
