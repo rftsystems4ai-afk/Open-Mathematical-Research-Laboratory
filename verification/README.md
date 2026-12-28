@@ -40,3 +40,7 @@ The original 2,716 selected baseline comparisons remain a separate historical re
 ## Universal Explorer function analysis extension (28 December 2026)
 
 Source revision `9970cdc3fc3c5e97a19515769cfe058605cbf124`: use `node tests/function-analysis.test.mjs` and `OPENBLAS_NUM_THREADS=1 python tests/function-analysis-reference.py` from repository root. 46 configurations use independently derived roots, extrema and tangent slopes plus SciPy adaptive quadrature. See [function-analysis-results-2026-12-28.json](function-analysis-results-2026-12-28.json) and [FUNCTION-ANALYSIS.md](../FUNCTION-ANALYSIS.md). The baseline and comparison reference reports remain separate and unchanged.
+
+## Universal Explorer parameter investigation extension (28 December 2026)
+
+Source revision `b0809be869c4520b09de7fab1aa48de6a6c4c4e2`: run `node tests/parameter-sweep.test.mjs` and `OPENBLAS_NUM_THREADS=1 python tests/parameter-sweep-reference.py` from the repository root. 36 configurations compare grids, 86,986 sample values, 836 RMS differences and 764 derivative estimates to NumPy and analytic references. See [parameter-sweep-results-2026-12-28.json](parameter-sweep-results-2026-12-28.json) and [PARAMETER-SWEEP.md](../PARAMETER-SWEEP.md). Earlier reports remain separate and unchanged.
